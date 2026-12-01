@@ -19,21 +19,21 @@ require (
 require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261127001931-41afc0b86075 // indirect
 	github.com/MarkRosemaker/json2yaml v0.0.0-20261127001931-55b661ab603c // indirect
-	github.com/MarkRosemaker/openapi v0.0.0-20261128050245-8a974b6ad980 // indirect
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261128170612-9d2a247a10d2 // indirect
-	github.com/MarkRosemaker/openapi-compare v0.0.0-20261128050333-4849e5e21068 // indirect
-	github.com/MarkRosemaker/openapi-compress v0.0.0-20261128170429-52b6da0e4f72 // indirect
-	github.com/MarkRosemaker/openapi-edit v0.0.0-20261128050334-47249ca2ca57 // indirect
-	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261128152615-f14f1f08d0fc // indirect
-	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261128050333-e8da22a00ef4 // indirect
-	github.com/MarkRosemaker/openapi-merge v0.0.0-20261128050333-f71d0dc0b72c // indirect
-	github.com/MarkRosemaker/ordmap v0.0.0-20261128050215-9da629427541 // indirect
+	github.com/MarkRosemaker/openapi v0.0.0-20261201170307-212d4898a74b // indirect
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261201170849-35444de032d6 // indirect
+	github.com/MarkRosemaker/openapi-compare v0.0.0-20261201170401-75ebba4271ad // indirect
+	github.com/MarkRosemaker/openapi-compress v0.0.0-20261201170655-3238a73ea324 // indirect
+	github.com/MarkRosemaker/openapi-edit v0.0.0-20261201170404-0160254cc097 // indirect
+	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261201170600-7ac7d4189ed9 // indirect
+	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261201170403-e83f7205b173 // indirect
+	github.com/MarkRosemaker/openapi-merge v0.0.0-20261201170359-13d7f701de02 // indirect
+	github.com/MarkRosemaker/ordmap v0.0.0-20261201170212-9d9dbbce9bfb // indirect
 	github.com/MarkRosemaker/yaml v0.0.0-20261127001955-6df1e561eef1 // indirect
 	github.com/MarkRosemaker/yaml2json v0.0.0-20261127001931-8d8f24890a05 // indirect
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/go-api-libs/types v0.0.0-20261127001931-55d1cb77be3b // indirect
 	github.com/spf13/afero v1.15.0 // indirect
-	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0 // indirect
+	golang.org/x/exp v0.0.0-20261201141121-3a02d0e5bd21 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
