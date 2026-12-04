@@ -3942,7 +3942,7 @@ func (c *Client) MovieCredits(ctx context.Context, movieID MovieID, params *Movi
 // External IDs
 //
 //	GET /movie/{movie_id}/external_ids
-func (c *Client) MovieExternalIds(ctx context.Context, movieID MovieID) (*MovieExternalIdsOk, error) {
+func (c *Client) MovieExternalIDs(ctx context.Context, movieID MovieID) (*MovieExternalIdsOk, error) {
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
@@ -5082,7 +5082,7 @@ func (c *Client) PersonCombinedCredits(ctx context.Context, personID string, par
 // Get the external ID's that belong to a person.
 //
 //	GET /person/{person_id}/external_ids
-func (c *Client) PersonExternalIds(ctx context.Context, personID int32) (*PersonExternalIdsOk, error) {
+func (c *Client) PersonExternalIDs(ctx context.Context, personID int32) (*PersonExternalIdsOk, error) {
 	u := c.baseURL.JoinPath("person", strconv.FormatInt(int64(personID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
@@ -6874,7 +6874,7 @@ func (c *Client) TvSeriesEpisodeGroups(ctx context.Context, seriesID ShowID) (*T
 // Get a list of external IDs that have been added to a TV show.
 //
 //	GET /tv/{series_id}/external_ids
-func (c *Client) TvSeriesExternalIds(ctx context.Context, seriesID ShowID) (*TvSeriesExternalIdsOk, error) {
+func (c *Client) TvSeriesExternalIDs(ctx context.Context, seriesID ShowID) (*TvSeriesExternalIdsOk, error) {
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
@@ -7953,7 +7953,7 @@ func (c *Client) TvSeasonCredits(ctx context.Context, seriesID ShowID, seasonNum
 // Get a list of external IDs that have been added to a TV season.
 //
 //	GET /tv/{series_id}/season/{season_number}/external_ids
-func (c *Client) TvSeasonExternalIds(ctx context.Context, seriesID ShowID, seasonNumber int32) (*TvSeasonExternalIdsOk, error) {
+func (c *Client) TvSeasonExternalIDs(ctx context.Context, seriesID ShowID, seasonNumber int32) (*TvSeasonExternalIdsOk, error) {
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
@@ -8448,7 +8448,7 @@ func (c *Client) TvEpisodeCredits(ctx context.Context, seriesID ShowID, seasonNu
 // Get a list of external IDs that have been added to a TV episode.
 //
 //	GET /tv/{series_id}/season/{season_number}/episode/{episode_number}/external_ids
-func (c *Client) TvEpisodeExternalIds(ctx context.Context, seriesID ShowID, seasonNumber int32, episodeNumber string) (*TvEpisodeExternalIdsOk, error) {
+func (c *Client) TvEpisodeExternalIDs(ctx context.Context, seriesID ShowID, seasonNumber int32, episodeNumber string) (*TvEpisodeExternalIdsOk, error) {
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "episode", escapePathSegment(episodeNumber), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{

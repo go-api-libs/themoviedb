@@ -10234,7 +10234,7 @@ func TestClient_Error(t *testing.T) {
 		})
 	})
 
-	t.Run("MovieExternalIds", func(t *testing.T) {
+	t.Run("MovieExternalIDs", func(t *testing.T) {
 		t.Setenv("TMDB_API_TOKEN", "**************************************************")
 
 		t.Run("transport error", func(t *testing.T) {
@@ -10245,7 +10245,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -10265,7 +10265,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -10293,7 +10293,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -10318,7 +10318,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10336,7 +10336,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.MovieExternalIds(t.Context(), 0); err != nil {
+				if _, err := c.MovieExternalIDs(t.Context(), 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -10356,7 +10356,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -10381,7 +10381,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.MovieExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.MovieExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -13474,7 +13474,7 @@ func TestClient_Error(t *testing.T) {
 		})
 	})
 
-	t.Run("PersonExternalIds", func(t *testing.T) {
+	t.Run("PersonExternalIDs", func(t *testing.T) {
 		t.Setenv("TMDB_API_TOKEN", "**************************************************")
 
 		t.Run("transport error", func(t *testing.T) {
@@ -13485,7 +13485,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -13505,7 +13505,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -13533,7 +13533,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -13558,7 +13558,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13576,7 +13576,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.PersonExternalIds(t.Context(), 0); err != nil {
+				if _, err := c.PersonExternalIDs(t.Context(), 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -13596,7 +13596,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -13621,7 +13621,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.PersonExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.PersonExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -18278,7 +18278,7 @@ func TestClient_Error(t *testing.T) {
 		})
 	})
 
-	t.Run("TvSeriesExternalIds", func(t *testing.T) {
+	t.Run("TvSeriesExternalIDs", func(t *testing.T) {
 		t.Setenv("TMDB_API_TOKEN", "**************************************************")
 
 		t.Run("transport error", func(t *testing.T) {
@@ -18289,7 +18289,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -18309,7 +18309,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -18337,7 +18337,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -18362,7 +18362,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18380,7 +18380,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TvSeriesExternalIds(t.Context(), 0); err != nil {
+				if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -18400,7 +18400,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -18425,7 +18425,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeriesExternalIds(t.Context(), 0); err == nil {
+			if _, err := c.TvSeriesExternalIDs(t.Context(), 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -21387,7 +21387,7 @@ func TestClient_Error(t *testing.T) {
 		})
 	})
 
-	t.Run("TvSeasonExternalIds", func(t *testing.T) {
+	t.Run("TvSeasonExternalIDs", func(t *testing.T) {
 		t.Setenv("TMDB_API_TOKEN", "**************************************************")
 
 		t.Run("transport error", func(t *testing.T) {
@@ -21398,7 +21398,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -21418,7 +21418,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -21446,7 +21446,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -21471,7 +21471,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21489,7 +21489,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err != nil {
+				if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -21509,7 +21509,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -21534,7 +21534,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvSeasonExternalIds(t.Context(), 0, 0); err == nil {
+			if _, err := c.TvSeasonExternalIDs(t.Context(), 0, 0); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
@@ -22779,7 +22779,7 @@ func TestClient_Error(t *testing.T) {
 		})
 	})
 
-	t.Run("TvEpisodeExternalIds", func(t *testing.T) {
+	t.Run("TvEpisodeExternalIDs", func(t *testing.T) {
 		t.Setenv("TMDB_API_TOKEN", "**************************************************")
 
 		t.Run("transport error", func(t *testing.T) {
@@ -22790,7 +22790,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, io.EOF) {
 				t.Fatalf("want: %v, got: %v", io.EOF, err)
@@ -22810,7 +22810,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if apiErr, ok := errors.AsType[*api.Error](err); !ok {
 				t.Fatalf("got: %T, want: *api.Error", err)
@@ -22838,7 +22838,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if !errors.Is(err, api.ErrUnknownContentType) {
 				t.Fatalf("want: %v, got: %v", api.ErrUnknownContentType, err)
@@ -22863,7 +22863,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if decErr, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22881,7 +22881,7 @@ func TestClient_Error(t *testing.T) {
 			}
 
 			for range 2 {
-				if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err != nil {
+				if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err != nil {
 					t.Fatalf("debug mode decodes leniently: %v", err)
 				}
 			}
@@ -22901,7 +22901,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want: *api.DecodingError", err)
@@ -22926,7 +22926,7 @@ func TestClient_Error(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if _, err := c.TvEpisodeExternalIds(t.Context(), 0, 0, ""); err == nil {
+			if _, err := c.TvEpisodeExternalIDs(t.Context(), 0, 0, ""); err == nil {
 				t.Fatal("expected error")
 			} else if _, ok := errors.AsType[*api.DecodingError](err); !ok {
 				t.Fatalf("got: %T, want the *api.DecodingError", err)
