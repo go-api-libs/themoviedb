@@ -69,7 +69,8 @@ func (s *Service) SearchShows(ctx context.Context) error {
 		return err
 	}
 
-	for _, show := range res.Results {
+	// The first show is enough for an example.
+	for _, show := range res.Results[:min(1, len(res.Results))] {
 		// if you want to get recent changes
 		if _, err := s.cli.GetShowChanges(ctx, show.ID, nil); err != nil {
 			return err
@@ -143,8 +144,6 @@ func (s *Service) SearchShows(ctx context.Context) error {
 				break
 			}
 		}
-
-		break
 	}
 
 	return nil
