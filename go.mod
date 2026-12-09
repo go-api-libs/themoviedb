@@ -11,9 +11,9 @@ tool (
 
 require (
 	cloud.google.com/go v0.123.0
-	github.com/MarkRosemaker/cassette v0.0.0-20261208230654-9a7d4e59dea7
-	github.com/MarkRosemaker/jsonutil v0.0.0-20261208230331-2f513cafe4e7
-	github.com/go-api-libs/api v0.0.0-20261208231319-8ed7fe703866
+	github.com/MarkRosemaker/cassette v0.0.0-20261209133237-d8b846b9a088
+	github.com/MarkRosemaker/jsonutil v0.0.0-20261209133006-8fd7e6771304
+	github.com/go-api-libs/api v0.0.0-20261209133429-c8c7f7dce918
 )
 
 require (
