@@ -15,6 +15,8 @@ var imgBase = &url.URL{
 	Path:   "/t/p/original/",
 }
 
+// GetImage downloads the image at backdropPath, such as a poster's or a backdrop's path, from image.tmdb.org in its
+// original size. The caller must close it.
 func (c *Client) GetImage(ctx context.Context, backdropPath string) (io.ReadCloser, error) {
 	u := imgBase.JoinPath(backdropPath)
 	req := (&http.Request{
