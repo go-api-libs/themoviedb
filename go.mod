@@ -13,7 +13,7 @@ require (
 	cloud.google.com/go v0.123.0
 	github.com/MarkRosemaker/cassette v0.0.0-20261209150912-4d659c6f2546
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261209150631-6517a100f848
-	github.com/go-api-libs/api v0.0.0-20261209151121-c58209d1bc68
+	github.com/go-api-libs/api v0.0.0-20261209230545-3a29172011cb
 )
 
 require (
@@ -33,8 +33,8 @@ require (
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/go-api-libs/types v0.0.0-20261209150618-07fd588e9b89 // indirect
 	github.com/spf13/afero v1.16.1 // indirect
-	golang.org/x/net v0.64.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/tools v0.53.1-0.20261126161324-9b1bd87ef490 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	mvdan.cc/gofumpt v0.12.0 // indirect
