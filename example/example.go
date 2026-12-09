@@ -1,3 +1,5 @@
+// Command example searches TMDB for a show, fetches its details, seasons and recent changes, and saves the posters
+// of the show and its seasons, and the still of each season's first episode, in a folder named after the show.
 package main
 
 import (
