@@ -14,6 +14,7 @@ import (
 
 	"cloud.google.com/go/civil"
 	"github.com/go-api-libs/api"
+	"github.com/go-api-libs/api/server"
 )
 
 // TestFake_Unimplemented calls each operation through the server of a fake that implements none: the server must read
@@ -47,77 +48,77 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("AccountDetails", func(t *testing.T) {
-		_, err := c.AccountDetails(t.Context(), 1, nil)
+		_, err := c.AccountDetails(t.Context(), 1, &AccountDetailsParams{SessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountAddFavorite", func(t *testing.T) {
-		_, err := c.AccountAddFavorite(t.Context(), 1, nil, nil)
+		_, err := c.AccountAddFavorite(t.Context(), 1, &AccountAddFavoriteParams{SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountAddToWatchlist", func(t *testing.T) {
-		_, err := c.AccountAddToWatchlist(t.Context(), 1, nil, nil)
+		_, err := c.AccountAddToWatchlist(t.Context(), 1, &AccountAddToWatchlistParams{SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountGetFavorites", func(t *testing.T) {
-		_, err := c.AccountGetFavorites(t.Context(), 1, nil)
+		_, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountFavoriteTv", func(t *testing.T) {
-		_, err := c.AccountFavoriteTv(t.Context(), 1, nil)
+		_, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountLists", func(t *testing.T) {
-		_, err := c.AccountLists(t.Context(), 1, nil)
+		_, err := c.AccountLists(t.Context(), 1, &AccountListsParams{Page: 1, SessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountRatedMovies", func(t *testing.T) {
-		_, err := c.AccountRatedMovies(t.Context(), 1, nil)
+		_, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountRatedTv", func(t *testing.T) {
-		_, err := c.AccountRatedTv(t.Context(), 1, nil)
+		_, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetRatedTvEpisodes", func(t *testing.T) {
-		_, err := c.GetRatedTvEpisodes(t.Context(), 1, nil)
+		_, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountWatchlistMovies", func(t *testing.T) {
-		_, err := c.AccountWatchlistMovies(t.Context(), 1, nil)
+		_, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountWatchlistTv", func(t *testing.T) {
-		_, err := c.AccountWatchlistTv(t.Context(), 1, nil)
+		_, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -180,35 +181,35 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ChangesMovieList", func(t *testing.T) {
-		_, err := c.ChangesMovieList(t.Context(), nil)
+		_, err := c.ChangesMovieList(t.Context(), &ChangesMovieListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ChangesPeopleList", func(t *testing.T) {
-		_, err := c.ChangesPeopleList(t.Context(), nil)
+		_, err := c.ChangesPeopleList(t.Context(), &ChangesPeopleListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ChangesTvList", func(t *testing.T) {
-		_, err := c.ChangesTvList(t.Context(), nil)
+		_, err := c.ChangesTvList(t.Context(), &ChangesTvListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("CollectionDetails", func(t *testing.T) {
-		_, err := c.CollectionDetails(t.Context(), 1, nil)
+		_, err := c.CollectionDetails(t.Context(), 1, &CollectionDetailsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("CollectionImages", func(t *testing.T) {
-		_, err := c.CollectionImages(t.Context(), 1, nil)
+		_, err := c.CollectionImages(t.Context(), 1, &CollectionImagesParams{IncludeImageLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -250,7 +251,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ConfigurationCountries", func(t *testing.T) {
-		_, err := c.ConfigurationCountries(t.Context(), nil)
+		_, err := c.ConfigurationCountries(t.Context(), &ConfigurationCountriesParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -285,56 +286,63 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("CreditDetails", func(t *testing.T) {
-		_, err := c.CreditDetails(t.Context(), "sample", nil)
+		_, err := c.CreditDetails(t.Context(), "sample", &CreditDetailsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("DiscoverMovie", func(t *testing.T) {
-		_, err := c.DiscoverMovie(t.Context(), nil)
+		_, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleDotAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("DiscoverTv", func(t *testing.T) {
-		_, err := c.DiscoverTv(t.Context(), nil)
+		_, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateDotAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("FindByID", func(t *testing.T) {
+		_, err := c.FindByID(t.Context(), "sample", FindByIDParams{ExternalSource: ExternalSourceImdbID, Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GenreMovieList", func(t *testing.T) {
-		_, err := c.GenreMovieList(t.Context(), nil)
+		_, err := c.GenreMovieList(t.Context(), &GenreMovieListParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GenreTvList", func(t *testing.T) {
-		_, err := c.GenreTvList(t.Context(), nil)
+		_, err := c.GenreTvList(t.Context(), &GenreTvListParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GuestSessionRatedMovies", func(t *testing.T) {
-		_, err := c.GuestSessionRatedMovies(t.Context(), "sample", nil)
+		_, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTv", func(t *testing.T) {
-		_, err := c.GuestSessionRatedTv(t.Context(), "sample", nil)
+		_, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTvEpisodes", func(t *testing.T) {
-		_, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", nil)
+		_, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -348,84 +356,119 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("KeywordMovies", func(t *testing.T) {
-		_, err := c.KeywordMovies(t.Context(), "sample", nil)
+		_, err := c.KeywordMovies(t.Context(), "sample", &KeywordMoviesParams{IncludeAdult: true, Language: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("ListAddMovie", func(t *testing.T) {
+		_, err := c.ListAddMovie(t.Context(), 1, ListAddMovieParams{SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ListCheckItemStatus", func(t *testing.T) {
-		_, err := c.ListCheckItemStatus(t.Context(), 1, nil)
+		_, err := c.ListCheckItemStatus(t.Context(), 1, &ListCheckItemStatusParams{Language: "sample", MovieID: MovieID(1)})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("ListClear", func(t *testing.T) {
+		_, err := c.ListClear(t.Context(), 1, ListClearParams{SessionID: "sample", Confirm: true})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("ListCreate", func(t *testing.T) {
+		_, err := c.ListCreate(t.Context(), ListCreateParams{SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ListDetails", func(t *testing.T) {
-		_, err := c.ListDetails(t.Context(), 1, nil)
+		_, err := c.ListDetails(t.Context(), 1, &ListDetailsParams{Language: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("ListDelete", func(t *testing.T) {
+		_, err := c.ListDelete(t.Context(), 1, ListDeleteParams{SessionID: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("ListRemoveMovie", func(t *testing.T) {
+		_, err := c.ListRemoveMovie(t.Context(), 1, ListRemoveMovieParams{SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetNowPlaying", func(t *testing.T) {
-		_, err := c.GetNowPlaying(t.Context(), nil)
+		_, err := c.GetNowPlaying(t.Context(), &GetNowPlayingParams{Language: "sample", Page: 1, Region: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetPopular", func(t *testing.T) {
-		_, err := c.GetPopular(t.Context(), nil)
+		_, err := c.GetPopular(t.Context(), &GetPopularParams{Language: "sample", Page: 1, Region: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetTopRated", func(t *testing.T) {
-		_, err := c.GetTopRated(t.Context(), nil)
+		_, err := c.GetTopRated(t.Context(), &GetTopRatedParams{Language: "sample", Page: 1, Region: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetUpcoming", func(t *testing.T) {
-		_, err := c.GetUpcoming(t.Context(), nil)
+		_, err := c.GetUpcoming(t.Context(), &GetUpcomingParams{Language: "sample", Page: 1, Region: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetMovie", func(t *testing.T) {
-		_, err := c.GetMovie(t.Context(), MovieID(1), nil)
+		_, err := c.GetMovie(t.Context(), MovieID(1), &GetMovieParams{AppendToResponse: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieAccountStates", func(t *testing.T) {
-		_, err := c.MovieAccountStates(t.Context(), MovieID(1), nil)
+		_, err := c.MovieAccountStates(t.Context(), MovieID(1), &MovieAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetAlternativeTitles", func(t *testing.T) {
-		_, err := c.GetAlternativeTitles(t.Context(), MovieID(1), nil)
+		_, err := c.GetAlternativeTitles(t.Context(), MovieID(1), &GetAlternativeTitlesParams{Country: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieChanges", func(t *testing.T) {
-		_, err := c.MovieChanges(t.Context(), MovieID(1), nil)
+		_, err := c.MovieChanges(t.Context(), MovieID(1), &MovieChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieCredits", func(t *testing.T) {
-		_, err := c.MovieCredits(t.Context(), MovieID(1), nil)
+		_, err := c.MovieCredits(t.Context(), MovieID(1), &MovieCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -439,7 +482,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetMovieImages", func(t *testing.T) {
-		_, err := c.GetMovieImages(t.Context(), MovieID(1), nil)
+		_, err := c.GetMovieImages(t.Context(), MovieID(1), &GetMovieImagesParams{IncludeImageLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -460,14 +503,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("MovieLists", func(t *testing.T) {
-		_, err := c.MovieLists(t.Context(), MovieID(1), nil)
+		_, err := c.MovieLists(t.Context(), MovieID(1), &MovieListsParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieRecommendations", func(t *testing.T) {
-		err := c.MovieRecommendations(t.Context(), MovieID(1), nil)
+		err := c.MovieRecommendations(t.Context(), MovieID(1), &MovieRecommendationsParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -481,14 +524,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("MovieReviews", func(t *testing.T) {
-		_, err := c.MovieReviews(t.Context(), MovieID(1), nil)
+		_, err := c.MovieReviews(t.Context(), MovieID(1), &MovieReviewsParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieSimilar", func(t *testing.T) {
-		_, err := c.MovieSimilar(t.Context(), MovieID(1), nil)
+		_, err := c.MovieSimilar(t.Context(), MovieID(1), &MovieSimilarParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -502,7 +545,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("MovieVideos", func(t *testing.T) {
-		_, err := c.MovieVideos(t.Context(), MovieID(1), nil)
+		_, err := c.MovieVideos(t.Context(), MovieID(1), &MovieVideosParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -516,14 +559,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("MovieAddRating", func(t *testing.T) {
-		_, err := c.MovieAddRating(t.Context(), MovieID(1), nil, nil)
+		_, err := c.MovieAddRating(t.Context(), MovieID(1), &MovieAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("MovieDeleteRating", func(t *testing.T) {
-		_, err := c.MovieDeleteRating(t.Context(), MovieID(1), nil)
+		_, err := c.MovieDeleteRating(t.Context(), MovieID(1), &MovieDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -551,28 +594,28 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("PersonPopularList", func(t *testing.T) {
-		_, err := c.PersonPopularList(t.Context(), nil)
+		_, err := c.PersonPopularList(t.Context(), &PersonPopularListParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("PersonDetails", func(t *testing.T) {
-		_, err := c.PersonDetails(t.Context(), 1, nil)
+		_, err := c.PersonDetails(t.Context(), 1, &PersonDetailsParams{AppendToResponse: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("PersonChanges", func(t *testing.T) {
-		_, err := c.PersonChanges(t.Context(), 1, nil)
+		_, err := c.PersonChanges(t.Context(), 1, &PersonChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("PersonCombinedCredits", func(t *testing.T) {
-		_, err := c.PersonCombinedCredits(t.Context(), "sample", nil)
+		_, err := c.PersonCombinedCredits(t.Context(), "sample", &PersonCombinedCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -600,21 +643,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("PersonMovieCredits", func(t *testing.T) {
-		_, err := c.PersonMovieCredits(t.Context(), 1, nil)
+		_, err := c.PersonMovieCredits(t.Context(), 1, &PersonMovieCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("PersonTvCredits", func(t *testing.T) {
-		_, err := c.PersonTvCredits(t.Context(), 1, nil)
+		_, err := c.PersonTvCredits(t.Context(), 1, &PersonTvCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("PersonTaggedImages", func(t *testing.T) {
-		_, err := c.PersonTaggedImages(t.Context(), 1, nil)
+		_, err := c.PersonTaggedImages(t.Context(), 1, &PersonTaggedImagesParams{Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -634,78 +677,127 @@ func TestFake_Unimplemented(t *testing.T) {
 		}
 	})
 
+	t.Run("SearchCollection", func(t *testing.T) {
+		_, err := c.SearchCollection(t.Context(), SearchCollectionParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1, Region: "sample"})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchCompany", func(t *testing.T) {
+		_, err := c.SearchCompany(t.Context(), SearchCompanyParams{Query: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchKeyword", func(t *testing.T) {
+		_, err := c.SearchKeyword(t.Context(), SearchKeywordParams{Query: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchMovies", func(t *testing.T) {
+		_, err := c.SearchMovies(t.Context(), SearchMoviesParams{Query: "sample", IncludeAdult: true, Language: "sample", PrimaryReleaseYear: "sample", Page: 1, Region: "sample", Year: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchMulti", func(t *testing.T) {
+		_, err := c.SearchMulti(t.Context(), SearchMultiParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchPerson", func(t *testing.T) {
+		_, err := c.SearchPerson(t.Context(), SearchPersonParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
+	t.Run("SearchShows", func(t *testing.T) {
+		_, err := c.SearchShows(t.Context(), SearchShowsParams{Query: "sample", FirstAirDateYear: 1, IncludeAdult: true, Language: "sample", Page: 1, Year: 1})
+		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
+			t.Fatalf("got %v, want 501 Not Implemented", err)
+		}
+	})
+
 	t.Run("TrendingAll", func(t *testing.T) {
-		_, err := c.TrendingAll(t.Context(), TimeWindowDay, nil)
+		_, err := c.TrendingAll(t.Context(), TimeWindowDay, &TrendingAllParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TrendingMovies", func(t *testing.T) {
-		_, err := c.TrendingMovies(t.Context(), TimeWindowDay, nil)
+		_, err := c.TrendingMovies(t.Context(), TimeWindowDay, &TrendingMoviesParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TrendingPeople", func(t *testing.T) {
-		_, err := c.TrendingPeople(t.Context(), TimeWindowDay, nil)
+		_, err := c.TrendingPeople(t.Context(), TimeWindowDay, &TrendingPeopleParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TrendingTv", func(t *testing.T) {
-		_, err := c.TrendingTv(t.Context(), TimeWindowDay, nil)
+		_, err := c.TrendingTv(t.Context(), TimeWindowDay, &TrendingTvParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesAiringTodayList", func(t *testing.T) {
-		_, err := c.TvSeriesAiringTodayList(t.Context(), nil)
+		_, err := c.TvSeriesAiringTodayList(t.Context(), &TvSeriesAiringTodayListParams{Language: "sample", Page: 1, Timezone: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesOnTheAirList", func(t *testing.T) {
-		_, err := c.TvSeriesOnTheAirList(t.Context(), nil)
+		_, err := c.TvSeriesOnTheAirList(t.Context(), &TvSeriesOnTheAirListParams{Language: "sample", Page: 1, Timezone: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesPopularList", func(t *testing.T) {
-		_, err := c.TvSeriesPopularList(t.Context(), nil)
+		_, err := c.TvSeriesPopularList(t.Context(), &TvSeriesPopularListParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesTopRatedList", func(t *testing.T) {
-		_, err := c.TvSeriesTopRatedList(t.Context(), nil)
+		_, err := c.TvSeriesTopRatedList(t.Context(), &TvSeriesTopRatedListParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetShow", func(t *testing.T) {
-		_, err := c.GetShow(t.Context(), ShowID(1), nil)
+		_, err := c.GetShow(t.Context(), ShowID(1), &GetShowParams{AppendToResponse: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesAccountStates", func(t *testing.T) {
-		_, err := c.TvSeriesAccountStates(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesAccountStates(t.Context(), ShowID(1), &TvSeriesAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesAggregateCredits", func(t *testing.T) {
-		_, err := c.TvSeriesAggregateCredits(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesAggregateCredits(t.Context(), ShowID(1), &TvSeriesAggregateCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -719,7 +811,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetShowChanges", func(t *testing.T) {
-		_, err := c.GetShowChanges(t.Context(), ShowID(1), nil)
+		_, err := c.GetShowChanges(t.Context(), ShowID(1), &GetShowChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -733,7 +825,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeriesCredits", func(t *testing.T) {
-		_, err := c.TvSeriesCredits(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesCredits(t.Context(), ShowID(1), &TvSeriesCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -754,7 +846,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeriesImages", func(t *testing.T) {
-		_, err := c.TvSeriesImages(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesImages(t.Context(), ShowID(1), &TvSeriesImagesParams{IncludeImageLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -775,21 +867,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ListsCopy", func(t *testing.T) {
-		_, err := c.ListsCopy(t.Context(), ShowID(1), nil)
+		_, err := c.ListsCopy(t.Context(), ShowID(1), &ListsCopyParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesRecommendations", func(t *testing.T) {
-		_, err := c.TvSeriesRecommendations(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesRecommendations(t.Context(), ShowID(1), &TvSeriesRecommendationsParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesReviews", func(t *testing.T) {
-		_, err := c.TvSeriesReviews(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesReviews(t.Context(), ShowID(1), &TvSeriesReviewsParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -803,7 +895,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeriesSimilar", func(t *testing.T) {
-		_, err := c.TvSeriesSimilar(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesSimilar(t.Context(), ShowID(1), &TvSeriesSimilarParams{Language: "sample", Page: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -817,7 +909,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeriesVideos", func(t *testing.T) {
-		_, err := c.TvSeriesVideos(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesVideos(t.Context(), ShowID(1), &TvSeriesVideosParams{IncludeVideoLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -831,49 +923,49 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeriesAddRating", func(t *testing.T) {
-		_, err := c.TvSeriesAddRating(t.Context(), ShowID(1), nil, nil)
+		_, err := c.TvSeriesAddRating(t.Context(), ShowID(1), &TvSeriesAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeriesDeleteRating", func(t *testing.T) {
-		_, err := c.TvSeriesDeleteRating(t.Context(), ShowID(1), nil)
+		_, err := c.TvSeriesDeleteRating(t.Context(), ShowID(1), &TvSeriesDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetShowSeason", func(t *testing.T) {
-		_, err := c.GetShowSeason(t.Context(), ShowID(1), 1, nil)
+		_, err := c.GetShowSeason(t.Context(), ShowID(1), 1, &GetShowSeasonParams{AppendToResponse: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeasonAccountStates", func(t *testing.T) {
-		_, err := c.TvSeasonAccountStates(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonAccountStates(t.Context(), ShowID(1), 1, &TvSeasonAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeasonAggregateCredits", func(t *testing.T) {
-		_, err := c.TvSeasonAggregateCredits(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonAggregateCredits(t.Context(), ShowID(1), 1, &TvSeasonAggregateCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetSeasonChanges", func(t *testing.T) {
-		_, err := c.GetSeasonChanges(t.Context(), SeasonID(1), nil)
+		_, err := c.GetSeasonChanges(t.Context(), SeasonID(1), &GetSeasonChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeasonCredits", func(t *testing.T) {
-		_, err := c.TvSeasonCredits(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonCredits(t.Context(), ShowID(1), 1, &TvSeasonCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -887,7 +979,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeasonImages", func(t *testing.T) {
-		_, err := c.TvSeasonImages(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonImages(t.Context(), ShowID(1), 1, &TvSeasonImagesParams{IncludeImageLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -901,28 +993,28 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvSeasonVideos", func(t *testing.T) {
-		_, err := c.TvSeasonVideos(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonVideos(t.Context(), ShowID(1), 1, &TvSeasonVideosParams{IncludeVideoLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvSeasonWatchProviders", func(t *testing.T) {
-		_, err := c.TvSeasonWatchProviders(t.Context(), ShowID(1), 1, nil)
+		_, err := c.TvSeasonWatchProviders(t.Context(), ShowID(1), 1, &TvSeasonWatchProvidersParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetEpisodeDetails", func(t *testing.T) {
-		_, err := c.GetEpisodeDetails(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.GetEpisodeDetails(t.Context(), ShowID(1), 1, 1, &GetEpisodeDetailsParams{AppendToResponse: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvEpisodeAccountStates", func(t *testing.T) {
-		_, err := c.TvEpisodeAccountStates(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.TvEpisodeAccountStates(t.Context(), ShowID(1), 1, 1, &TvEpisodeAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -936,7 +1028,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeCredits", func(t *testing.T) {
-		_, err := c.TvEpisodeCredits(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.TvEpisodeCredits(t.Context(), ShowID(1), 1, 1, &TvEpisodeCreditsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -950,7 +1042,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeImages", func(t *testing.T) {
-		_, err := c.TvEpisodeImages(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.TvEpisodeImages(t.Context(), ShowID(1), 1, 1, &TvEpisodeImagesParams{IncludeImageLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -964,21 +1056,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeVideos", func(t *testing.T) {
-		_, err := c.TvEpisodeVideos(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.TvEpisodeVideos(t.Context(), ShowID(1), 1, 1, &TvEpisodeVideosParams{IncludeVideoLanguage: "sample", Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvEpisodeAddRating", func(t *testing.T) {
-		_, err := c.TvEpisodeAddRating(t.Context(), ShowID(1), 1, 1, nil, nil)
+		_, err := c.TvEpisodeAddRating(t.Context(), ShowID(1), 1, 1, &TvEpisodeAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil)
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("TvEpisodeDeleteRating", func(t *testing.T) {
-		_, err := c.TvEpisodeDeleteRating(t.Context(), ShowID(1), 1, 1, nil)
+		_, err := c.TvEpisodeDeleteRating(t.Context(), ShowID(1), 1, 1, &TvEpisodeDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -992,21 +1084,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("WatchProvidersAvailableRegions", func(t *testing.T) {
-		_, err := c.WatchProvidersAvailableRegions(t.Context(), nil)
+		_, err := c.WatchProvidersAvailableRegions(t.Context(), &WatchProvidersAvailableRegionsParams{Language: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("WatchProvidersMovieList", func(t *testing.T) {
-		_, err := c.WatchProvidersMovieList(t.Context(), nil)
+		_, err := c.WatchProvidersMovieList(t.Context(), &WatchProvidersMovieListParams{Language: "sample", WatchRegion: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("WatchProviderTvList", func(t *testing.T) {
-		_, err := c.WatchProviderTvList(t.Context(), nil)
+		_, err := c.WatchProviderTvList(t.Context(), &WatchProviderTvListParams{Language: "sample", WatchRegion: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1168,6 +1260,10 @@ func (answering) DiscoverTv(context.Context, *DiscoverTvParams) (*DiscoverTv, er
 	return new(DiscoverTv), nil
 }
 
+func (answering) FindByID(context.Context, string, FindByIDParams) (*FindByIDOk, error) {
+	return new(FindByIDOk), nil
+}
+
 func (answering) GenreMovieList(context.Context, *GenreMovieListParams) (*GenreTvList, error) {
 	return new(GenreTvList), nil
 }
@@ -1196,12 +1292,32 @@ func (answering) KeywordMovies(context.Context, string, *KeywordMoviesParams) (*
 	return new(KeywordMoviesOk), nil
 }
 
+func (answering) ListAddMovie(context.Context, int32, ListAddMovieParams, *ListAddMovie) (*ListClear, error) {
+	return new(ListClear), nil
+}
+
 func (answering) ListCheckItemStatus(context.Context, int32, *ListCheckItemStatusParams) (*ListCheckItemStatusOk, error) {
 	return new(ListCheckItemStatusOk), nil
 }
 
+func (answering) ListClear(context.Context, int32, ListClearParams) (*ListClear, error) {
+	return new(ListClear), nil
+}
+
+func (answering) ListCreate(context.Context, ListCreateParams, *ListCreate) (*ListCreateOk, error) {
+	return new(ListCreateOk), nil
+}
+
 func (answering) ListDetails(context.Context, int32, *ListDetailsParams) (*ListDetailsOk, error) {
 	return new(ListDetailsOk), nil
+}
+
+func (answering) ListDelete(context.Context, int32, ListDeleteParams) (*ListClear, error) {
+	return new(ListClear), nil
+}
+
+func (answering) ListRemoveMovie(context.Context, int32, ListRemoveMovieParams, *ListCreate) (*ListClear, error) {
+	return new(ListClear), nil
 }
 
 func (answering) GetNowPlaying(context.Context, *GetNowPlayingParams) (*MovieNowPlayingListOk, error) {
@@ -1354,6 +1470,34 @@ func (answering) Translations(context.Context, int32) (*TranslationsOk, error) {
 
 func (answering) ReviewDetails(context.Context, string) (*ReviewDetailsOk, error) {
 	return new(ReviewDetailsOk), nil
+}
+
+func (answering) SearchCollection(context.Context, SearchCollectionParams) (*SearchCollectionOk, error) {
+	return new(SearchCollectionOk), nil
+}
+
+func (answering) SearchCompany(context.Context, SearchCompanyParams) (*SearchCompanyOk, error) {
+	return new(SearchCompanyOk), nil
+}
+
+func (answering) SearchKeyword(context.Context, SearchKeywordParams) (*SearchKeywordOk, error) {
+	return new(SearchKeywordOk), nil
+}
+
+func (answering) SearchMovies(context.Context, SearchMoviesParams) (*MoviesResultPage, error) {
+	return new(MoviesResultPage), nil
+}
+
+func (answering) SearchMulti(context.Context, SearchMultiParams) (*SearchMultiOk, error) {
+	return new(SearchMultiOk), nil
+}
+
+func (answering) SearchPerson(context.Context, SearchPersonParams) (*SearchPersonOk, error) {
+	return new(SearchPersonOk), nil
+}
+
+func (answering) SearchShows(context.Context, SearchShowsParams) (*ShowsResultPage, error) {
+	return new(ShowsResultPage), nil
 }
 
 func (answering) TrendingAll(context.Context, TimeWindow, *TrendingAllParams) (*TrendingAll, error) {
@@ -1602,67 +1746,67 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("AccountDetails", func(t *testing.T) {
-		if _, err := c.AccountDetails(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountDetails(t.Context(), 1, &AccountDetailsParams{SessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountAddFavorite", func(t *testing.T) {
-		if _, err := c.AccountAddFavorite(t.Context(), 1, nil, nil); err != nil {
+		if _, err := c.AccountAddFavorite(t.Context(), 1, &AccountAddFavoriteParams{SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountAddToWatchlist", func(t *testing.T) {
-		if _, err := c.AccountAddToWatchlist(t.Context(), 1, nil, nil); err != nil {
+		if _, err := c.AccountAddToWatchlist(t.Context(), 1, &AccountAddToWatchlistParams{SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountGetFavorites", func(t *testing.T) {
-		if _, err := c.AccountGetFavorites(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountFavoriteTv", func(t *testing.T) {
-		if _, err := c.AccountFavoriteTv(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountLists", func(t *testing.T) {
-		if _, err := c.AccountLists(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountLists(t.Context(), 1, &AccountListsParams{Page: 1, SessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountRatedMovies", func(t *testing.T) {
-		if _, err := c.AccountRatedMovies(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountRatedTv", func(t *testing.T) {
-		if _, err := c.AccountRatedTv(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetRatedTvEpisodes", func(t *testing.T) {
-		if _, err := c.GetRatedTvEpisodes(t.Context(), 1, nil); err != nil {
+		if _, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountWatchlistMovies", func(t *testing.T) {
-		if _, err := c.AccountWatchlistMovies(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountWatchlistTv", func(t *testing.T) {
-		if _, err := c.AccountWatchlistTv(t.Context(), 1, nil); err != nil {
+		if _, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1716,31 +1860,31 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ChangesMovieList", func(t *testing.T) {
-		if _, err := c.ChangesMovieList(t.Context(), nil); err != nil {
+		if _, err := c.ChangesMovieList(t.Context(), &ChangesMovieListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ChangesPeopleList", func(t *testing.T) {
-		if _, err := c.ChangesPeopleList(t.Context(), nil); err != nil {
+		if _, err := c.ChangesPeopleList(t.Context(), &ChangesPeopleListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ChangesTvList", func(t *testing.T) {
-		if _, err := c.ChangesTvList(t.Context(), nil); err != nil {
+		if _, err := c.ChangesTvList(t.Context(), &ChangesTvListParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("CollectionDetails", func(t *testing.T) {
-		if _, err := c.CollectionDetails(t.Context(), 1, nil); err != nil {
+		if _, err := c.CollectionDetails(t.Context(), 1, &CollectionDetailsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("CollectionImages", func(t *testing.T) {
-		if _, err := c.CollectionImages(t.Context(), 1, nil); err != nil {
+		if _, err := c.CollectionImages(t.Context(), 1, &CollectionImagesParams{IncludeImageLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1776,7 +1920,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ConfigurationCountries", func(t *testing.T) {
-		if _, err := c.ConfigurationCountries(t.Context(), nil); err != nil {
+		if _, err := c.ConfigurationCountries(t.Context(), &ConfigurationCountriesParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1806,49 +1950,55 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("CreditDetails", func(t *testing.T) {
-		if _, err := c.CreditDetails(t.Context(), "sample", nil); err != nil {
+		if _, err := c.CreditDetails(t.Context(), "sample", &CreditDetailsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("DiscoverMovie", func(t *testing.T) {
-		if _, err := c.DiscoverMovie(t.Context(), nil); err != nil {
+		if _, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleDotAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("DiscoverTv", func(t *testing.T) {
-		if _, err := c.DiscoverTv(t.Context(), nil); err != nil {
+		if _, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateDotAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("FindByID", func(t *testing.T) {
+		if _, err := c.FindByID(t.Context(), "sample", FindByIDParams{ExternalSource: ExternalSourceImdbID, Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GenreMovieList", func(t *testing.T) {
-		if _, err := c.GenreMovieList(t.Context(), nil); err != nil {
+		if _, err := c.GenreMovieList(t.Context(), &GenreMovieListParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GenreTvList", func(t *testing.T) {
-		if _, err := c.GenreTvList(t.Context(), nil); err != nil {
+		if _, err := c.GenreTvList(t.Context(), &GenreTvListParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GuestSessionRatedMovies", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedMovies(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTv", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedTv(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTvEpisodes", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", nil); err != nil {
+		if _, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1860,73 +2010,103 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("KeywordMovies", func(t *testing.T) {
-		if _, err := c.KeywordMovies(t.Context(), "sample", nil); err != nil {
+		if _, err := c.KeywordMovies(t.Context(), "sample", &KeywordMoviesParams{IncludeAdult: true, Language: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("ListAddMovie", func(t *testing.T) {
+		if _, err := c.ListAddMovie(t.Context(), 1, ListAddMovieParams{SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ListCheckItemStatus", func(t *testing.T) {
-		if _, err := c.ListCheckItemStatus(t.Context(), 1, nil); err != nil {
+		if _, err := c.ListCheckItemStatus(t.Context(), 1, &ListCheckItemStatusParams{Language: "sample", MovieID: MovieID(1)}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("ListClear", func(t *testing.T) {
+		if _, err := c.ListClear(t.Context(), 1, ListClearParams{SessionID: "sample", Confirm: true}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("ListCreate", func(t *testing.T) {
+		if _, err := c.ListCreate(t.Context(), ListCreateParams{SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ListDetails", func(t *testing.T) {
-		if _, err := c.ListDetails(t.Context(), 1, nil); err != nil {
+		if _, err := c.ListDetails(t.Context(), 1, &ListDetailsParams{Language: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("ListDelete", func(t *testing.T) {
+		if _, err := c.ListDelete(t.Context(), 1, ListDeleteParams{SessionID: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("ListRemoveMovie", func(t *testing.T) {
+		if _, err := c.ListRemoveMovie(t.Context(), 1, ListRemoveMovieParams{SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetNowPlaying", func(t *testing.T) {
-		if _, err := c.GetNowPlaying(t.Context(), nil); err != nil {
+		if _, err := c.GetNowPlaying(t.Context(), &GetNowPlayingParams{Language: "sample", Page: 1, Region: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetPopular", func(t *testing.T) {
-		if _, err := c.GetPopular(t.Context(), nil); err != nil {
+		if _, err := c.GetPopular(t.Context(), &GetPopularParams{Language: "sample", Page: 1, Region: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetTopRated", func(t *testing.T) {
-		if _, err := c.GetTopRated(t.Context(), nil); err != nil {
+		if _, err := c.GetTopRated(t.Context(), &GetTopRatedParams{Language: "sample", Page: 1, Region: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetUpcoming", func(t *testing.T) {
-		if _, err := c.GetUpcoming(t.Context(), nil); err != nil {
+		if _, err := c.GetUpcoming(t.Context(), &GetUpcomingParams{Language: "sample", Page: 1, Region: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetMovie", func(t *testing.T) {
-		if _, err := c.GetMovie(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.GetMovie(t.Context(), MovieID(1), &GetMovieParams{AppendToResponse: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieAccountStates", func(t *testing.T) {
-		if _, err := c.MovieAccountStates(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieAccountStates(t.Context(), MovieID(1), &MovieAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetAlternativeTitles", func(t *testing.T) {
-		if _, err := c.GetAlternativeTitles(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.GetAlternativeTitles(t.Context(), MovieID(1), &GetAlternativeTitlesParams{Country: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieChanges", func(t *testing.T) {
-		if _, err := c.MovieChanges(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieChanges(t.Context(), MovieID(1), &MovieChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieCredits", func(t *testing.T) {
-		if _, err := c.MovieCredits(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieCredits(t.Context(), MovieID(1), &MovieCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1938,7 +2118,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetMovieImages", func(t *testing.T) {
-		if _, err := c.GetMovieImages(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.GetMovieImages(t.Context(), MovieID(1), &GetMovieImagesParams{IncludeImageLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1956,13 +2136,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("MovieLists", func(t *testing.T) {
-		if _, err := c.MovieLists(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieLists(t.Context(), MovieID(1), &MovieListsParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieRecommendations", func(t *testing.T) {
-		if err := c.MovieRecommendations(t.Context(), MovieID(1), nil); err != nil {
+		if err := c.MovieRecommendations(t.Context(), MovieID(1), &MovieRecommendationsParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1974,13 +2154,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("MovieReviews", func(t *testing.T) {
-		if _, err := c.MovieReviews(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieReviews(t.Context(), MovieID(1), &MovieReviewsParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieSimilar", func(t *testing.T) {
-		if _, err := c.MovieSimilar(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieSimilar(t.Context(), MovieID(1), &MovieSimilarParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1992,7 +2172,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("MovieVideos", func(t *testing.T) {
-		if _, err := c.MovieVideos(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieVideos(t.Context(), MovieID(1), &MovieVideosParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2004,13 +2184,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("MovieAddRating", func(t *testing.T) {
-		if _, err := c.MovieAddRating(t.Context(), MovieID(1), nil, nil); err != nil {
+		if _, err := c.MovieAddRating(t.Context(), MovieID(1), &MovieAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("MovieDeleteRating", func(t *testing.T) {
-		if _, err := c.MovieDeleteRating(t.Context(), MovieID(1), nil); err != nil {
+		if _, err := c.MovieDeleteRating(t.Context(), MovieID(1), &MovieDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2034,25 +2214,25 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("PersonPopularList", func(t *testing.T) {
-		if _, err := c.PersonPopularList(t.Context(), nil); err != nil {
+		if _, err := c.PersonPopularList(t.Context(), &PersonPopularListParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("PersonDetails", func(t *testing.T) {
-		if _, err := c.PersonDetails(t.Context(), 1, nil); err != nil {
+		if _, err := c.PersonDetails(t.Context(), 1, &PersonDetailsParams{AppendToResponse: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("PersonChanges", func(t *testing.T) {
-		if _, err := c.PersonChanges(t.Context(), 1, nil); err != nil {
+		if _, err := c.PersonChanges(t.Context(), 1, &PersonChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("PersonCombinedCredits", func(t *testing.T) {
-		if _, err := c.PersonCombinedCredits(t.Context(), "sample", nil); err != nil {
+		if _, err := c.PersonCombinedCredits(t.Context(), "sample", &PersonCombinedCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2076,19 +2256,19 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("PersonMovieCredits", func(t *testing.T) {
-		if _, err := c.PersonMovieCredits(t.Context(), 1, nil); err != nil {
+		if _, err := c.PersonMovieCredits(t.Context(), 1, &PersonMovieCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("PersonTvCredits", func(t *testing.T) {
-		if _, err := c.PersonTvCredits(t.Context(), 1, nil); err != nil {
+		if _, err := c.PersonTvCredits(t.Context(), 1, &PersonTvCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("PersonTaggedImages", func(t *testing.T) {
-		if _, err := c.PersonTaggedImages(t.Context(), 1, nil); err != nil {
+		if _, err := c.PersonTaggedImages(t.Context(), 1, &PersonTaggedImagesParams{Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2105,68 +2285,110 @@ func TestFake_Answered(t *testing.T) {
 		}
 	})
 
+	t.Run("SearchCollection", func(t *testing.T) {
+		if _, err := c.SearchCollection(t.Context(), SearchCollectionParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1, Region: "sample"}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchCompany", func(t *testing.T) {
+		if _, err := c.SearchCompany(t.Context(), SearchCompanyParams{Query: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchKeyword", func(t *testing.T) {
+		if _, err := c.SearchKeyword(t.Context(), SearchKeywordParams{Query: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchMovies", func(t *testing.T) {
+		if _, err := c.SearchMovies(t.Context(), SearchMoviesParams{Query: "sample", IncludeAdult: true, Language: "sample", PrimaryReleaseYear: "sample", Page: 1, Region: "sample", Year: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchMulti", func(t *testing.T) {
+		if _, err := c.SearchMulti(t.Context(), SearchMultiParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchPerson", func(t *testing.T) {
+		if _, err := c.SearchPerson(t.Context(), SearchPersonParams{Query: "sample", IncludeAdult: true, Language: "sample", Page: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("SearchShows", func(t *testing.T) {
+		if _, err := c.SearchShows(t.Context(), SearchShowsParams{Query: "sample", FirstAirDateYear: 1, IncludeAdult: true, Language: "sample", Page: 1, Year: 1}); err != nil {
+			t.Fatal(err)
+		}
+	})
+
 	t.Run("TrendingAll", func(t *testing.T) {
-		if _, err := c.TrendingAll(t.Context(), TimeWindowDay, nil); err != nil {
+		if _, err := c.TrendingAll(t.Context(), TimeWindowDay, &TrendingAllParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TrendingMovies", func(t *testing.T) {
-		if _, err := c.TrendingMovies(t.Context(), TimeWindowDay, nil); err != nil {
+		if _, err := c.TrendingMovies(t.Context(), TimeWindowDay, &TrendingMoviesParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TrendingPeople", func(t *testing.T) {
-		if _, err := c.TrendingPeople(t.Context(), TimeWindowDay, nil); err != nil {
+		if _, err := c.TrendingPeople(t.Context(), TimeWindowDay, &TrendingPeopleParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TrendingTv", func(t *testing.T) {
-		if _, err := c.TrendingTv(t.Context(), TimeWindowDay, nil); err != nil {
+		if _, err := c.TrendingTv(t.Context(), TimeWindowDay, &TrendingTvParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesAiringTodayList", func(t *testing.T) {
-		if _, err := c.TvSeriesAiringTodayList(t.Context(), nil); err != nil {
+		if _, err := c.TvSeriesAiringTodayList(t.Context(), &TvSeriesAiringTodayListParams{Language: "sample", Page: 1, Timezone: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesOnTheAirList", func(t *testing.T) {
-		if _, err := c.TvSeriesOnTheAirList(t.Context(), nil); err != nil {
+		if _, err := c.TvSeriesOnTheAirList(t.Context(), &TvSeriesOnTheAirListParams{Language: "sample", Page: 1, Timezone: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesPopularList", func(t *testing.T) {
-		if _, err := c.TvSeriesPopularList(t.Context(), nil); err != nil {
+		if _, err := c.TvSeriesPopularList(t.Context(), &TvSeriesPopularListParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesTopRatedList", func(t *testing.T) {
-		if _, err := c.TvSeriesTopRatedList(t.Context(), nil); err != nil {
+		if _, err := c.TvSeriesTopRatedList(t.Context(), &TvSeriesTopRatedListParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetShow", func(t *testing.T) {
-		if _, err := c.GetShow(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.GetShow(t.Context(), ShowID(1), &GetShowParams{AppendToResponse: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesAccountStates", func(t *testing.T) {
-		if _, err := c.TvSeriesAccountStates(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesAccountStates(t.Context(), ShowID(1), &TvSeriesAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesAggregateCredits", func(t *testing.T) {
-		if _, err := c.TvSeriesAggregateCredits(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesAggregateCredits(t.Context(), ShowID(1), &TvSeriesAggregateCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2178,7 +2400,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetShowChanges", func(t *testing.T) {
-		if _, err := c.GetShowChanges(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.GetShowChanges(t.Context(), ShowID(1), &GetShowChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2190,7 +2412,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeriesCredits", func(t *testing.T) {
-		if _, err := c.TvSeriesCredits(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesCredits(t.Context(), ShowID(1), &TvSeriesCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2208,7 +2430,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeriesImages", func(t *testing.T) {
-		if _, err := c.TvSeriesImages(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesImages(t.Context(), ShowID(1), &TvSeriesImagesParams{IncludeImageLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2226,19 +2448,19 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ListsCopy", func(t *testing.T) {
-		if _, err := c.ListsCopy(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.ListsCopy(t.Context(), ShowID(1), &ListsCopyParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesRecommendations", func(t *testing.T) {
-		if _, err := c.TvSeriesRecommendations(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesRecommendations(t.Context(), ShowID(1), &TvSeriesRecommendationsParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesReviews", func(t *testing.T) {
-		if _, err := c.TvSeriesReviews(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesReviews(t.Context(), ShowID(1), &TvSeriesReviewsParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2250,7 +2472,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeriesSimilar", func(t *testing.T) {
-		if _, err := c.TvSeriesSimilar(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesSimilar(t.Context(), ShowID(1), &TvSeriesSimilarParams{Language: "sample", Page: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2262,7 +2484,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeriesVideos", func(t *testing.T) {
-		if _, err := c.TvSeriesVideos(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesVideos(t.Context(), ShowID(1), &TvSeriesVideosParams{IncludeVideoLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2274,43 +2496,43 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeriesAddRating", func(t *testing.T) {
-		if _, err := c.TvSeriesAddRating(t.Context(), ShowID(1), nil, nil); err != nil {
+		if _, err := c.TvSeriesAddRating(t.Context(), ShowID(1), &TvSeriesAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeriesDeleteRating", func(t *testing.T) {
-		if _, err := c.TvSeriesDeleteRating(t.Context(), ShowID(1), nil); err != nil {
+		if _, err := c.TvSeriesDeleteRating(t.Context(), ShowID(1), &TvSeriesDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetShowSeason", func(t *testing.T) {
-		if _, err := c.GetShowSeason(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.GetShowSeason(t.Context(), ShowID(1), 1, &GetShowSeasonParams{AppendToResponse: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeasonAccountStates", func(t *testing.T) {
-		if _, err := c.TvSeasonAccountStates(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonAccountStates(t.Context(), ShowID(1), 1, &TvSeasonAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeasonAggregateCredits", func(t *testing.T) {
-		if _, err := c.TvSeasonAggregateCredits(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonAggregateCredits(t.Context(), ShowID(1), 1, &TvSeasonAggregateCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetSeasonChanges", func(t *testing.T) {
-		if _, err := c.GetSeasonChanges(t.Context(), SeasonID(1), nil); err != nil {
+		if _, err := c.GetSeasonChanges(t.Context(), SeasonID(1), &GetSeasonChangesParams{EndDate: civil.Date{Year: 2026, Month: 1, Day: 2}, Page: 1, StartDate: civil.Date{Year: 2026, Month: 1, Day: 2}}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeasonCredits", func(t *testing.T) {
-		if _, err := c.TvSeasonCredits(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonCredits(t.Context(), ShowID(1), 1, &TvSeasonCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2322,7 +2544,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeasonImages", func(t *testing.T) {
-		if _, err := c.TvSeasonImages(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonImages(t.Context(), ShowID(1), 1, &TvSeasonImagesParams{IncludeImageLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2334,25 +2556,25 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvSeasonVideos", func(t *testing.T) {
-		if _, err := c.TvSeasonVideos(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonVideos(t.Context(), ShowID(1), 1, &TvSeasonVideosParams{IncludeVideoLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvSeasonWatchProviders", func(t *testing.T) {
-		if _, err := c.TvSeasonWatchProviders(t.Context(), ShowID(1), 1, nil); err != nil {
+		if _, err := c.TvSeasonWatchProviders(t.Context(), ShowID(1), 1, &TvSeasonWatchProvidersParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetEpisodeDetails", func(t *testing.T) {
-		if _, err := c.GetEpisodeDetails(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.GetEpisodeDetails(t.Context(), ShowID(1), 1, 1, &GetEpisodeDetailsParams{AppendToResponse: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvEpisodeAccountStates", func(t *testing.T) {
-		if _, err := c.TvEpisodeAccountStates(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.TvEpisodeAccountStates(t.Context(), ShowID(1), 1, 1, &TvEpisodeAccountStatesParams{SessionID: "sample", GuestSessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2364,7 +2586,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeCredits", func(t *testing.T) {
-		if _, err := c.TvEpisodeCredits(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.TvEpisodeCredits(t.Context(), ShowID(1), 1, 1, &TvEpisodeCreditsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2376,7 +2598,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeImages", func(t *testing.T) {
-		if _, err := c.TvEpisodeImages(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.TvEpisodeImages(t.Context(), ShowID(1), 1, 1, &TvEpisodeImagesParams{IncludeImageLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2388,19 +2610,19 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("TvEpisodeVideos", func(t *testing.T) {
-		if _, err := c.TvEpisodeVideos(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.TvEpisodeVideos(t.Context(), ShowID(1), 1, 1, &TvEpisodeVideosParams{IncludeVideoLanguage: "sample", Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvEpisodeAddRating", func(t *testing.T) {
-		if _, err := c.TvEpisodeAddRating(t.Context(), ShowID(1), 1, 1, nil, nil); err != nil {
+		if _, err := c.TvEpisodeAddRating(t.Context(), ShowID(1), 1, 1, &TvEpisodeAddRatingParams{GuestSessionID: "sample", SessionID: "sample"}, nil); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("TvEpisodeDeleteRating", func(t *testing.T) {
-		if _, err := c.TvEpisodeDeleteRating(t.Context(), ShowID(1), 1, 1, nil); err != nil {
+		if _, err := c.TvEpisodeDeleteRating(t.Context(), ShowID(1), 1, 1, &TvEpisodeDeleteRatingParams{GuestSessionID: "sample", SessionID: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2412,20 +2634,2060 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("WatchProvidersAvailableRegions", func(t *testing.T) {
-		if _, err := c.WatchProvidersAvailableRegions(t.Context(), nil); err != nil {
+		if _, err := c.WatchProvidersAvailableRegions(t.Context(), &WatchProvidersAvailableRegionsParams{Language: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("WatchProvidersMovieList", func(t *testing.T) {
-		if _, err := c.WatchProvidersMovieList(t.Context(), nil); err != nil {
+		if _, err := c.WatchProvidersMovieList(t.Context(), &WatchProvidersMovieListParams{Language: "sample", WatchRegion: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("WatchProviderTvList", func(t *testing.T) {
-		if _, err := c.WatchProviderTvList(t.Context(), nil); err != nil {
+		if _, err := c.WatchProviderTvList(t.Context(), &WatchProviderTvListParams{Language: "sample", WatchRegion: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
+}
+
+// TestFake_BadRequest sends each parameter the server parses a value it cannot read, every other one valid: the
+// server must refuse the request before the fake is asked.
+func TestFake_BadRequest(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterService(UnimplementedService{}, mux, "/3")
+
+	t.Run("AccountDetails/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountAddFavorite/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/account/x/favorite", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountAddToWatchlist/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/account/x/watchlist", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountGetFavorites/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/favorite/movies", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountGetFavorites/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/favorite/movies?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountFavoriteTv/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/favorite/tv", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountFavoriteTv/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/favorite/tv?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountLists/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/lists", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountLists/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/lists?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountRatedMovies/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/rated/movies", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountRatedMovies/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/rated/movies?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountRatedTv/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/rated/tv", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountRatedTv/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/rated/tv?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetRatedTvEpisodes/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/rated/tv/episodes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetRatedTvEpisodes/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/rated/tv/episodes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountWatchlistMovies/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/watchlist/movies", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountWatchlistMovies/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/watchlist/movies?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountWatchlistTv/account_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/x/watchlist/tv", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AccountWatchlistTv/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/account/1/watchlist/tv?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesMovieList/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesMovieList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesMovieList/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesPeopleList/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesPeopleList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesPeopleList/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesTvList/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesTvList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ChangesTvList/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CollectionDetails/collection_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/collection/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CollectionImages/collection_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/collection/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CollectionTranslations/collection_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/collection/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CompanyDetails/company_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/company/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CompanyAlternativeNames/company_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/company/x/alternative_names", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("CompanyImages/company_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/company/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/include_video", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?include_video=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/primary_release_year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?primary_release_year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/primary_release_date.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?primary_release_date.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/primary_release_date.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?primary_release_date.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/release_date.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?release_date.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/release_date.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?release_date.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/vote_average.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?vote_average.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/vote_average.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?vote_average.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/vote_count.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?vote_count.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/vote_count.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?vote_count.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/with_release_type", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?with_release_type=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/with_runtime.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?with_runtime.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/with_runtime.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?with_runtime.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverMovie/year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/movie?year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/air_date.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?air_date.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/air_date.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?air_date.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/first_air_date_year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?first_air_date_year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/first_air_date.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?first_air_date.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/first_air_date.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?first_air_date.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/include_null_first_air_dates", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?include_null_first_air_dates=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/screened_theatrically", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?screened_theatrically=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/vote_average.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?vote_average.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/vote_average.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?vote_average.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/vote_count.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?vote_count.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/vote_count.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?vote_count.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/with_networks", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?with_networks=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/with_runtime.gte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?with_runtime.gte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DiscoverTv/with_runtime.lte", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/discover/tv?with_runtime.lte=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GuestSessionRatedMovies/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/guest_session/sample/rated/movies?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GuestSessionRatedTv/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/guest_session/sample/rated/tv?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GuestSessionRatedTvEpisodes/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/guest_session/sample/rated/tv/episodes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("KeywordDetails/keyword_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/keyword/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("KeywordMovies/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/keyword/sample/movies?include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("KeywordMovies/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/keyword/sample/movies?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListAddMovie/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/list/x/add_item?session_id=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListCheckItemStatus/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/list/x/item_status", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListCheckItemStatus/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/list/1/item_status?movie_id=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListClear/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/list/x/clear?session_id=sample&confirm=true", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListClear/confirm", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/list/1/clear?session_id=sample&confirm=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListDetails/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/list/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListDetails/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/list/1?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListDelete/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/list/x?session_id=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListRemoveMovie/list_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/list/x/remove_item?session_id=sample", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetNowPlaying/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/now_playing?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetPopular/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/popular?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetTopRated/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/top_rated?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetUpcoming/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/upcoming?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMovie/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieAccountStates/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetAlternativeTitles/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/alternative_titles", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieChanges/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/changes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieChanges/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieChanges/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieChanges/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieCredits/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieExternalIDs/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetMovieImages/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieKeywords/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/keywords", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieLists/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/lists", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieLists/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/lists?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieRecommendations/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/recommendations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieRecommendations/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/recommendations?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieReleaseDates/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/release_dates", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieReviews/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/reviews", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieReviews/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/reviews?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieSimilar/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/similar", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieSimilar/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/1/similar?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieTranslations/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieVideos/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieWatchProviders/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/movie/x/watch/providers", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieAddRating/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/movie/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("MovieDeleteRating/movie_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/movie/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("NetworkDetails/network_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/network/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("DetailsCopy/network_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/network/x/alternative_names", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("AlternativeNamesCopy/network_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/network/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonPopularList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/popular?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonDetails/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonChanges/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/changes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonChanges/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/1/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonChanges/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/1/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonChanges/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/1/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonExternalIDs/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonImages/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonMovieCredits/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/movie_credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonTvCredits/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/tv_credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonTaggedImages/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/tagged_images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("PersonTaggedImages/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/1/tagged_images?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("Translations/person_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/person/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchCollection/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/collection?query=sample&include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchCollection/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/collection?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchCompany/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/company?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchKeyword/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/keyword?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchMovies/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/movie?query=sample&include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchMovies/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/movie?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchMovies/year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/movie?query=sample&year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchMulti/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/multi?query=sample&include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchMulti/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/multi?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchPerson/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/person?query=sample&include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchPerson/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/person?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchShows/first_air_date_year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/tv?query=sample&first_air_date_year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchShows/include_adult", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/tv?query=sample&include_adult=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchShows/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/tv?query=sample&page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("SearchShows/year", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/search/tv?query=sample&year=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesAiringTodayList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/airing_today?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesOnTheAirList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/on_the_air?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesPopularList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/popular?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesTopRatedList/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/top_rated?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShow/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesAccountStates/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesAggregateCredits/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/aggregate_credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesAlternativeTitles/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/alternative_titles", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowChanges/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/changes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowChanges/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowChanges/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowChanges/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesContentRatings/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/content_ratings", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesCredits/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesEpisodeGroups/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/episode_groups", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesExternalIDs/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesImages/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesKeywords/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/keywords", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListsCopy/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/lists", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListsCopy/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/lists?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesRecommendations/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/recommendations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesRecommendations/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/recommendations?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesReviews/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/reviews", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesReviews/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/reviews?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesScreenedTheatrically/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/screened_theatrically", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesSimilar/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/similar", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesSimilar/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/similar?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesTranslations/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesVideos/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesWatchProviders/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/watch/providers", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesAddRating/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/tv/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeriesDeleteRating/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/tv/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowSeason/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetShowSeason/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonAccountStates/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonAccountStates/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonAggregateCredits/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/aggregate_credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonAggregateCredits/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/aggregate_credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSeasonChanges/season_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/season/x/changes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSeasonChanges/end_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/season/1/changes?end_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSeasonChanges/page", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/season/1/changes?page=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetSeasonChanges/start_date", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/season/1/changes?start_date=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonCredits/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonCredits/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonExternalIDs/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonExternalIDs/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonImages/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonImages/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonTranslations/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonTranslations/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonVideos/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonVideos/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonWatchProviders/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/watch/providers", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvSeasonWatchProviders/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/watch/providers", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetEpisodeDetails/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetEpisodeDetails/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetEpisodeDetails/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAccountStates/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAccountStates/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAccountStates/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x/account_states", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("GetEpisodeChanges/episode_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/episode/x/changes", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeCredits/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeCredits/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeCredits/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x/credits", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeExternalIDs/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/sample/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeExternalIDs/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/sample/external_ids", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeImages/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeImages/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeImages/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x/images", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeTranslations/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeTranslations/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeTranslations/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x/translations", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeVideos/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/x/season/1/episode/1/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeVideos/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/x/episode/1/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeVideos/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/tv/1/season/1/episode/x/videos", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAddRating/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/tv/x/season/1/episode/1/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAddRating/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/tv/1/season/x/episode/1/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeAddRating/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("POST", "/3/tv/1/season/1/episode/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeDeleteRating/series_id", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/tv/x/season/1/episode/1/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeDeleteRating/season_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/tv/1/season/x/episode/1/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("TvEpisodeDeleteRating/episode_number", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("DELETE", "/3/tv/1/season/1/episode/x/rating", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+}
+
+// failing answers ValidateKey with the error it holds.
+type failing struct {
+	UnimplementedService
+
+	err error
+}
+
+func (f failing) ValidateKey(context.Context) (*ValidKey, error) {
+	return nil, f.err
+}
+
+// TestFake_Errors checks how the server writes what an operation fails with: a server.Reply as it is, with its body or
+// none, a server.Error with its code, and any other error as 500 Internal Server Error.
+func TestFake_Errors(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want int
+	}{
+		{&server.Reply{Code: http.StatusTeapot}, http.StatusTeapot},
+		{&server.Reply{Code: http.StatusConflict, Body: map[string]string{"reason": "busy"}}, http.StatusConflict},
+		{server.NewError(http.StatusForbidden, errors.New("not yours")), http.StatusForbidden},
+		{errors.New("broken"), http.StatusInternalServerError},
+	} {
+		mux := http.NewServeMux()
+		RegisterService(failing{err: tc.err}, mux, "/3")
+
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/3/authentication", nil))
+
+		if rec.Code != tc.want {
+			t.Errorf("%v: got %d, want %d", tc.err, rec.Code, tc.want)
+		}
+	}
 }
