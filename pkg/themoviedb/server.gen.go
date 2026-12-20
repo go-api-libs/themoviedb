@@ -5728,7 +5728,7 @@ func matches(segments, parts []string) bool {
 	return len(segments) == len(parts)
 }
 
-// parseAccountDetailsArgs reads the path and query parameters of AccountDetails from req.
+// parseAccountDetailsArgs reads the parameters of AccountDetails from req.
 func parseAccountDetailsArgs(req *http.Request) (accountID int32, params AccountDetailsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5747,7 +5747,7 @@ func parseAccountDetailsArgs(req *http.Request) (accountID int32, params Account
 	return accountID, params, nil
 }
 
-// parseAccountAddFavoriteArgs reads the path and query parameters of AccountAddFavorite from req.
+// parseAccountAddFavoriteArgs reads the parameters of AccountAddFavorite from req.
 func parseAccountAddFavoriteArgs(req *http.Request) (accountID int32, params AccountAddFavoriteParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5766,7 +5766,7 @@ func parseAccountAddFavoriteArgs(req *http.Request) (accountID int32, params Acc
 	return accountID, params, nil
 }
 
-// parseAccountAddToWatchlistArgs reads the path and query parameters of AccountAddToWatchlist from req.
+// parseAccountAddToWatchlistArgs reads the parameters of AccountAddToWatchlist from req.
 func parseAccountAddToWatchlistArgs(req *http.Request) (accountID int32, params AccountAddToWatchlistParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5785,7 +5785,7 @@ func parseAccountAddToWatchlistArgs(req *http.Request) (accountID int32, params 
 	return accountID, params, nil
 }
 
-// parseAccountGetFavoritesArgs reads the path and query parameters of AccountGetFavorites from req.
+// parseAccountGetFavoritesArgs reads the parameters of AccountGetFavorites from req.
 func parseAccountGetFavoritesArgs(req *http.Request) (accountID int32, params AccountGetFavoritesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5821,7 +5821,7 @@ func parseAccountGetFavoritesArgs(req *http.Request) (accountID int32, params Ac
 	return accountID, params, nil
 }
 
-// parseAccountFavoriteTvArgs reads the path and query parameters of AccountFavoriteTv from req.
+// parseAccountFavoriteTvArgs reads the parameters of AccountFavoriteTv from req.
 func parseAccountFavoriteTvArgs(req *http.Request) (accountID int32, params AccountFavoriteTvParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5857,7 +5857,7 @@ func parseAccountFavoriteTvArgs(req *http.Request) (accountID int32, params Acco
 	return accountID, params, nil
 }
 
-// parseAccountListsArgs reads the path and query parameters of AccountLists from req.
+// parseAccountListsArgs reads the parameters of AccountLists from req.
 func parseAccountListsArgs(req *http.Request) (accountID int32, params AccountListsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5885,7 +5885,7 @@ func parseAccountListsArgs(req *http.Request) (accountID int32, params AccountLi
 	return accountID, params, nil
 }
 
-// parseAccountRatedMoviesArgs reads the path and query parameters of AccountRatedMovies from req.
+// parseAccountRatedMoviesArgs reads the parameters of AccountRatedMovies from req.
 func parseAccountRatedMoviesArgs(req *http.Request) (accountID int32, params AccountRatedMoviesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5921,7 +5921,7 @@ func parseAccountRatedMoviesArgs(req *http.Request) (accountID int32, params Acc
 	return accountID, params, nil
 }
 
-// parseAccountRatedTvArgs reads the path and query parameters of AccountRatedTv from req.
+// parseAccountRatedTvArgs reads the parameters of AccountRatedTv from req.
 func parseAccountRatedTvArgs(req *http.Request) (accountID int32, params AccountRatedTvParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5957,7 +5957,7 @@ func parseAccountRatedTvArgs(req *http.Request) (accountID int32, params Account
 	return accountID, params, nil
 }
 
-// parseGetRatedTvEpisodesArgs reads the path and query parameters of GetRatedTvEpisodes from req.
+// parseGetRatedTvEpisodesArgs reads the parameters of GetRatedTvEpisodes from req.
 func parseGetRatedTvEpisodesArgs(req *http.Request) (accountID int32, params GetRatedTvEpisodesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -5993,7 +5993,7 @@ func parseGetRatedTvEpisodesArgs(req *http.Request) (accountID int32, params Get
 	return accountID, params, nil
 }
 
-// parseAccountWatchlistMoviesArgs reads the path and query parameters of AccountWatchlistMovies from req.
+// parseAccountWatchlistMoviesArgs reads the parameters of AccountWatchlistMovies from req.
 func parseAccountWatchlistMoviesArgs(req *http.Request) (accountID int32, params AccountWatchlistMoviesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -6029,7 +6029,7 @@ func parseAccountWatchlistMoviesArgs(req *http.Request) (accountID int32, params
 	return accountID, params, nil
 }
 
-// parseAccountWatchlistTvArgs reads the path and query parameters of AccountWatchlistTv from req.
+// parseAccountWatchlistTvArgs reads the parameters of AccountWatchlistTv from req.
 func parseAccountWatchlistTvArgs(req *http.Request) (accountID int32, params AccountWatchlistTvParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("account_id"), 10, 32)
@@ -6065,7 +6065,7 @@ func parseAccountWatchlistTvArgs(req *http.Request) (accountID int32, params Acc
 	return accountID, params, nil
 }
 
-// parseChangesMovieListArgs reads the path and query parameters of ChangesMovieList from req.
+// parseChangesMovieListArgs reads the parameters of ChangesMovieList from req.
 func parseChangesMovieListArgs(req *http.Request) (params ChangesMovieListParams, err error) {
 	query := req.URL.Query()
 
@@ -6098,7 +6098,7 @@ func parseChangesMovieListArgs(req *http.Request) (params ChangesMovieListParams
 	return params, nil
 }
 
-// parseChangesPeopleListArgs reads the path and query parameters of ChangesPeopleList from req.
+// parseChangesPeopleListArgs reads the parameters of ChangesPeopleList from req.
 func parseChangesPeopleListArgs(req *http.Request) (params ChangesPeopleListParams, err error) {
 	query := req.URL.Query()
 
@@ -6131,7 +6131,7 @@ func parseChangesPeopleListArgs(req *http.Request) (params ChangesPeopleListPara
 	return params, nil
 }
 
-// parseChangesTvListArgs reads the path and query parameters of ChangesTvList from req.
+// parseChangesTvListArgs reads the parameters of ChangesTvList from req.
 func parseChangesTvListArgs(req *http.Request) (params ChangesTvListParams, err error) {
 	query := req.URL.Query()
 
@@ -6164,7 +6164,7 @@ func parseChangesTvListArgs(req *http.Request) (params ChangesTvListParams, err 
 	return params, nil
 }
 
-// parseCollectionDetailsArgs reads the path and query parameters of CollectionDetails from req.
+// parseCollectionDetailsArgs reads the parameters of CollectionDetails from req.
 func parseCollectionDetailsArgs(req *http.Request) (collectionID int32, params CollectionDetailsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("collection_id"), 10, 32)
@@ -6183,7 +6183,7 @@ func parseCollectionDetailsArgs(req *http.Request) (collectionID int32, params C
 	return collectionID, params, nil
 }
 
-// parseCollectionImagesArgs reads the path and query parameters of CollectionImages from req.
+// parseCollectionImagesArgs reads the parameters of CollectionImages from req.
 func parseCollectionImagesArgs(req *http.Request) (collectionID int32, params CollectionImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("collection_id"), 10, 32)
@@ -6206,7 +6206,7 @@ func parseCollectionImagesArgs(req *http.Request) (collectionID int32, params Co
 	return collectionID, params, nil
 }
 
-// parseCollectionTranslationsArgs reads the path and query parameters of CollectionTranslations from req.
+// parseCollectionTranslationsArgs reads the parameters of CollectionTranslations from req.
 func parseCollectionTranslationsArgs(req *http.Request) (collectionID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("collection_id"), 10, 32)
@@ -6220,7 +6220,7 @@ func parseCollectionTranslationsArgs(req *http.Request) (collectionID int32, err
 	return collectionID, nil
 }
 
-// parseCompanyDetailsArgs reads the path and query parameters of CompanyDetails from req.
+// parseCompanyDetailsArgs reads the parameters of CompanyDetails from req.
 func parseCompanyDetailsArgs(req *http.Request) (companyID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("company_id"), 10, 32)
@@ -6234,7 +6234,7 @@ func parseCompanyDetailsArgs(req *http.Request) (companyID int32, err error) {
 	return companyID, nil
 }
 
-// parseCompanyAlternativeNamesArgs reads the path and query parameters of CompanyAlternativeNames from req.
+// parseCompanyAlternativeNamesArgs reads the parameters of CompanyAlternativeNames from req.
 func parseCompanyAlternativeNamesArgs(req *http.Request) (companyID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("company_id"), 10, 32)
@@ -6248,7 +6248,7 @@ func parseCompanyAlternativeNamesArgs(req *http.Request) (companyID int32, err e
 	return companyID, nil
 }
 
-// parseCompanyImagesArgs reads the path and query parameters of CompanyImages from req.
+// parseCompanyImagesArgs reads the parameters of CompanyImages from req.
 func parseCompanyImagesArgs(req *http.Request) (companyID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("company_id"), 10, 32)
@@ -6262,7 +6262,7 @@ func parseCompanyImagesArgs(req *http.Request) (companyID int32, err error) {
 	return companyID, nil
 }
 
-// parseConfigurationCountriesArgs reads the path and query parameters of ConfigurationCountries from req.
+// parseConfigurationCountriesArgs reads the parameters of ConfigurationCountries from req.
 func parseConfigurationCountriesArgs(req *http.Request) (params ConfigurationCountriesParams, err error) {
 	query := req.URL.Query()
 
@@ -6272,7 +6272,7 @@ func parseConfigurationCountriesArgs(req *http.Request) (params ConfigurationCou
 	return params, nil
 }
 
-// parseCreditDetailsArgs reads the path and query parameters of CreditDetails from req.
+// parseCreditDetailsArgs reads the parameters of CreditDetails from req.
 func parseCreditDetailsArgs(req *http.Request) (creditID string, params CreditDetailsParams, err error) {
 	creditID = req.PathValue("credit_id")
 
@@ -6284,7 +6284,7 @@ func parseCreditDetailsArgs(req *http.Request) (creditID string, params CreditDe
 	return creditID, params, nil
 }
 
-// parseDiscoverMovieArgs reads the path and query parameters of DiscoverMovie from req.
+// parseDiscoverMovieArgs reads the parameters of DiscoverMovie from req.
 func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err error) {
 	query := req.URL.Query()
 
@@ -6522,7 +6522,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 	return params, nil
 }
 
-// parseDiscoverTvArgs reads the path and query parameters of DiscoverTv from req.
+// parseDiscoverTvArgs reads the parameters of DiscoverTv from req.
 func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error) {
 	query := req.URL.Query()
 
@@ -6740,7 +6740,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 	return params, nil
 }
 
-// parseFindByIDArgs reads the path and query parameters of FindByID from req.
+// parseFindByIDArgs reads the parameters of FindByID from req.
 func parseFindByIDArgs(req *http.Request) (externalID string, params FindByIDParams, err error) {
 	externalID = req.PathValue("external_id")
 
@@ -6756,7 +6756,7 @@ func parseFindByIDArgs(req *http.Request) (externalID string, params FindByIDPar
 	return externalID, params, nil
 }
 
-// parseGenreMovieListArgs reads the path and query parameters of GenreMovieList from req.
+// parseGenreMovieListArgs reads the parameters of GenreMovieList from req.
 func parseGenreMovieListArgs(req *http.Request) (params GenreMovieListParams, err error) {
 	query := req.URL.Query()
 
@@ -6766,7 +6766,7 @@ func parseGenreMovieListArgs(req *http.Request) (params GenreMovieListParams, er
 	return params, nil
 }
 
-// parseGenreTvListArgs reads the path and query parameters of GenreTvList from req.
+// parseGenreTvListArgs reads the parameters of GenreTvList from req.
 func parseGenreTvListArgs(req *http.Request) (params GenreTvListParams, err error) {
 	query := req.URL.Query()
 
@@ -6776,7 +6776,7 @@ func parseGenreTvListArgs(req *http.Request) (params GenreTvListParams, err erro
 	return params, nil
 }
 
-// parseGuestSessionRatedMoviesArgs reads the path and query parameters of GuestSessionRatedMovies from req.
+// parseGuestSessionRatedMoviesArgs reads the parameters of GuestSessionRatedMovies from req.
 func parseGuestSessionRatedMoviesArgs(req *http.Request) (guestSessionID string, params GuestSessionRatedMoviesParams, err error) {
 	guestSessionID = req.PathValue("guest_session_id")
 
@@ -6801,7 +6801,7 @@ func parseGuestSessionRatedMoviesArgs(req *http.Request) (guestSessionID string,
 	return guestSessionID, params, nil
 }
 
-// parseGuestSessionRatedTvArgs reads the path and query parameters of GuestSessionRatedTv from req.
+// parseGuestSessionRatedTvArgs reads the parameters of GuestSessionRatedTv from req.
 func parseGuestSessionRatedTvArgs(req *http.Request) (guestSessionID string, params GuestSessionRatedTvParams, err error) {
 	guestSessionID = req.PathValue("guest_session_id")
 
@@ -6826,7 +6826,7 @@ func parseGuestSessionRatedTvArgs(req *http.Request) (guestSessionID string, par
 	return guestSessionID, params, nil
 }
 
-// parseGuestSessionRatedTvEpisodesArgs reads the path and query parameters of GuestSessionRatedTvEpisodes from req.
+// parseGuestSessionRatedTvEpisodesArgs reads the parameters of GuestSessionRatedTvEpisodes from req.
 func parseGuestSessionRatedTvEpisodesArgs(req *http.Request) (guestSessionID string, params GuestSessionRatedTvEpisodesParams, err error) {
 	guestSessionID = req.PathValue("guest_session_id")
 
@@ -6851,7 +6851,7 @@ func parseGuestSessionRatedTvEpisodesArgs(req *http.Request) (guestSessionID str
 	return guestSessionID, params, nil
 }
 
-// parseKeywordDetailsArgs reads the path and query parameters of KeywordDetails from req.
+// parseKeywordDetailsArgs reads the parameters of KeywordDetails from req.
 func parseKeywordDetailsArgs(req *http.Request) (keywordID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("keyword_id"), 10, 32)
@@ -6865,7 +6865,7 @@ func parseKeywordDetailsArgs(req *http.Request) (keywordID int32, err error) {
 	return keywordID, nil
 }
 
-// parseKeywordMoviesArgs reads the path and query parameters of KeywordMovies from req.
+// parseKeywordMoviesArgs reads the parameters of KeywordMovies from req.
 func parseKeywordMoviesArgs(req *http.Request) (keywordID string, params KeywordMoviesParams, err error) {
 	keywordID = req.PathValue("keyword_id")
 
@@ -6895,7 +6895,7 @@ func parseKeywordMoviesArgs(req *http.Request) (keywordID string, params Keyword
 	return keywordID, params, nil
 }
 
-// parseListAddMovieArgs reads the path and query parameters of ListAddMovie from req.
+// parseListAddMovieArgs reads the parameters of ListAddMovie from req.
 func parseListAddMovieArgs(req *http.Request) (listID int32, params ListAddMovieParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -6914,7 +6914,7 @@ func parseListAddMovieArgs(req *http.Request) (listID int32, params ListAddMovie
 	return listID, params, nil
 }
 
-// parseListCheckItemStatusArgs reads the path and query parameters of ListCheckItemStatus from req.
+// parseListCheckItemStatusArgs reads the parameters of ListCheckItemStatus from req.
 func parseListCheckItemStatusArgs(req *http.Request) (listID int32, params ListCheckItemStatusParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -6942,7 +6942,7 @@ func parseListCheckItemStatusArgs(req *http.Request) (listID int32, params ListC
 	return listID, params, nil
 }
 
-// parseListClearArgs reads the path and query parameters of ListClear from req.
+// parseListClearArgs reads the parameters of ListClear from req.
 func parseListClearArgs(req *http.Request) (listID int32, params ListClearParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -6970,7 +6970,7 @@ func parseListClearArgs(req *http.Request) (listID int32, params ListClearParams
 	return listID, params, nil
 }
 
-// parseListCreateArgs reads the path and query parameters of ListCreate from req.
+// parseListCreateArgs reads the parameters of ListCreate from req.
 func parseListCreateArgs(req *http.Request) (params ListCreateParams, err error) {
 	query := req.URL.Query()
 
@@ -6980,7 +6980,7 @@ func parseListCreateArgs(req *http.Request) (params ListCreateParams, err error)
 	return params, nil
 }
 
-// parseListDetailsArgs reads the path and query parameters of ListDetails from req.
+// parseListDetailsArgs reads the parameters of ListDetails from req.
 func parseListDetailsArgs(req *http.Request) (listID int32, params ListDetailsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -7008,7 +7008,7 @@ func parseListDetailsArgs(req *http.Request) (listID int32, params ListDetailsPa
 	return listID, params, nil
 }
 
-// parseListDeleteArgs reads the path and query parameters of ListDelete from req.
+// parseListDeleteArgs reads the parameters of ListDelete from req.
 func parseListDeleteArgs(req *http.Request) (listID int32, params ListDeleteParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -7027,7 +7027,7 @@ func parseListDeleteArgs(req *http.Request) (listID int32, params ListDeletePara
 	return listID, params, nil
 }
 
-// parseListRemoveMovieArgs reads the path and query parameters of ListRemoveMovie from req.
+// parseListRemoveMovieArgs reads the parameters of ListRemoveMovie from req.
 func parseListRemoveMovieArgs(req *http.Request) (listID int32, params ListRemoveMovieParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("list_id"), 10, 32)
@@ -7046,7 +7046,7 @@ func parseListRemoveMovieArgs(req *http.Request) (listID int32, params ListRemov
 	return listID, params, nil
 }
 
-// parseGetNowPlayingArgs reads the path and query parameters of GetNowPlaying from req.
+// parseGetNowPlayingArgs reads the parameters of GetNowPlaying from req.
 func parseGetNowPlayingArgs(req *http.Request) (params GetNowPlayingParams, err error) {
 	query := req.URL.Query()
 
@@ -7069,7 +7069,7 @@ func parseGetNowPlayingArgs(req *http.Request) (params GetNowPlayingParams, err 
 	return params, nil
 }
 
-// parseGetPopularArgs reads the path and query parameters of GetPopular from req.
+// parseGetPopularArgs reads the parameters of GetPopular from req.
 func parseGetPopularArgs(req *http.Request) (params GetPopularParams, err error) {
 	query := req.URL.Query()
 
@@ -7092,7 +7092,7 @@ func parseGetPopularArgs(req *http.Request) (params GetPopularParams, err error)
 	return params, nil
 }
 
-// parseGetTopRatedArgs reads the path and query parameters of GetTopRated from req.
+// parseGetTopRatedArgs reads the parameters of GetTopRated from req.
 func parseGetTopRatedArgs(req *http.Request) (params GetTopRatedParams, err error) {
 	query := req.URL.Query()
 
@@ -7115,7 +7115,7 @@ func parseGetTopRatedArgs(req *http.Request) (params GetTopRatedParams, err erro
 	return params, nil
 }
 
-// parseGetUpcomingArgs reads the path and query parameters of GetUpcoming from req.
+// parseGetUpcomingArgs reads the parameters of GetUpcoming from req.
 func parseGetUpcomingArgs(req *http.Request) (params GetUpcomingParams, err error) {
 	query := req.URL.Query()
 
@@ -7138,7 +7138,7 @@ func parseGetUpcomingArgs(req *http.Request) (params GetUpcomingParams, err erro
 	return params, nil
 }
 
-// parseGetMovieArgs reads the path and query parameters of GetMovie from req.
+// parseGetMovieArgs reads the parameters of GetMovie from req.
 func parseGetMovieArgs(req *http.Request) (movieID MovieID, params GetMovieParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7161,7 +7161,7 @@ func parseGetMovieArgs(req *http.Request) (movieID MovieID, params GetMovieParam
 	return movieID, params, nil
 }
 
-// parseMovieAccountStatesArgs reads the path and query parameters of MovieAccountStates from req.
+// parseMovieAccountStatesArgs reads the parameters of MovieAccountStates from req.
 func parseMovieAccountStatesArgs(req *http.Request) (movieID MovieID, params MovieAccountStatesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7184,7 +7184,7 @@ func parseMovieAccountStatesArgs(req *http.Request) (movieID MovieID, params Mov
 	return movieID, params, nil
 }
 
-// parseGetAlternativeTitlesArgs reads the path and query parameters of GetAlternativeTitles from req.
+// parseGetAlternativeTitlesArgs reads the parameters of GetAlternativeTitles from req.
 func parseGetAlternativeTitlesArgs(req *http.Request) (movieID MovieID, params GetAlternativeTitlesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7203,7 +7203,7 @@ func parseGetAlternativeTitlesArgs(req *http.Request) (movieID MovieID, params G
 	return movieID, params, nil
 }
 
-// parseMovieChangesArgs reads the path and query parameters of MovieChanges from req.
+// parseMovieChangesArgs reads the parameters of MovieChanges from req.
 func parseMovieChangesArgs(req *http.Request) (movieID MovieID, params MovieChangesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7245,7 +7245,7 @@ func parseMovieChangesArgs(req *http.Request) (movieID MovieID, params MovieChan
 	return movieID, params, nil
 }
 
-// parseMovieCreditsArgs reads the path and query parameters of MovieCredits from req.
+// parseMovieCreditsArgs reads the parameters of MovieCredits from req.
 func parseMovieCreditsArgs(req *http.Request) (movieID MovieID, params MovieCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7264,7 +7264,7 @@ func parseMovieCreditsArgs(req *http.Request) (movieID MovieID, params MovieCred
 	return movieID, params, nil
 }
 
-// parseMovieExternalIDsArgs reads the path and query parameters of MovieExternalIDs from req.
+// parseMovieExternalIDsArgs reads the parameters of MovieExternalIDs from req.
 func parseMovieExternalIDsArgs(req *http.Request) (movieID MovieID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7278,7 +7278,7 @@ func parseMovieExternalIDsArgs(req *http.Request) (movieID MovieID, err error) {
 	return movieID, nil
 }
 
-// parseGetMovieImagesArgs reads the path and query parameters of GetMovieImages from req.
+// parseGetMovieImagesArgs reads the parameters of GetMovieImages from req.
 func parseGetMovieImagesArgs(req *http.Request) (movieID MovieID, params GetMovieImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7301,7 +7301,7 @@ func parseGetMovieImagesArgs(req *http.Request) (movieID MovieID, params GetMovi
 	return movieID, params, nil
 }
 
-// parseMovieKeywordsArgs reads the path and query parameters of MovieKeywords from req.
+// parseMovieKeywordsArgs reads the parameters of MovieKeywords from req.
 func parseMovieKeywordsArgs(req *http.Request) (movieID MovieID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7315,7 +7315,7 @@ func parseMovieKeywordsArgs(req *http.Request) (movieID MovieID, err error) {
 	return movieID, nil
 }
 
-// parseMovieListsArgs reads the path and query parameters of MovieLists from req.
+// parseMovieListsArgs reads the parameters of MovieLists from req.
 func parseMovieListsArgs(req *http.Request) (movieID MovieID, params MovieListsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7343,7 +7343,7 @@ func parseMovieListsArgs(req *http.Request) (movieID MovieID, params MovieListsP
 	return movieID, params, nil
 }
 
-// parseMovieRecommendationsArgs reads the path and query parameters of MovieRecommendations from req.
+// parseMovieRecommendationsArgs reads the parameters of MovieRecommendations from req.
 func parseMovieRecommendationsArgs(req *http.Request) (movieID MovieID, params MovieRecommendationsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7371,7 +7371,7 @@ func parseMovieRecommendationsArgs(req *http.Request) (movieID MovieID, params M
 	return movieID, params, nil
 }
 
-// parseMovieReleaseDatesArgs reads the path and query parameters of MovieReleaseDates from req.
+// parseMovieReleaseDatesArgs reads the parameters of MovieReleaseDates from req.
 func parseMovieReleaseDatesArgs(req *http.Request) (movieID MovieID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7385,7 +7385,7 @@ func parseMovieReleaseDatesArgs(req *http.Request) (movieID MovieID, err error) 
 	return movieID, nil
 }
 
-// parseMovieReviewsArgs reads the path and query parameters of MovieReviews from req.
+// parseMovieReviewsArgs reads the parameters of MovieReviews from req.
 func parseMovieReviewsArgs(req *http.Request) (movieID MovieID, params MovieReviewsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7413,7 +7413,7 @@ func parseMovieReviewsArgs(req *http.Request) (movieID MovieID, params MovieRevi
 	return movieID, params, nil
 }
 
-// parseMovieSimilarArgs reads the path and query parameters of MovieSimilar from req.
+// parseMovieSimilarArgs reads the parameters of MovieSimilar from req.
 func parseMovieSimilarArgs(req *http.Request) (movieID MovieID, params MovieSimilarParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7441,7 +7441,7 @@ func parseMovieSimilarArgs(req *http.Request) (movieID MovieID, params MovieSimi
 	return movieID, params, nil
 }
 
-// parseMovieTranslationsArgs reads the path and query parameters of MovieTranslations from req.
+// parseMovieTranslationsArgs reads the parameters of MovieTranslations from req.
 func parseMovieTranslationsArgs(req *http.Request) (movieID MovieID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7455,7 +7455,7 @@ func parseMovieTranslationsArgs(req *http.Request) (movieID MovieID, err error) 
 	return movieID, nil
 }
 
-// parseMovieVideosArgs reads the path and query parameters of MovieVideos from req.
+// parseMovieVideosArgs reads the parameters of MovieVideos from req.
 func parseMovieVideosArgs(req *http.Request) (movieID MovieID, params MovieVideosParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7474,7 +7474,7 @@ func parseMovieVideosArgs(req *http.Request) (movieID MovieID, params MovieVideo
 	return movieID, params, nil
 }
 
-// parseMovieWatchProvidersArgs reads the path and query parameters of MovieWatchProviders from req.
+// parseMovieWatchProvidersArgs reads the parameters of MovieWatchProviders from req.
 func parseMovieWatchProvidersArgs(req *http.Request) (movieID MovieID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7488,7 +7488,7 @@ func parseMovieWatchProvidersArgs(req *http.Request) (movieID MovieID, err error
 	return movieID, nil
 }
 
-// parseMovieAddRatingArgs reads the path and query parameters of MovieAddRating from req.
+// parseMovieAddRatingArgs reads the parameters of MovieAddRating from req.
 func parseMovieAddRatingArgs(req *http.Request) (movieID MovieID, params MovieAddRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7511,7 +7511,7 @@ func parseMovieAddRatingArgs(req *http.Request) (movieID MovieID, params MovieAd
 	return movieID, params, nil
 }
 
-// parseMovieDeleteRatingArgs reads the path and query parameters of MovieDeleteRating from req.
+// parseMovieDeleteRatingArgs reads the parameters of MovieDeleteRating from req.
 func parseMovieDeleteRatingArgs(req *http.Request) (movieID MovieID, params MovieDeleteRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("movie_id"), 10, 32)
@@ -7534,7 +7534,7 @@ func parseMovieDeleteRatingArgs(req *http.Request) (movieID MovieID, params Movi
 	return movieID, params, nil
 }
 
-// parseNetworkDetailsArgs reads the path and query parameters of NetworkDetails from req.
+// parseNetworkDetailsArgs reads the parameters of NetworkDetails from req.
 func parseNetworkDetailsArgs(req *http.Request) (networkID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("network_id"), 10, 32)
@@ -7548,7 +7548,7 @@ func parseNetworkDetailsArgs(req *http.Request) (networkID int32, err error) {
 	return networkID, nil
 }
 
-// parseDetailsCopyArgs reads the path and query parameters of DetailsCopy from req.
+// parseDetailsCopyArgs reads the parameters of DetailsCopy from req.
 func parseDetailsCopyArgs(req *http.Request) (networkID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("network_id"), 10, 32)
@@ -7562,7 +7562,7 @@ func parseDetailsCopyArgs(req *http.Request) (networkID int32, err error) {
 	return networkID, nil
 }
 
-// parseAlternativeNamesCopyArgs reads the path and query parameters of AlternativeNamesCopy from req.
+// parseAlternativeNamesCopyArgs reads the parameters of AlternativeNamesCopy from req.
 func parseAlternativeNamesCopyArgs(req *http.Request) (networkID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("network_id"), 10, 32)
@@ -7576,7 +7576,7 @@ func parseAlternativeNamesCopyArgs(req *http.Request) (networkID int32, err erro
 	return networkID, nil
 }
 
-// parsePersonPopularListArgs reads the path and query parameters of PersonPopularList from req.
+// parsePersonPopularListArgs reads the parameters of PersonPopularList from req.
 func parsePersonPopularListArgs(req *http.Request) (params PersonPopularListParams, err error) {
 	query := req.URL.Query()
 
@@ -7595,7 +7595,7 @@ func parsePersonPopularListArgs(req *http.Request) (params PersonPopularListPara
 	return params, nil
 }
 
-// parsePersonDetailsArgs reads the path and query parameters of PersonDetails from req.
+// parsePersonDetailsArgs reads the parameters of PersonDetails from req.
 func parsePersonDetailsArgs(req *http.Request) (personID int32, params PersonDetailsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7618,7 +7618,7 @@ func parsePersonDetailsArgs(req *http.Request) (personID int32, params PersonDet
 	return personID, params, nil
 }
 
-// parsePersonChangesArgs reads the path and query parameters of PersonChanges from req.
+// parsePersonChangesArgs reads the parameters of PersonChanges from req.
 func parsePersonChangesArgs(req *http.Request) (personID int32, params PersonChangesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7660,7 +7660,7 @@ func parsePersonChangesArgs(req *http.Request) (personID int32, params PersonCha
 	return personID, params, nil
 }
 
-// parsePersonCombinedCreditsArgs reads the path and query parameters of PersonCombinedCredits from req.
+// parsePersonCombinedCreditsArgs reads the parameters of PersonCombinedCredits from req.
 func parsePersonCombinedCreditsArgs(req *http.Request) (personID string, params PersonCombinedCreditsParams, err error) {
 	personID = req.PathValue("person_id")
 
@@ -7672,7 +7672,7 @@ func parsePersonCombinedCreditsArgs(req *http.Request) (personID string, params 
 	return personID, params, nil
 }
 
-// parsePersonExternalIDsArgs reads the path and query parameters of PersonExternalIDs from req.
+// parsePersonExternalIDsArgs reads the parameters of PersonExternalIDs from req.
 func parsePersonExternalIDsArgs(req *http.Request) (personID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7686,7 +7686,7 @@ func parsePersonExternalIDsArgs(req *http.Request) (personID int32, err error) {
 	return personID, nil
 }
 
-// parsePersonImagesArgs reads the path and query parameters of PersonImages from req.
+// parsePersonImagesArgs reads the parameters of PersonImages from req.
 func parsePersonImagesArgs(req *http.Request) (personID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7700,7 +7700,7 @@ func parsePersonImagesArgs(req *http.Request) (personID int32, err error) {
 	return personID, nil
 }
 
-// parsePersonMovieCreditsArgs reads the path and query parameters of PersonMovieCredits from req.
+// parsePersonMovieCreditsArgs reads the parameters of PersonMovieCredits from req.
 func parsePersonMovieCreditsArgs(req *http.Request) (personID int32, params PersonMovieCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7719,7 +7719,7 @@ func parsePersonMovieCreditsArgs(req *http.Request) (personID int32, params Pers
 	return personID, params, nil
 }
 
-// parsePersonTvCreditsArgs reads the path and query parameters of PersonTvCredits from req.
+// parsePersonTvCreditsArgs reads the parameters of PersonTvCredits from req.
 func parsePersonTvCreditsArgs(req *http.Request) (personID int32, params PersonTvCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7738,7 +7738,7 @@ func parsePersonTvCreditsArgs(req *http.Request) (personID int32, params PersonT
 	return personID, params, nil
 }
 
-// parsePersonTaggedImagesArgs reads the path and query parameters of PersonTaggedImages from req.
+// parsePersonTaggedImagesArgs reads the parameters of PersonTaggedImages from req.
 func parsePersonTaggedImagesArgs(req *http.Request) (personID int32, params PersonTaggedImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7762,7 +7762,7 @@ func parsePersonTaggedImagesArgs(req *http.Request) (personID int32, params Pers
 	return personID, params, nil
 }
 
-// parseTranslationsArgs reads the path and query parameters of Translations from req.
+// parseTranslationsArgs reads the parameters of Translations from req.
 func parseTranslationsArgs(req *http.Request) (personID int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("person_id"), 10, 32)
@@ -7776,7 +7776,7 @@ func parseTranslationsArgs(req *http.Request) (personID int32, err error) {
 	return personID, nil
 }
 
-// parseSearchCollectionArgs reads the path and query parameters of SearchCollection from req.
+// parseSearchCollectionArgs reads the parameters of SearchCollection from req.
 func parseSearchCollectionArgs(req *http.Request) (params SearchCollectionParams, err error) {
 	query := req.URL.Query()
 
@@ -7812,7 +7812,7 @@ func parseSearchCollectionArgs(req *http.Request) (params SearchCollectionParams
 	return params, nil
 }
 
-// parseSearchCompanyArgs reads the path and query parameters of SearchCompany from req.
+// parseSearchCompanyArgs reads the parameters of SearchCompany from req.
 func parseSearchCompanyArgs(req *http.Request) (params SearchCompanyParams, err error) {
 	query := req.URL.Query()
 
@@ -7831,7 +7831,7 @@ func parseSearchCompanyArgs(req *http.Request) (params SearchCompanyParams, err 
 	return params, nil
 }
 
-// parseSearchKeywordArgs reads the path and query parameters of SearchKeyword from req.
+// parseSearchKeywordArgs reads the parameters of SearchKeyword from req.
 func parseSearchKeywordArgs(req *http.Request) (params SearchKeywordParams, err error) {
 	query := req.URL.Query()
 
@@ -7850,7 +7850,7 @@ func parseSearchKeywordArgs(req *http.Request) (params SearchKeywordParams, err 
 	return params, nil
 }
 
-// parseSearchMoviesArgs reads the path and query parameters of SearchMovies from req.
+// parseSearchMoviesArgs reads the parameters of SearchMovies from req.
 func parseSearchMoviesArgs(req *http.Request) (params SearchMoviesParams, err error) {
 	query := req.URL.Query()
 
@@ -7899,7 +7899,7 @@ func parseSearchMoviesArgs(req *http.Request) (params SearchMoviesParams, err er
 	return params, nil
 }
 
-// parseSearchMultiArgs reads the path and query parameters of SearchMulti from req.
+// parseSearchMultiArgs reads the parameters of SearchMulti from req.
 func parseSearchMultiArgs(req *http.Request) (params SearchMultiParams, err error) {
 	query := req.URL.Query()
 
@@ -7931,7 +7931,7 @@ func parseSearchMultiArgs(req *http.Request) (params SearchMultiParams, err erro
 	return params, nil
 }
 
-// parseSearchPersonArgs reads the path and query parameters of SearchPerson from req.
+// parseSearchPersonArgs reads the parameters of SearchPerson from req.
 func parseSearchPersonArgs(req *http.Request) (params SearchPersonParams, err error) {
 	query := req.URL.Query()
 
@@ -7963,7 +7963,7 @@ func parseSearchPersonArgs(req *http.Request) (params SearchPersonParams, err er
 	return params, nil
 }
 
-// parseSearchShowsArgs reads the path and query parameters of SearchShows from req.
+// parseSearchShowsArgs reads the parameters of SearchShows from req.
 func parseSearchShowsArgs(req *http.Request) (params SearchShowsParams, err error) {
 	query := req.URL.Query()
 
@@ -8013,7 +8013,7 @@ func parseSearchShowsArgs(req *http.Request) (params SearchShowsParams, err erro
 	return params, nil
 }
 
-// parseTrendingAllArgs reads the path and query parameters of TrendingAll from req.
+// parseTrendingAllArgs reads the parameters of TrendingAll from req.
 func parseTrendingAllArgs(req *http.Request) (timeWindow TimeWindow, params TrendingAllParams, err error) {
 	timeWindow = TimeWindow(req.PathValue("time_window"))
 
@@ -8025,7 +8025,7 @@ func parseTrendingAllArgs(req *http.Request) (timeWindow TimeWindow, params Tren
 	return timeWindow, params, nil
 }
 
-// parseTrendingMoviesArgs reads the path and query parameters of TrendingMovies from req.
+// parseTrendingMoviesArgs reads the parameters of TrendingMovies from req.
 func parseTrendingMoviesArgs(req *http.Request) (timeWindow TimeWindow, params TrendingMoviesParams, err error) {
 	timeWindow = TimeWindow(req.PathValue("time_window"))
 
@@ -8037,7 +8037,7 @@ func parseTrendingMoviesArgs(req *http.Request) (timeWindow TimeWindow, params T
 	return timeWindow, params, nil
 }
 
-// parseTrendingPeopleArgs reads the path and query parameters of TrendingPeople from req.
+// parseTrendingPeopleArgs reads the parameters of TrendingPeople from req.
 func parseTrendingPeopleArgs(req *http.Request) (timeWindow TimeWindow, params TrendingPeopleParams, err error) {
 	timeWindow = TimeWindow(req.PathValue("time_window"))
 
@@ -8049,7 +8049,7 @@ func parseTrendingPeopleArgs(req *http.Request) (timeWindow TimeWindow, params T
 	return timeWindow, params, nil
 }
 
-// parseTrendingTvArgs reads the path and query parameters of TrendingTv from req.
+// parseTrendingTvArgs reads the parameters of TrendingTv from req.
 func parseTrendingTvArgs(req *http.Request) (timeWindow TimeWindow, params TrendingTvParams, err error) {
 	timeWindow = TimeWindow(req.PathValue("time_window"))
 
@@ -8061,7 +8061,7 @@ func parseTrendingTvArgs(req *http.Request) (timeWindow TimeWindow, params Trend
 	return timeWindow, params, nil
 }
 
-// parseTvSeriesAiringTodayListArgs reads the path and query parameters of TvSeriesAiringTodayList from req.
+// parseTvSeriesAiringTodayListArgs reads the parameters of TvSeriesAiringTodayList from req.
 func parseTvSeriesAiringTodayListArgs(req *http.Request) (params TvSeriesAiringTodayListParams, err error) {
 	query := req.URL.Query()
 
@@ -8084,7 +8084,7 @@ func parseTvSeriesAiringTodayListArgs(req *http.Request) (params TvSeriesAiringT
 	return params, nil
 }
 
-// parseTvSeriesOnTheAirListArgs reads the path and query parameters of TvSeriesOnTheAirList from req.
+// parseTvSeriesOnTheAirListArgs reads the parameters of TvSeriesOnTheAirList from req.
 func parseTvSeriesOnTheAirListArgs(req *http.Request) (params TvSeriesOnTheAirListParams, err error) {
 	query := req.URL.Query()
 
@@ -8107,7 +8107,7 @@ func parseTvSeriesOnTheAirListArgs(req *http.Request) (params TvSeriesOnTheAirLi
 	return params, nil
 }
 
-// parseTvSeriesPopularListArgs reads the path and query parameters of TvSeriesPopularList from req.
+// parseTvSeriesPopularListArgs reads the parameters of TvSeriesPopularList from req.
 func parseTvSeriesPopularListArgs(req *http.Request) (params TvSeriesPopularListParams, err error) {
 	query := req.URL.Query()
 
@@ -8126,7 +8126,7 @@ func parseTvSeriesPopularListArgs(req *http.Request) (params TvSeriesPopularList
 	return params, nil
 }
 
-// parseTvSeriesTopRatedListArgs reads the path and query parameters of TvSeriesTopRatedList from req.
+// parseTvSeriesTopRatedListArgs reads the parameters of TvSeriesTopRatedList from req.
 func parseTvSeriesTopRatedListArgs(req *http.Request) (params TvSeriesTopRatedListParams, err error) {
 	query := req.URL.Query()
 
@@ -8145,7 +8145,7 @@ func parseTvSeriesTopRatedListArgs(req *http.Request) (params TvSeriesTopRatedLi
 	return params, nil
 }
 
-// parseGetShowArgs reads the path and query parameters of GetShow from req.
+// parseGetShowArgs reads the parameters of GetShow from req.
 func parseGetShowArgs(req *http.Request) (seriesID ShowID, params GetShowParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8168,7 +8168,7 @@ func parseGetShowArgs(req *http.Request) (seriesID ShowID, params GetShowParams,
 	return seriesID, params, nil
 }
 
-// parseTvSeriesAccountStatesArgs reads the path and query parameters of TvSeriesAccountStates from req.
+// parseTvSeriesAccountStatesArgs reads the parameters of TvSeriesAccountStates from req.
 func parseTvSeriesAccountStatesArgs(req *http.Request) (seriesID ShowID, params TvSeriesAccountStatesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8191,7 +8191,7 @@ func parseTvSeriesAccountStatesArgs(req *http.Request) (seriesID ShowID, params 
 	return seriesID, params, nil
 }
 
-// parseTvSeriesAggregateCreditsArgs reads the path and query parameters of TvSeriesAggregateCredits from req.
+// parseTvSeriesAggregateCreditsArgs reads the parameters of TvSeriesAggregateCredits from req.
 func parseTvSeriesAggregateCreditsArgs(req *http.Request) (seriesID ShowID, params TvSeriesAggregateCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8210,7 +8210,7 @@ func parseTvSeriesAggregateCreditsArgs(req *http.Request) (seriesID ShowID, para
 	return seriesID, params, nil
 }
 
-// parseTvSeriesAlternativeTitlesArgs reads the path and query parameters of TvSeriesAlternativeTitles from req.
+// parseTvSeriesAlternativeTitlesArgs reads the parameters of TvSeriesAlternativeTitles from req.
 func parseTvSeriesAlternativeTitlesArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8224,7 +8224,7 @@ func parseTvSeriesAlternativeTitlesArgs(req *http.Request) (seriesID ShowID, err
 	return seriesID, nil
 }
 
-// parseGetShowChangesArgs reads the path and query parameters of GetShowChanges from req.
+// parseGetShowChangesArgs reads the parameters of GetShowChanges from req.
 func parseGetShowChangesArgs(req *http.Request) (seriesID ShowID, params GetShowChangesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8266,7 +8266,7 @@ func parseGetShowChangesArgs(req *http.Request) (seriesID ShowID, params GetShow
 	return seriesID, params, nil
 }
 
-// parseTvSeriesContentRatingsArgs reads the path and query parameters of TvSeriesContentRatings from req.
+// parseTvSeriesContentRatingsArgs reads the parameters of TvSeriesContentRatings from req.
 func parseTvSeriesContentRatingsArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8280,7 +8280,7 @@ func parseTvSeriesContentRatingsArgs(req *http.Request) (seriesID ShowID, err er
 	return seriesID, nil
 }
 
-// parseTvSeriesCreditsArgs reads the path and query parameters of TvSeriesCredits from req.
+// parseTvSeriesCreditsArgs reads the parameters of TvSeriesCredits from req.
 func parseTvSeriesCreditsArgs(req *http.Request) (seriesID ShowID, params TvSeriesCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8299,7 +8299,7 @@ func parseTvSeriesCreditsArgs(req *http.Request) (seriesID ShowID, params TvSeri
 	return seriesID, params, nil
 }
 
-// parseTvSeriesEpisodeGroupsArgs reads the path and query parameters of TvSeriesEpisodeGroups from req.
+// parseTvSeriesEpisodeGroupsArgs reads the parameters of TvSeriesEpisodeGroups from req.
 func parseTvSeriesEpisodeGroupsArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8313,7 +8313,7 @@ func parseTvSeriesEpisodeGroupsArgs(req *http.Request) (seriesID ShowID, err err
 	return seriesID, nil
 }
 
-// parseTvSeriesExternalIDsArgs reads the path and query parameters of TvSeriesExternalIDs from req.
+// parseTvSeriesExternalIDsArgs reads the parameters of TvSeriesExternalIDs from req.
 func parseTvSeriesExternalIDsArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8327,7 +8327,7 @@ func parseTvSeriesExternalIDsArgs(req *http.Request) (seriesID ShowID, err error
 	return seriesID, nil
 }
 
-// parseTvSeriesImagesArgs reads the path and query parameters of TvSeriesImages from req.
+// parseTvSeriesImagesArgs reads the parameters of TvSeriesImages from req.
 func parseTvSeriesImagesArgs(req *http.Request) (seriesID ShowID, params TvSeriesImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8350,7 +8350,7 @@ func parseTvSeriesImagesArgs(req *http.Request) (seriesID ShowID, params TvSerie
 	return seriesID, params, nil
 }
 
-// parseTvSeriesKeywordsArgs reads the path and query parameters of TvSeriesKeywords from req.
+// parseTvSeriesKeywordsArgs reads the parameters of TvSeriesKeywords from req.
 func parseTvSeriesKeywordsArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8364,7 +8364,7 @@ func parseTvSeriesKeywordsArgs(req *http.Request) (seriesID ShowID, err error) {
 	return seriesID, nil
 }
 
-// parseListsCopyArgs reads the path and query parameters of ListsCopy from req.
+// parseListsCopyArgs reads the parameters of ListsCopy from req.
 func parseListsCopyArgs(req *http.Request) (seriesID ShowID, params ListsCopyParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8392,7 +8392,7 @@ func parseListsCopyArgs(req *http.Request) (seriesID ShowID, params ListsCopyPar
 	return seriesID, params, nil
 }
 
-// parseTvSeriesRecommendationsArgs reads the path and query parameters of TvSeriesRecommendations from req.
+// parseTvSeriesRecommendationsArgs reads the parameters of TvSeriesRecommendations from req.
 func parseTvSeriesRecommendationsArgs(req *http.Request) (seriesID ShowID, params TvSeriesRecommendationsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8420,7 +8420,7 @@ func parseTvSeriesRecommendationsArgs(req *http.Request) (seriesID ShowID, param
 	return seriesID, params, nil
 }
 
-// parseTvSeriesReviewsArgs reads the path and query parameters of TvSeriesReviews from req.
+// parseTvSeriesReviewsArgs reads the parameters of TvSeriesReviews from req.
 func parseTvSeriesReviewsArgs(req *http.Request) (seriesID ShowID, params TvSeriesReviewsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8448,7 +8448,7 @@ func parseTvSeriesReviewsArgs(req *http.Request) (seriesID ShowID, params TvSeri
 	return seriesID, params, nil
 }
 
-// parseTvSeriesScreenedTheatricallyArgs reads the path and query parameters of TvSeriesScreenedTheatrically from req.
+// parseTvSeriesScreenedTheatricallyArgs reads the parameters of TvSeriesScreenedTheatrically from req.
 func parseTvSeriesScreenedTheatricallyArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8462,7 +8462,7 @@ func parseTvSeriesScreenedTheatricallyArgs(req *http.Request) (seriesID ShowID, 
 	return seriesID, nil
 }
 
-// parseTvSeriesSimilarArgs reads the path and query parameters of TvSeriesSimilar from req.
+// parseTvSeriesSimilarArgs reads the parameters of TvSeriesSimilar from req.
 func parseTvSeriesSimilarArgs(req *http.Request) (seriesID ShowID, params TvSeriesSimilarParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8490,7 +8490,7 @@ func parseTvSeriesSimilarArgs(req *http.Request) (seriesID ShowID, params TvSeri
 	return seriesID, params, nil
 }
 
-// parseTvSeriesTranslationsArgs reads the path and query parameters of TvSeriesTranslations from req.
+// parseTvSeriesTranslationsArgs reads the parameters of TvSeriesTranslations from req.
 func parseTvSeriesTranslationsArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8504,7 +8504,7 @@ func parseTvSeriesTranslationsArgs(req *http.Request) (seriesID ShowID, err erro
 	return seriesID, nil
 }
 
-// parseTvSeriesVideosArgs reads the path and query parameters of TvSeriesVideos from req.
+// parseTvSeriesVideosArgs reads the parameters of TvSeriesVideos from req.
 func parseTvSeriesVideosArgs(req *http.Request) (seriesID ShowID, params TvSeriesVideosParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8527,7 +8527,7 @@ func parseTvSeriesVideosArgs(req *http.Request) (seriesID ShowID, params TvSerie
 	return seriesID, params, nil
 }
 
-// parseTvSeriesWatchProvidersArgs reads the path and query parameters of TvSeriesWatchProviders from req.
+// parseTvSeriesWatchProvidersArgs reads the parameters of TvSeriesWatchProviders from req.
 func parseTvSeriesWatchProvidersArgs(req *http.Request) (seriesID ShowID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8541,7 +8541,7 @@ func parseTvSeriesWatchProvidersArgs(req *http.Request) (seriesID ShowID, err er
 	return seriesID, nil
 }
 
-// parseTvSeriesAddRatingArgs reads the path and query parameters of TvSeriesAddRating from req.
+// parseTvSeriesAddRatingArgs reads the parameters of TvSeriesAddRating from req.
 func parseTvSeriesAddRatingArgs(req *http.Request) (seriesID ShowID, params TvSeriesAddRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8564,7 +8564,7 @@ func parseTvSeriesAddRatingArgs(req *http.Request) (seriesID ShowID, params TvSe
 	return seriesID, params, nil
 }
 
-// parseTvSeriesDeleteRatingArgs reads the path and query parameters of TvSeriesDeleteRating from req.
+// parseTvSeriesDeleteRatingArgs reads the parameters of TvSeriesDeleteRating from req.
 func parseTvSeriesDeleteRatingArgs(req *http.Request) (seriesID ShowID, params TvSeriesDeleteRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8587,7 +8587,7 @@ func parseTvSeriesDeleteRatingArgs(req *http.Request) (seriesID ShowID, params T
 	return seriesID, params, nil
 }
 
-// parseGetShowSeasonArgs reads the path and query parameters of GetShowSeason from req.
+// parseGetShowSeasonArgs reads the parameters of GetShowSeason from req.
 func parseGetShowSeasonArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params GetShowSeasonParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8619,7 +8619,7 @@ func parseGetShowSeasonArgs(req *http.Request) (seriesID ShowID, seasonNumber in
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseTvSeasonAccountStatesArgs reads the path and query parameters of TvSeasonAccountStates from req.
+// parseTvSeasonAccountStatesArgs reads the parameters of TvSeasonAccountStates from req.
 func parseTvSeasonAccountStatesArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonAccountStatesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8651,7 +8651,7 @@ func parseTvSeasonAccountStatesArgs(req *http.Request) (seriesID ShowID, seasonN
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseTvSeasonAggregateCreditsArgs reads the path and query parameters of TvSeasonAggregateCredits from req.
+// parseTvSeasonAggregateCreditsArgs reads the parameters of TvSeasonAggregateCredits from req.
 func parseTvSeasonAggregateCreditsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonAggregateCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8679,7 +8679,7 @@ func parseTvSeasonAggregateCreditsArgs(req *http.Request) (seriesID ShowID, seas
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseGetSeasonChangesArgs reads the path and query parameters of GetSeasonChanges from req.
+// parseGetSeasonChangesArgs reads the parameters of GetSeasonChanges from req.
 func parseGetSeasonChangesArgs(req *http.Request) (seasonID SeasonID, params GetSeasonChangesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("season_id"), 10, 32)
@@ -8721,7 +8721,7 @@ func parseGetSeasonChangesArgs(req *http.Request) (seasonID SeasonID, params Get
 	return seasonID, params, nil
 }
 
-// parseTvSeasonCreditsArgs reads the path and query parameters of TvSeasonCredits from req.
+// parseTvSeasonCreditsArgs reads the parameters of TvSeasonCredits from req.
 func parseTvSeasonCreditsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8749,7 +8749,7 @@ func parseTvSeasonCreditsArgs(req *http.Request) (seriesID ShowID, seasonNumber 
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseTvSeasonExternalIDsArgs reads the path and query parameters of TvSeasonExternalIDs from req.
+// parseTvSeasonExternalIDsArgs reads the parameters of TvSeasonExternalIDs from req.
 func parseTvSeasonExternalIDsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8772,7 +8772,7 @@ func parseTvSeasonExternalIDsArgs(req *http.Request) (seriesID ShowID, seasonNum
 	return seriesID, seasonNumber, nil
 }
 
-// parseTvSeasonImagesArgs reads the path and query parameters of TvSeasonImages from req.
+// parseTvSeasonImagesArgs reads the parameters of TvSeasonImages from req.
 func parseTvSeasonImagesArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8804,7 +8804,7 @@ func parseTvSeasonImagesArgs(req *http.Request) (seriesID ShowID, seasonNumber i
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseTvSeasonTranslationsArgs reads the path and query parameters of TvSeasonTranslations from req.
+// parseTvSeasonTranslationsArgs reads the parameters of TvSeasonTranslations from req.
 func parseTvSeasonTranslationsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8827,7 +8827,7 @@ func parseTvSeasonTranslationsArgs(req *http.Request) (seriesID ShowID, seasonNu
 	return seriesID, seasonNumber, nil
 }
 
-// parseTvSeasonVideosArgs reads the path and query parameters of TvSeasonVideos from req.
+// parseTvSeasonVideosArgs reads the parameters of TvSeasonVideos from req.
 func parseTvSeasonVideosArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonVideosParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8859,7 +8859,7 @@ func parseTvSeasonVideosArgs(req *http.Request) (seriesID ShowID, seasonNumber i
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseTvSeasonWatchProvidersArgs reads the path and query parameters of TvSeasonWatchProviders from req.
+// parseTvSeasonWatchProvidersArgs reads the parameters of TvSeasonWatchProviders from req.
 func parseTvSeasonWatchProvidersArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, params TvSeasonWatchProvidersParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8887,7 +8887,7 @@ func parseTvSeasonWatchProvidersArgs(req *http.Request) (seriesID ShowID, season
 	return seriesID, seasonNumber, params, nil
 }
 
-// parseGetEpisodeDetailsArgs reads the path and query parameters of GetEpisodeDetails from req.
+// parseGetEpisodeDetailsArgs reads the parameters of GetEpisodeDetails from req.
 func parseGetEpisodeDetailsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params GetEpisodeDetailsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8928,7 +8928,7 @@ func parseGetEpisodeDetailsArgs(req *http.Request) (seriesID ShowID, seasonNumbe
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseTvEpisodeAccountStatesArgs reads the path and query parameters of TvEpisodeAccountStates from req.
+// parseTvEpisodeAccountStatesArgs reads the parameters of TvEpisodeAccountStates from req.
 func parseTvEpisodeAccountStatesArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeAccountStatesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -8969,7 +8969,7 @@ func parseTvEpisodeAccountStatesArgs(req *http.Request) (seriesID ShowID, season
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseGetEpisodeChangesArgs reads the path and query parameters of GetEpisodeChanges from req.
+// parseGetEpisodeChangesArgs reads the parameters of GetEpisodeChanges from req.
 func parseGetEpisodeChangesArgs(req *http.Request) (episodeID EpisodeID, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("episode_id"), 10, 32)
@@ -8983,7 +8983,7 @@ func parseGetEpisodeChangesArgs(req *http.Request) (episodeID EpisodeID, err err
 	return episodeID, nil
 }
 
-// parseTvEpisodeCreditsArgs reads the path and query parameters of TvEpisodeCredits from req.
+// parseTvEpisodeCreditsArgs reads the parameters of TvEpisodeCredits from req.
 func parseTvEpisodeCreditsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeCreditsParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9020,7 +9020,7 @@ func parseTvEpisodeCreditsArgs(req *http.Request) (seriesID ShowID, seasonNumber
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseTvEpisodeExternalIDsArgs reads the path and query parameters of TvEpisodeExternalIDs from req.
+// parseTvEpisodeExternalIDsArgs reads the parameters of TvEpisodeExternalIDs from req.
 func parseTvEpisodeExternalIDsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber string, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9045,7 +9045,7 @@ func parseTvEpisodeExternalIDsArgs(req *http.Request) (seriesID ShowID, seasonNu
 	return seriesID, seasonNumber, episodeNumber, nil
 }
 
-// parseTvEpisodeImagesArgs reads the path and query parameters of TvEpisodeImages from req.
+// parseTvEpisodeImagesArgs reads the parameters of TvEpisodeImages from req.
 func parseTvEpisodeImagesArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeImagesParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9086,7 +9086,7 @@ func parseTvEpisodeImagesArgs(req *http.Request) (seriesID ShowID, seasonNumber 
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseTvEpisodeTranslationsArgs reads the path and query parameters of TvEpisodeTranslations from req.
+// parseTvEpisodeTranslationsArgs reads the parameters of TvEpisodeTranslations from req.
 func parseTvEpisodeTranslationsArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9118,7 +9118,7 @@ func parseTvEpisodeTranslationsArgs(req *http.Request) (seriesID ShowID, seasonN
 	return seriesID, seasonNumber, episodeNumber, nil
 }
 
-// parseTvEpisodeVideosArgs reads the path and query parameters of TvEpisodeVideos from req.
+// parseTvEpisodeVideosArgs reads the parameters of TvEpisodeVideos from req.
 func parseTvEpisodeVideosArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeVideosParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9159,7 +9159,7 @@ func parseTvEpisodeVideosArgs(req *http.Request) (seriesID ShowID, seasonNumber 
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseTvEpisodeAddRatingArgs reads the path and query parameters of TvEpisodeAddRating from req.
+// parseTvEpisodeAddRatingArgs reads the parameters of TvEpisodeAddRating from req.
 func parseTvEpisodeAddRatingArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeAddRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9200,7 +9200,7 @@ func parseTvEpisodeAddRatingArgs(req *http.Request) (seriesID ShowID, seasonNumb
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseTvEpisodeDeleteRatingArgs reads the path and query parameters of TvEpisodeDeleteRating from req.
+// parseTvEpisodeDeleteRatingArgs reads the parameters of TvEpisodeDeleteRating from req.
 func parseTvEpisodeDeleteRatingArgs(req *http.Request) (seriesID ShowID, seasonNumber int32, episodeNumber int32, params TvEpisodeDeleteRatingParams, err error) {
 	{
 		v, err := strconv.ParseInt(req.PathValue("series_id"), 10, 32)
@@ -9241,7 +9241,7 @@ func parseTvEpisodeDeleteRatingArgs(req *http.Request) (seriesID ShowID, seasonN
 	return seriesID, seasonNumber, episodeNumber, params, nil
 }
 
-// parseWatchProvidersAvailableRegionsArgs reads the path and query parameters of WatchProvidersAvailableRegions from req.
+// parseWatchProvidersAvailableRegionsArgs reads the parameters of WatchProvidersAvailableRegions from req.
 func parseWatchProvidersAvailableRegionsArgs(req *http.Request) (params WatchProvidersAvailableRegionsParams, err error) {
 	query := req.URL.Query()
 
@@ -9251,7 +9251,7 @@ func parseWatchProvidersAvailableRegionsArgs(req *http.Request) (params WatchPro
 	return params, nil
 }
 
-// parseWatchProvidersMovieListArgs reads the path and query parameters of WatchProvidersMovieList from req.
+// parseWatchProvidersMovieListArgs reads the parameters of WatchProvidersMovieList from req.
 func parseWatchProvidersMovieListArgs(req *http.Request) (params WatchProvidersMovieListParams, err error) {
 	query := req.URL.Query()
 
@@ -9265,7 +9265,7 @@ func parseWatchProvidersMovieListArgs(req *http.Request) (params WatchProvidersM
 	return params, nil
 }
 
-// parseWatchProviderTvListArgs reads the path and query parameters of WatchProviderTvList from req.
+// parseWatchProviderTvListArgs reads the parameters of WatchProviderTvList from req.
 func parseWatchProviderTvListArgs(req *http.Request) (params WatchProviderTvListParams, err error) {
 	query := req.URL.Query()
 
