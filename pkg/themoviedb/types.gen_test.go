@@ -60,7 +60,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("Job(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []SortBy{SortByCreatedAtDotAsc, SortByCreatedAtDotDesc} {
+	for _, v := range []SortBy{SortByCreatedAtAsc, SortByCreatedAtDesc} {
 		if !v.Valid() {
 			t.Errorf("SortBy %v: not valid", v)
 		}
@@ -70,7 +70,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("SortBy(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []SortBy8{SortBy8OriginalTitleDotAsc, SortBy8OriginalTitleDotDesc, SortBy8PopularityDotAsc, SortBy8PopularityDotDesc, SortBy8RevenueDotAsc, SortBy8RevenueDotDesc, SortBy8PrimaryReleaseDateDotAsc, SortBy8TitleDotAsc, SortBy8TitleDotDesc, SortBy8PrimaryReleaseDateDotDesc, SortBy8VoteAverageDotAsc, SortBy8VoteAverageDotDesc, SortBy8VoteCountDotAsc, SortBy8VoteCountDotDesc} {
+	for _, v := range []SortBy8{SortBy8OriginalTitleAsc, SortBy8OriginalTitleDesc, SortBy8PopularityAsc, SortBy8PopularityDesc, SortBy8RevenueAsc, SortBy8RevenueDesc, SortBy8PrimaryReleaseDateAsc, SortBy8TitleAsc, SortBy8TitleDesc, SortBy8PrimaryReleaseDateDesc, SortBy8VoteAverageAsc, SortBy8VoteAverageDesc, SortBy8VoteCountAsc, SortBy8VoteCountDesc} {
 		if !v.Valid() {
 			t.Errorf("SortBy8 %v: not valid", v)
 		}
@@ -80,7 +80,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("SortBy8(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []SortBy9{SortBy9FirstAirDateDotAsc, SortBy9FirstAirDateDotDesc, SortBy9NameDotAsc, SortBy9NameDotDesc, SortBy9OriginalNameDotAsc, SortBy9OriginalNameDotDesc, SortBy9PopularityDotAsc, SortBy9PopularityDotDesc, SortBy9VoteAverageDotAsc, SortBy9VoteAverageDotDesc, SortBy9VoteCountDotAsc, SortBy9VoteCountDotDesc} {
+	for _, v := range []SortBy9{SortBy9FirstAirDateAsc, SortBy9FirstAirDateDesc, SortBy9NameAsc, SortBy9NameDesc, SortBy9OriginalNameAsc, SortBy9OriginalNameDesc, SortBy9PopularityAsc, SortBy9PopularityDesc, SortBy9VoteAverageAsc, SortBy9VoteAverageDesc, SortBy9VoteCountAsc, SortBy9VoteCountDesc} {
 		if !v.Valid() {
 			t.Errorf("SortBy9 %v: not valid", v)
 		}

@@ -69,14 +69,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("AccountGetFavorites", func(t *testing.T) {
-		_, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountFavoriteTv", func(t *testing.T) {
-		_, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -90,35 +90,35 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("AccountRatedMovies", func(t *testing.T) {
-		_, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountRatedTv", func(t *testing.T) {
-		_, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GetRatedTvEpisodes", func(t *testing.T) {
-		_, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountWatchlistMovies", func(t *testing.T) {
-		_, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("AccountWatchlistTv", func(t *testing.T) {
-		_, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc})
+		_, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -293,14 +293,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("DiscoverMovie", func(t *testing.T) {
-		_, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleDotAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1})
+		_, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("DiscoverTv", func(t *testing.T) {
-		_, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateDotAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"})
+		_, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -328,21 +328,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GuestSessionRatedMovies", func(t *testing.T) {
-		_, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
+		_, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTv", func(t *testing.T) {
-		_, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
+		_, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTvEpisodes", func(t *testing.T) {
-		_, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc})
+		_, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1764,13 +1764,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("AccountGetFavorites", func(t *testing.T) {
-		if _, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountGetFavorites(t.Context(), 1, &AccountGetFavoritesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountFavoriteTv", func(t *testing.T) {
-		if _, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountFavoriteTv(t.Context(), 1, &AccountFavoriteTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1782,31 +1782,31 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("AccountRatedMovies", func(t *testing.T) {
-		if _, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountRatedMovies(t.Context(), 1, &AccountRatedMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountRatedTv", func(t *testing.T) {
-		if _, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountRatedTv(t.Context(), 1, &AccountRatedTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GetRatedTvEpisodes", func(t *testing.T) {
-		if _, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.GetRatedTvEpisodes(t.Context(), 1, &GetRatedTvEpisodesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountWatchlistMovies", func(t *testing.T) {
-		if _, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountWatchlistMovies(t.Context(), 1, &AccountWatchlistMoviesParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("AccountWatchlistTv", func(t *testing.T) {
-		if _, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.AccountWatchlistTv(t.Context(), 1, &AccountWatchlistTvParams{Language: "sample", Page: 1, SessionID: "sample", SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1956,13 +1956,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("DiscoverMovie", func(t *testing.T) {
-		if _, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleDotAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1}); err != nil {
+		if _, err := c.DiscoverMovie(t.Context(), &DiscoverMovieParams{Certification: "sample", CertificationGte: "sample", CertificationLte: "sample", CertificationCountry: "sample", IncludeAdult: true, IncludeVideo: true, Language: "sample", Page: 1, PrimaryReleaseYear: 1, PrimaryReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, PrimaryReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, Region: "sample", ReleaseDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, ReleaseDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, SortBy: SortBy8OriginalTitleAsc, VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCast: "sample", WithCompanies: "sample", WithCrew: "sample", WithGenres: "sample", WithKeywords: "sample", WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithPeople: "sample", WithReleaseType: 1, WithRuntimeGte: 1, WithRuntimeLte: 1, WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", Year: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("DiscoverTv", func(t *testing.T) {
-		if _, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateDotAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"}); err != nil {
+		if _, err := c.DiscoverTv(t.Context(), &DiscoverTvParams{AirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, AirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateYear: 1, FirstAirDateGte: civil.Date{Year: 2026, Month: 1, Day: 2}, FirstAirDateLte: civil.Date{Year: 2026, Month: 1, Day: 2}, IncludeAdult: true, IncludeNullFirstAirDates: true, Language: "sample", Page: 1, ScreenedTheatrically: true, SortBy: SortBy9FirstAirDateAsc, Timezone: "sample", VoteAverageGte: 1.5, VoteAverageLte: 1.5, VoteCountGte: 1.5, VoteCountLte: 1.5, WatchRegion: "sample", WithCompanies: "sample", WithGenres: "sample", WithKeywords: "sample", WithNetworks: 1, WithOriginCountry: "sample", WithOriginalLanguage: "sample", WithRuntimeGte: 1, WithRuntimeLte: 1, WithStatus: "sample", WithWatchMonetizationTypes: "sample", WithWatchProviders: "sample", WithoutCompanies: "sample", WithoutGenres: "sample", WithoutKeywords: "sample", WithoutWatchProviders: "sample", WithType: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -1986,19 +1986,19 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GuestSessionRatedMovies", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.GuestSessionRatedMovies(t.Context(), "sample", &GuestSessionRatedMoviesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTv", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.GuestSessionRatedTv(t.Context(), "sample", &GuestSessionRatedTvParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("GuestSessionRatedTvEpisodes", func(t *testing.T) {
-		if _, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtDotAsc}); err != nil {
+		if _, err := c.GuestSessionRatedTvEpisodes(t.Context(), "sample", &GuestSessionRatedTvEpisodesParams{Language: "sample", Page: 1, SortBy: SortByCreatedAtAsc}); err != nil {
 			t.Fatal(err)
 		}
 	})

@@ -24535,7 +24535,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24575,7 +24575,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24647,7 +24647,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24687,7 +24687,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24727,7 +24727,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24767,7 +24767,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -24807,7 +24807,7 @@ func TestClient_Params(t *testing.T) {
 			Language:  "language",
 			Page:      3,
 			SessionID: "session_id",
-			SortBy:    SortByCreatedAtDotDesc,
+			SortBy:    SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -25054,7 +25054,7 @@ func TestClient_Params(t *testing.T) {
 			Page:                       9,
 			PrimaryReleaseYear:         10,
 			Region:                     "region",
-			SortBy:                     SortBy8VoteCountDotDesc,
+			SortBy:                     SortBy8VoteCountDesc,
 			VoteAverageGte:             13.5,
 			VoteAverageLte:             14.5,
 			VoteCountGte:               15.5,
@@ -25210,7 +25210,7 @@ func TestClient_Params(t *testing.T) {
 			Language:                   "language",
 			Page:                       6,
 			ScreenedTheatrically:       true,
-			SortBy:                     SortBy9VoteCountDotDesc,
+			SortBy:                     SortBy9VoteCountDesc,
 			Timezone:                   "timezone",
 			VoteAverageGte:             10.5,
 			VoteAverageLte:             11.5,
@@ -25434,7 +25434,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GuestSessionRatedMovies(t.Context(), "", &GuestSessionRatedMoviesParams{
 			Language: "language",
 			Page:     3,
-			SortBy:   SortByCreatedAtDotDesc,
+			SortBy:   SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -25470,7 +25470,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GuestSessionRatedTv(t.Context(), "", &GuestSessionRatedTvParams{
 			Language: "language",
 			Page:     3,
-			SortBy:   SortByCreatedAtDotDesc,
+			SortBy:   SortByCreatedAtDesc,
 		})
 
 		if got == nil {
@@ -25506,7 +25506,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.GuestSessionRatedTvEpisodes(t.Context(), "", &GuestSessionRatedTvEpisodesParams{
 			Language: "language",
 			Page:     3,
-			SortBy:   SortByCreatedAtDotDesc,
+			SortBy:   SortByCreatedAtDesc,
 		})
 
 		if got == nil {

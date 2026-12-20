@@ -3257,14 +3257,14 @@ type ShowsResultPage struct {
 type SortBy string
 
 const (
-	SortByCreatedAtDotAsc  SortBy = "created_at.asc"
-	SortByCreatedAtDotDesc SortBy = "created_at.desc"
+	SortByCreatedAtAsc  SortBy = "created_at.asc"
+	SortByCreatedAtDesc SortBy = "created_at.desc"
 )
 
 // Valid indicates whether the value is a known member of the SortBy enum.
 func (e SortBy) Valid() bool {
 	switch e {
-	case SortByCreatedAtDotAsc, SortByCreatedAtDotDesc:
+	case SortByCreatedAtAsc, SortByCreatedAtDesc:
 		return true
 	default:
 		return false
@@ -3275,26 +3275,26 @@ func (e SortBy) Valid() bool {
 type SortBy8 string
 
 const (
-	SortBy8OriginalTitleDotAsc       SortBy8 = "original_title.asc"
-	SortBy8OriginalTitleDotDesc      SortBy8 = "original_title.desc"
-	SortBy8PopularityDotAsc          SortBy8 = "popularity.asc"
-	SortBy8PopularityDotDesc         SortBy8 = "popularity.desc"
-	SortBy8RevenueDotAsc             SortBy8 = "revenue.asc"
-	SortBy8RevenueDotDesc            SortBy8 = "revenue.desc"
-	SortBy8PrimaryReleaseDateDotAsc  SortBy8 = "primary_release_date.asc"
-	SortBy8TitleDotAsc               SortBy8 = "title.asc"
-	SortBy8TitleDotDesc              SortBy8 = "title.desc"
-	SortBy8PrimaryReleaseDateDotDesc SortBy8 = "primary_release_date.desc"
-	SortBy8VoteAverageDotAsc         SortBy8 = "vote_average.asc"
-	SortBy8VoteAverageDotDesc        SortBy8 = "vote_average.desc"
-	SortBy8VoteCountDotAsc           SortBy8 = "vote_count.asc"
-	SortBy8VoteCountDotDesc          SortBy8 = "vote_count.desc"
+	SortBy8OriginalTitleAsc       SortBy8 = "original_title.asc"
+	SortBy8OriginalTitleDesc      SortBy8 = "original_title.desc"
+	SortBy8PopularityAsc          SortBy8 = "popularity.asc"
+	SortBy8PopularityDesc         SortBy8 = "popularity.desc"
+	SortBy8RevenueAsc             SortBy8 = "revenue.asc"
+	SortBy8RevenueDesc            SortBy8 = "revenue.desc"
+	SortBy8PrimaryReleaseDateAsc  SortBy8 = "primary_release_date.asc"
+	SortBy8TitleAsc               SortBy8 = "title.asc"
+	SortBy8TitleDesc              SortBy8 = "title.desc"
+	SortBy8PrimaryReleaseDateDesc SortBy8 = "primary_release_date.desc"
+	SortBy8VoteAverageAsc         SortBy8 = "vote_average.asc"
+	SortBy8VoteAverageDesc        SortBy8 = "vote_average.desc"
+	SortBy8VoteCountAsc           SortBy8 = "vote_count.asc"
+	SortBy8VoteCountDesc          SortBy8 = "vote_count.desc"
 )
 
 // Valid indicates whether the value is a known member of the SortBy8 enum.
 func (e SortBy8) Valid() bool {
 	switch e {
-	case SortBy8OriginalTitleDotAsc, SortBy8OriginalTitleDotDesc, SortBy8PopularityDotAsc, SortBy8PopularityDotDesc, SortBy8RevenueDotAsc, SortBy8RevenueDotDesc, SortBy8PrimaryReleaseDateDotAsc, SortBy8TitleDotAsc, SortBy8TitleDotDesc, SortBy8PrimaryReleaseDateDotDesc, SortBy8VoteAverageDotAsc, SortBy8VoteAverageDotDesc, SortBy8VoteCountDotAsc, SortBy8VoteCountDotDesc:
+	case SortBy8OriginalTitleAsc, SortBy8OriginalTitleDesc, SortBy8PopularityAsc, SortBy8PopularityDesc, SortBy8RevenueAsc, SortBy8RevenueDesc, SortBy8PrimaryReleaseDateAsc, SortBy8TitleAsc, SortBy8TitleDesc, SortBy8PrimaryReleaseDateDesc, SortBy8VoteAverageAsc, SortBy8VoteAverageDesc, SortBy8VoteCountAsc, SortBy8VoteCountDesc:
 		return true
 	default:
 		return false
@@ -3305,24 +3305,24 @@ func (e SortBy8) Valid() bool {
 type SortBy9 string
 
 const (
-	SortBy9FirstAirDateDotAsc  SortBy9 = "first_air_date.asc"
-	SortBy9FirstAirDateDotDesc SortBy9 = "first_air_date.desc"
-	SortBy9NameDotAsc          SortBy9 = "name.asc"
-	SortBy9NameDotDesc         SortBy9 = "name.desc"
-	SortBy9OriginalNameDotAsc  SortBy9 = "original_name.asc"
-	SortBy9OriginalNameDotDesc SortBy9 = "original_name.desc"
-	SortBy9PopularityDotAsc    SortBy9 = "popularity.asc"
-	SortBy9PopularityDotDesc   SortBy9 = "popularity.desc"
-	SortBy9VoteAverageDotAsc   SortBy9 = "vote_average.asc"
-	SortBy9VoteAverageDotDesc  SortBy9 = "vote_average.desc"
-	SortBy9VoteCountDotAsc     SortBy9 = "vote_count.asc"
-	SortBy9VoteCountDotDesc    SortBy9 = "vote_count.desc"
+	SortBy9FirstAirDateAsc  SortBy9 = "first_air_date.asc"
+	SortBy9FirstAirDateDesc SortBy9 = "first_air_date.desc"
+	SortBy9NameAsc          SortBy9 = "name.asc"
+	SortBy9NameDesc         SortBy9 = "name.desc"
+	SortBy9OriginalNameAsc  SortBy9 = "original_name.asc"
+	SortBy9OriginalNameDesc SortBy9 = "original_name.desc"
+	SortBy9PopularityAsc    SortBy9 = "popularity.asc"
+	SortBy9PopularityDesc   SortBy9 = "popularity.desc"
+	SortBy9VoteAverageAsc   SortBy9 = "vote_average.asc"
+	SortBy9VoteAverageDesc  SortBy9 = "vote_average.desc"
+	SortBy9VoteCountAsc     SortBy9 = "vote_count.asc"
+	SortBy9VoteCountDesc    SortBy9 = "vote_count.desc"
 )
 
 // Valid indicates whether the value is a known member of the SortBy9 enum.
 func (e SortBy9) Valid() bool {
 	switch e {
-	case SortBy9FirstAirDateDotAsc, SortBy9FirstAirDateDotDesc, SortBy9NameDotAsc, SortBy9NameDotDesc, SortBy9OriginalNameDotAsc, SortBy9OriginalNameDotDesc, SortBy9PopularityDotAsc, SortBy9PopularityDotDesc, SortBy9VoteAverageDotAsc, SortBy9VoteAverageDotDesc, SortBy9VoteCountDotAsc, SortBy9VoteCountDotDesc:
+	case SortBy9FirstAirDateAsc, SortBy9FirstAirDateDesc, SortBy9NameAsc, SortBy9NameDesc, SortBy9OriginalNameAsc, SortBy9OriginalNameDesc, SortBy9PopularityAsc, SortBy9PopularityDesc, SortBy9VoteAverageAsc, SortBy9VoteAverageDesc, SortBy9VoteCountAsc, SortBy9VoteCountDesc:
 		return true
 	default:
 		return false
