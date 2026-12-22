@@ -4203,7 +4203,7 @@
           "order": {
             "type": "integer",
             "default": 0,
-            "example": 0
+            "example": 507
           }
         },
         "required": [
@@ -5828,7 +5828,7 @@
           },
           "name": {
             "type": "string",
-            "example": ""
+            "example": "English"
           }
         }
       },

@@ -10,7 +10,6 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -20,6 +19,7 @@ import (
 	"cloud.google.com/go/civil"
 	"github.com/MarkRosemaker/cassette"
 	"github.com/go-api-libs/api"
+	"github.com/go-api-libs/api/send"
 )
 
 const defaultUserAgent = "tmdb-api"
@@ -263,12 +263,9 @@ func (c *Client) AccountAddFavorite(ctx context.Context, accountID int32, params
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -328,12 +325,9 @@ func (c *Client) AccountAddToWatchlist(ctx context.Context, accountID int32, par
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -1001,12 +995,9 @@ func (c *Client) AuthenticationCreateSession(ctx context.Context, body *ListCrea
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -1056,12 +1047,9 @@ func (c *Client) AuthenticationCreateSessionFromV4Token(ctx context.Context, bod
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -1111,12 +1099,9 @@ func (c *Client) AuthenticationCreateSessionFromLogin(ctx context.Context, body 
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -1166,12 +1151,9 @@ func (c *Client) AuthenticationDeleteSession(ctx context.Context, body *ListCrea
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -2999,12 +2981,9 @@ func (c *Client) ListAddMovie(ctx context.Context, listID int32, params ListAddM
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -3174,12 +3153,9 @@ func (c *Client) ListCreate(ctx context.Context, params ListCreateParams, body *
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -3347,12 +3323,9 @@ func (c *Client) ListRemoveMovie(ctx context.Context, listID int32, params ListR
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -4593,12 +4566,9 @@ func (c *Client) MovieAddRating(ctx context.Context, movieID MovieID, params *Mo
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -7529,12 +7499,9 @@ func (c *Client) TvSeriesAddRating(ctx context.Context, seriesID ShowID, params 
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
@@ -8687,12 +8654,9 @@ func (c *Client) TvEpisodeAddRating(ctx context.Context, seriesID ShowID, season
 
 	// an optional body left out is sent as no body at all, not as JSON null
 	if body != nil {
-		pr, pw := io.Pipe()
-		req.Body, req.ContentLength = pr, -1
+		send.JSON(req, body, jsonOpts)
 		req.Header["Content-Type"] = []string{"application/json"}
-
-		go func() { pw.CloseWithError(json.MarshalWrite(pw, body, jsonOpts)) }()
-		defer pr.Close()
+		defer req.Body.Close()
 	}
 
 	rsp, ia, err := c.do(req)
