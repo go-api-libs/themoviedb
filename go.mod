@@ -11,9 +11,9 @@ tool (
 
 require (
 	cloud.google.com/go v0.123.0
-	github.com/MarkRosemaker/cassette v0.0.0-20261222234038-ed22cbae4132
+	github.com/MarkRosemaker/cassette v0.0.0-20261223050609-5e119373f4d1
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261222230440-ac72cbf06dc2
-	github.com/go-api-libs/api v0.0.0-20261223000208-9c82a280a706
+	github.com/go-api-libs/api v0.0.0-20261223121628-c8ad690fca62
 )
 
 require (
@@ -21,12 +21,12 @@ require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261222230438-b19682b21934 // indirect
 	github.com/MarkRosemaker/json2yaml v0.0.0-20261222230451-5a37174607c4 // indirect
 	github.com/MarkRosemaker/openapi v0.0.0-20261222231139-5ac01c9d1215 // indirect
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261223000649-f74f7f5420f4 // indirect
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20261223123605-a0bfed0ac91c // indirect
 	github.com/MarkRosemaker/openapi-compare v0.0.0-20261223000218-fddbc492b640 // indirect
-	github.com/MarkRosemaker/openapi-compress v0.0.0-20261223000449-57c2b74e1995 // indirect
+	github.com/MarkRosemaker/openapi-compress v0.0.0-20261223123405-d2505ab40d09 // indirect
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261223000224-1125c31593bf // indirect
-	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261223000344-c282bda34f12 // indirect
-	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261223000236-717684d311f9 // indirect
+	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261223123322-b4a6140dc5c4 // indirect
+	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261223114346-1414c9fbfbfd // indirect
 	github.com/MarkRosemaker/openapi-merge v0.0.0-20261223000221-148c6de48634 // indirect
 	github.com/MarkRosemaker/ordmap v0.0.0-20261222230633-b151a96bfe5e // indirect
 	github.com/MarkRosemaker/yaml v0.0.0-20261222230824-b216758d6f81 // indirect
