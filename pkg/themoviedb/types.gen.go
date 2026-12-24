@@ -785,19 +785,19 @@ type WatchProviderTvListParams struct {
 
 // AccountDetailsOk defines a model
 type AccountDetailsOk struct {
-	Avatar       *AccountDetailsOkAvatar `json:"avatar,omitzero"`
-	ID           int                     `json:"id,omitzero"`
-	ISO639Part1  string                  `json:"iso_639_1,omitzero"`
-	ISO3166Part1 string                  `json:"iso_3166_1,omitzero"`
-	Name         string                  `json:"name,omitzero"`
-	IncludeAdult *bool                   `json:"include_adult,omitzero"`
-	Username     string                  `json:"username,omitzero"`
+	Avatar       AccountDetailsOkAvatar `json:"avatar,omitzero"`
+	ID           int                    `json:"id,omitzero"`
+	ISO639Part1  string                 `json:"iso_639_1,omitzero"`
+	ISO3166Part1 string                 `json:"iso_3166_1,omitzero"`
+	Name         string                 `json:"name,omitzero"`
+	IncludeAdult bool                   `json:"include_adult,omitzero"`
+	Username     string                 `json:"username,omitzero"`
 }
 
 // AccountDetailsOkAvatar defines a model
 type AccountDetailsOkAvatar struct {
-	Gravatar *AccountDetailsOkAvatarGravatar `json:"gravatar,omitzero"`
-	Tmdb     *AccountDetailsOkAvatarTmdb     `json:"tmdb,omitzero"`
+	Gravatar AccountDetailsOkAvatarGravatar `json:"gravatar,omitzero"`
+	Tmdb     AccountDetailsOkAvatarTmdb     `json:"tmdb,omitzero"`
 }
 
 // AccountDetailsOkAvatarGravatar defines a model
@@ -831,7 +831,7 @@ type AccountRatedMoviesOkResults []AccountRatedMoviesOkResultsItem
 
 // AccountRatedMoviesOkResultsItem defines a model
 type AccountRatedMoviesOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -842,7 +842,7 @@ type AccountRatedMoviesOkResultsItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	Rating           int        `json:"rating,omitzero"`
@@ -861,7 +861,7 @@ type AccountRatedTvOkResults []AccountRatedTvOkResultsItem
 
 // AccountRatedTvOkResultsItem defines a model
 type AccountRatedTvOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -925,27 +925,27 @@ type AlternativeTitlesWrapper struct {
 
 // AuthenticationCreateGuestSessionOk defines a model
 type AuthenticationCreateGuestSessionOk struct {
-	Success        *bool  `json:"success,omitzero"`
+	Success        bool   `json:"success,omitzero"`
 	GuestSessionID string `json:"guest_session_id,omitzero"`
 	ExpiresAt      string `json:"expires_at,omitzero"`
 }
 
 // AuthenticationCreateSession defines a model
 type AuthenticationCreateSession struct {
-	Success   *bool  `json:"success,omitzero"`
+	Success   bool   `json:"success,omitzero"`
 	SessionID string `json:"session_id,omitzero"`
 }
 
 // AuthenticationCreateToken defines a model
 type AuthenticationCreateToken struct {
-	Success      *bool  `json:"success,omitzero"`
+	Success      bool   `json:"success,omitzero"`
 	ExpiresAt    string `json:"expires_at,omitzero"`
 	RequestToken string `json:"request_token,omitzero"`
 }
 
 // AuthenticationDeleteSessionOk defines a model
 type AuthenticationDeleteSessionOk struct {
-	Success *bool `json:"success,omitzero"`
+	Success bool `json:"success,omitzero"`
 }
 
 // Cast defines a model
@@ -978,7 +978,7 @@ type Certification struct {
 
 // CertificationMovieListOk defines a model
 type CertificationMovieListOk struct {
-	Certifications *CertificationMovieListOkCertifications `json:"certifications,omitzero"`
+	Certifications CertificationMovieListOkCertifications `json:"certifications,omitzero"`
 }
 
 // CertificationMovieListOkCertifications defines a model
@@ -1079,7 +1079,7 @@ type CertificationsByRegion struct {
 
 // CertificationsByRegionWrapper defines a model
 type CertificationsByRegionWrapper struct {
-	Certifications *CertificationsByRegion `json:"certifications,omitzero"`
+	Certifications CertificationsByRegion `json:"certifications,omitzero"`
 }
 
 // ChangesTvList defines a model
@@ -1095,8 +1095,8 @@ type ChangesTvListResults []ChangesTvListResultsItem
 
 // ChangesTvListResultsItem defines a model
 type ChangesTvListResultsItem struct {
-	ID    int   `json:"id,omitzero"`
-	Adult *bool `json:"adult,omitzero"`
+	ID    int  `json:"id,omitzero"`
+	Adult bool `json:"adult,omitzero"`
 }
 
 // Collection defines a model
@@ -1124,7 +1124,7 @@ type CollectionDetailsOkParts []CollectionDetailsOkPartsItem
 
 // CollectionDetailsOkPartsItem defines a model
 type CollectionDetailsOkPartsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	ID               int        `json:"id,omitzero"`
 	Name             string     `json:"name,omitzero"`
@@ -1136,7 +1136,7 @@ type CollectionDetailsOkPartsItem struct {
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	Popularity       float64    `json:"popularity,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 }
@@ -1159,11 +1159,11 @@ type CollectionTranslationsOkTranslations []CollectionTranslationsOkTranslations
 
 // CollectionTranslationsOkTranslationsItem defines a model
 type CollectionTranslationsOkTranslationsItem struct {
-	ISO3166Part1 string                                        `json:"iso_3166_1,omitzero"`
-	ISO639Part1  string                                        `json:"iso_639_1,omitzero"`
-	Name         string                                        `json:"name,omitzero"`
-	EnglishName  string                                        `json:"english_name,omitzero"`
-	Data         *CollectionTranslationsOkTranslationsItemData `json:"data,omitzero"`
+	ISO3166Part1 string                                       `json:"iso_3166_1,omitzero"`
+	ISO639Part1  string                                       `json:"iso_639_1,omitzero"`
+	Name         string                                       `json:"name,omitzero"`
+	EnglishName  string                                       `json:"english_name,omitzero"`
+	Data         CollectionTranslationsOkTranslationsItemData `json:"data,omitzero"`
 }
 
 // CollectionTranslationsOkTranslationsItemData defines a model
@@ -1186,14 +1186,14 @@ type Company struct {
 
 // CompanyDetailsOk defines a model
 type CompanyDetailsOk struct {
-	Description   string    `json:"description,omitzero"`
-	Headquarters  string    `json:"headquarters,omitzero"`
-	Homepage      url.URL   `json:"homepage,omitzero"`
-	ID            int       `json:"id,omitzero"`
-	LogoPath      string    `json:"logo_path,omitzero"`
-	Name          string    `json:"name,omitzero"`
-	OriginCountry string    `json:"origin_country,omitzero"`
-	ParentCompany *struct{} `json:"parent_company,omitzero"`
+	Description   string   `json:"description,omitzero"`
+	Headquarters  string   `json:"headquarters,omitzero"`
+	Homepage      url.URL  `json:"homepage,omitzero"`
+	ID            int      `json:"id,omitzero"`
+	LogoPath      string   `json:"logo_path,omitzero"`
+	Name          string   `json:"name,omitzero"`
+	OriginCountry string   `json:"origin_country,omitzero"`
+	ParentCompany struct{} `json:"parent_company,omitzero"`
 }
 
 // CompanyImages defines a model
@@ -1214,8 +1214,8 @@ type ConfigurationCountriesItem struct {
 
 // ConfigurationDetailsOk defines a model
 type ConfigurationDetailsOk struct {
-	Images     *ConfigurationDetailsOkImages `json:"images,omitzero"`
-	ChangeKeys []string                      `json:"change_keys,omitzero"`
+	Images     ConfigurationDetailsOkImages `json:"images,omitzero"`
+	ChangeKeys []string                     `json:"change_keys,omitzero"`
 }
 
 // ConfigurationDetailsOkImages defines a model
@@ -1270,13 +1270,13 @@ type Country struct {
 
 // CreditDetailsOk defines a model
 type CreditDetailsOk struct {
-	CreditType string                 `json:"credit_type,omitzero"`
-	Department Department             `json:"department,omitzero"`
-	Job        Job                    `json:"job,omitzero"`
-	Media      *CreditDetailsOkMedia  `json:"media,omitzero"`
-	MediaType  string                 `json:"media_type,omitzero"`
-	ID         string                 `json:"id,omitzero"`
-	Person     *CreditDetailsOkPerson `json:"person,omitzero"`
+	CreditType string                `json:"credit_type,omitzero"`
+	Department Department            `json:"department,omitzero"`
+	Job        Job                   `json:"job,omitzero"`
+	Media      CreditDetailsOkMedia  `json:"media,omitzero"`
+	MediaType  string                `json:"media_type,omitzero"`
+	ID         string                `json:"id,omitzero"`
+	Person     CreditDetailsOkPerson `json:"person,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -1284,12 +1284,12 @@ type CreditDetailsOk struct {
 func (v *CreditDetailsOk) unknownEnum() bool {
 	return v.Department != "" && !v.Department.Valid() ||
 		v.Job != "" && !v.Job.Valid() ||
-		v.Person != nil && v.Person.unknownEnum()
+		v.Person.unknownEnum()
 }
 
 // CreditDetailsOkMedia defines a model
 type CreditDetailsOkMedia struct {
-	Adult            *bool                       `json:"adult,omitzero"`
+	Adult            bool                        `json:"adult,omitzero"`
 	BackdropPath     string                      `json:"backdrop_path,omitzero"`
 	ID               int                         `json:"id,omitzero"`
 	Name             string                      `json:"name,omitzero"`
@@ -1322,12 +1322,12 @@ type CreditDetailsOkMediaSeasonsItem struct {
 	PosterPath   string     `json:"poster_path,omitzero"`
 	SeasonNumber int32      `json:"season_number,omitzero"`
 	// The ID of the show (series, TV show).
-	ShowID *ShowID `json:"show_id,omitzero"`
+	ShowID ShowID `json:"show_id,omitzero"`
 }
 
 // CreditDetailsOkPerson defines a model
 type CreditDetailsOkPerson struct {
-	Adult              *bool      `json:"adult,omitzero"`
+	Adult              bool       `json:"adult,omitzero"`
 	ID                 int        `json:"id,omitzero"`
 	Name               string     `json:"name,omitzero"`
 	OriginalName       string     `json:"original_name,omitzero"`
@@ -1645,7 +1645,7 @@ type GuestSessionRatedMoviesOkResults []GuestSessionRatedMoviesOkResultsItem
 
 // GuestSessionRatedMoviesOkResultsItem defines a model
 type GuestSessionRatedMoviesOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -1656,7 +1656,7 @@ type GuestSessionRatedMoviesOkResultsItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	Rating           float64    `json:"rating,omitzero"`
@@ -1684,7 +1684,7 @@ type GuestSessionRatedTvEpisodesOkResultsItem struct {
 	Runtime        int        `json:"runtime,omitzero"`
 	SeasonNumber   int32      `json:"season_number,omitzero"`
 	// The ID of the show (series, TV show).
-	ShowID      *ShowID `json:"show_id,omitzero"`
+	ShowID      ShowID  `json:"show_id,omitzero"`
 	StillPath   string  `json:"still_path,omitzero"`
 	VoteAverage float64 `json:"vote_average,omitzero"`
 	VoteCount   int     `json:"vote_count,omitzero"`
@@ -1704,7 +1704,7 @@ type GuestSessionRatedTvOkResults []GuestSessionRatedTvOkResultsItem
 
 // GuestSessionRatedTvOkResultsItem defines a model
 type GuestSessionRatedTvOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -1724,7 +1724,7 @@ type GuestSessionRatedTvOkResultsItem struct {
 // Image defines a model
 type Image struct {
 	ImageBase
-	ISO639Part1 *struct{} `json:"iso_639_1,omitzero"`
+	ISO639Part1 struct{} `json:"iso_639_1,omitzero"`
 }
 
 // ImageAsset defines a model
@@ -1819,8 +1819,8 @@ type ListAddMovie struct {
 
 // ListCheckItemStatusOk defines a model
 type ListCheckItemStatusOk struct {
-	ID          int   `json:"id,omitzero"`
-	ItemPresent *bool `json:"item_present,omitzero"`
+	ID          int  `json:"id,omitzero"`
+	ItemPresent bool `json:"item_present,omitzero"`
 }
 
 // ListClear defines a model
@@ -1837,7 +1837,7 @@ type ListCreate struct {
 // ListCreateOk defines a model
 type ListCreateOk struct {
 	StatusMessage string `json:"status_message,omitzero"`
-	Success       *bool  `json:"success,omitzero"`
+	Success       bool   `json:"success,omitzero"`
 	StatusCode    int    `json:"status_code,omitzero"`
 	ListID        int    `json:"list_id,omitzero"`
 }
@@ -1860,7 +1860,7 @@ type ListDetailsOkItems []ListDetailsOkItemsItem
 
 // ListDetailsOkItemsItem defines a model
 type ListDetailsOkItemsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -1872,7 +1872,7 @@ type ListDetailsOkItemsItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      int        `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 }
@@ -1891,14 +1891,14 @@ type ListsCopyOkResults []ListsCopyOkResultsItem
 
 // ListsCopyOkResultsItem defines a model
 type ListsCopyOkResultsItem struct {
-	Description   string    `json:"description,omitzero"`
-	FavoriteCount int       `json:"favorite_count,omitzero"`
-	ID            int       `json:"id,omitzero"`
-	ItemCount     int       `json:"item_count,omitzero"`
-	ISO639Part1   string    `json:"iso_639_1,omitzero"`
-	ISO3166Part1  string    `json:"iso_3166_1,omitzero"`
-	Name          string    `json:"name,omitzero"`
-	PosterPath    *struct{} `json:"poster_path,omitzero"`
+	Description   string   `json:"description,omitzero"`
+	FavoriteCount int      `json:"favorite_count,omitzero"`
+	ID            int      `json:"id,omitzero"`
+	ItemCount     int      `json:"item_count,omitzero"`
+	ISO639Part1   string   `json:"iso_639_1,omitzero"`
+	ISO3166Part1  string   `json:"iso_3166_1,omitzero"`
+	Name          string   `json:"name,omitzero"`
+	PosterPath    struct{} `json:"poster_path,omitzero"`
 }
 
 // Movie defines a model
@@ -1909,10 +1909,10 @@ type Movie struct {
 
 // MovieAccountStates defines a model
 type MovieAccountStates struct {
-	ID        int     `json:"id,omitzero"`
-	Favorite  *bool   `json:"favorite,omitzero"`
-	Rated     *Rating `json:"rated,omitzero"`
-	Watchlist *bool   `json:"watchlist,omitzero"`
+	ID        int    `json:"id,omitzero"`
+	Favorite  bool   `json:"favorite,omitzero"`
+	Rated     Rating `json:"rated,omitzero"`
+	Watchlist bool   `json:"watchlist,omitzero"`
 }
 
 // MovieChangesOk defines a model
@@ -1934,17 +1934,17 @@ type MovieChangesOkChangesItemItems []MovieChangesOkChangesItemItemsItem
 
 // MovieChangesOkChangesItemItemsItem defines a model
 type MovieChangesOkChangesItemItemsItem struct {
-	ID           string                                   `json:"id,omitzero"`
-	Action       string                                   `json:"action,omitzero"`
-	Time         string                                   `json:"time,omitzero"`
-	ISO639Part1  string                                   `json:"iso_639_1,omitzero"`
-	ISO3166Part1 string                                   `json:"iso_3166_1,omitzero"`
-	Value        *MovieChangesOkChangesItemItemsItemValue `json:"value,omitzero"`
+	ID           string                                  `json:"id,omitzero"`
+	Action       string                                  `json:"action,omitzero"`
+	Time         string                                  `json:"time,omitzero"`
+	ISO639Part1  string                                  `json:"iso_639_1,omitzero"`
+	ISO3166Part1 string                                  `json:"iso_3166_1,omitzero"`
+	Value        MovieChangesOkChangesItemItemsItemValue `json:"value,omitzero"`
 }
 
 // MovieChangesOkChangesItemItemsItemValue defines a model
 type MovieChangesOkChangesItemItemsItemValue struct {
-	Poster *MovieChangesOkChangesItemItemsItemValuePoster `json:"poster,omitzero"`
+	Poster MovieChangesOkChangesItemItemsItemValuePoster `json:"poster,omitzero"`
 }
 
 // MovieChangesOkChangesItemItemsItemValuePoster defines a model
@@ -1988,19 +1988,19 @@ func (v *MovieCreditsOk) unknownEnum() bool {
 // MovieDetails defines a model
 type MovieDetails struct {
 	MovieCommon
-	BelongsToCollection *Collection `json:"belongs_to_collection,omitzero"`
-	Budget              int         `json:"budget,omitzero"`
-	Genres              Keywords    `json:"genres,omitzero"`
-	Homepage            url.URL     `json:"homepage,omitzero"`
-	ImdbID              string      `json:"imdb_id,omitzero"`
-	OriginCountry       []string    `json:"origin_country,omitzero"`
-	ProductionCompanies Companies   `json:"production_companies,omitzero"`
-	ProductionCountries Countries   `json:"production_countries,omitzero"`
-	Revenue             int         `json:"revenue,omitzero"`
-	Runtime             int         `json:"runtime,omitzero"`
-	SpokenLanguages     Languages   `json:"spoken_languages,omitzero"`
-	Status              Status      `json:"status,omitzero"`
-	Tagline             string      `json:"tagline,omitzero"`
+	BelongsToCollection Collection `json:"belongs_to_collection,omitzero"`
+	Budget              int        `json:"budget,omitzero"`
+	Genres              Keywords   `json:"genres,omitzero"`
+	Homepage            url.URL    `json:"homepage,omitzero"`
+	ImdbID              string     `json:"imdb_id,omitzero"`
+	OriginCountry       []string   `json:"origin_country,omitzero"`
+	ProductionCompanies Companies  `json:"production_companies,omitzero"`
+	ProductionCountries Countries  `json:"production_countries,omitzero"`
+	Revenue             int        `json:"revenue,omitzero"`
+	Runtime             int        `json:"runtime,omitzero"`
+	SpokenLanguages     Languages  `json:"spoken_languages,omitzero"`
+	Status              Status     `json:"status,omitzero"`
+	Tagline             string     `json:"tagline,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -2011,12 +2011,12 @@ func (v *MovieDetails) unknownEnum() bool {
 
 // MovieExternalIdsOk defines a model
 type MovieExternalIdsOk struct {
-	ID          int       `json:"id,omitzero"`
-	ImdbID      string    `json:"imdb_id,omitzero"`
-	WikidataID  *struct{} `json:"wikidata_id,omitzero"`
-	FacebookID  string    `json:"facebook_id,omitzero"`
-	InstagramID *struct{} `json:"instagram_id,omitzero"`
-	TwitterID   *struct{} `json:"twitter_id,omitzero"`
+	ID          int      `json:"id,omitzero"`
+	ImdbID      string   `json:"imdb_id,omitzero"`
+	WikidataID  struct{} `json:"wikidata_id,omitzero"`
+	FacebookID  string   `json:"facebook_id,omitzero"`
+	InstagramID struct{} `json:"instagram_id,omitzero"`
+	TwitterID   struct{} `json:"twitter_id,omitzero"`
 }
 
 // The ID of a movie
@@ -2052,19 +2052,19 @@ type MovieKeywordsOk struct {
 
 // MovieLatestIDOk defines a model
 type MovieLatestIDOk struct {
-	Adult               *bool      `json:"adult,omitzero"`
-	BackdropPath        *struct{}  `json:"backdrop_path,omitzero"`
-	BelongsToCollection *struct{}  `json:"belongs_to_collection,omitzero"`
+	Adult               bool       `json:"adult,omitzero"`
+	BackdropPath        struct{}   `json:"backdrop_path,omitzero"`
+	BelongsToCollection struct{}   `json:"belongs_to_collection,omitzero"`
 	Budget              int        `json:"budget,omitzero"`
 	Genres              []struct{} `json:"genres,omitzero"`
 	Homepage            url.URL    `json:"homepage,omitzero"`
 	ID                  int        `json:"id,omitzero"`
-	ImdbID              *struct{}  `json:"imdb_id,omitzero"`
+	ImdbID              struct{}   `json:"imdb_id,omitzero"`
 	OriginalLanguage    string     `json:"original_language,omitzero"`
 	OriginalTitle       string     `json:"original_title,omitzero"`
 	Overview            string     `json:"overview,omitzero"`
 	Popularity          int        `json:"popularity,omitzero"`
-	PosterPath          *struct{}  `json:"poster_path,omitzero"`
+	PosterPath          struct{}   `json:"poster_path,omitzero"`
 	ProductionCompanies []struct{} `json:"production_companies,omitzero"`
 	ProductionCountries []struct{} `json:"production_countries,omitzero"`
 	ReleaseDate         civil.Date `json:"release_date,omitzero"`
@@ -2074,7 +2074,7 @@ type MovieLatestIDOk struct {
 	Status              string     `json:"status,omitzero"`
 	Tagline             string     `json:"tagline,omitzero"`
 	Title               string     `json:"title,omitzero"`
-	Video               *bool      `json:"video,omitzero"`
+	Video               bool       `json:"video,omitzero"`
 	VoteAverage         int        `json:"vote_average,omitzero"`
 	VoteCount           int        `json:"vote_count,omitzero"`
 }
@@ -2093,23 +2093,23 @@ type MovieListsResults []MovieListsResultsItem
 
 // MovieListsResultsItem defines a model
 type MovieListsResultsItem struct {
-	Description   string    `json:"description,omitzero"`
-	FavoriteCount int       `json:"favorite_count,omitzero"`
-	ID            int       `json:"id,omitzero"`
-	ItemCount     int       `json:"item_count,omitzero"`
-	ISO639Part1   string    `json:"iso_639_1,omitzero"`
-	ListType      string    `json:"list_type,omitzero"`
-	Name          string    `json:"name,omitzero"`
-	PosterPath    *struct{} `json:"poster_path,omitzero"`
+	Description   string   `json:"description,omitzero"`
+	FavoriteCount int      `json:"favorite_count,omitzero"`
+	ID            int      `json:"id,omitzero"`
+	ItemCount     int      `json:"item_count,omitzero"`
+	ISO639Part1   string   `json:"iso_639_1,omitzero"`
+	ListType      string   `json:"list_type,omitzero"`
+	Name          string   `json:"name,omitzero"`
+	PosterPath    struct{} `json:"poster_path,omitzero"`
 }
 
 // MovieNowPlayingListOk defines a model
 type MovieNowPlayingListOk struct {
-	Dates        *MovieUpcomingListDates `json:"dates,omitzero"`
-	Page         int                     `json:"page,omitzero"`
-	Results      Movies                  `json:"results,omitzero"`
-	TotalPages   int                     `json:"total_pages,omitzero"`
-	TotalResults int                     `json:"total_results,omitzero"`
+	Dates        MovieUpcomingListDates `json:"dates,omitzero"`
+	Page         int                    `json:"page,omitzero"`
+	Results      Movies                 `json:"results,omitzero"`
+	TotalPages   int                    `json:"total_pages,omitzero"`
+	TotalResults int                    `json:"total_results,omitzero"`
 }
 
 // MovieReleaseDatesOk defines a model
@@ -2154,21 +2154,21 @@ type MovieReviewsOkResults []MovieReviewsOkResultsItem
 
 // MovieReviewsOkResultsItem defines a model
 type MovieReviewsOkResultsItem struct {
-	Author        string                                  `json:"author,omitzero"`
-	AuthorDetails *MovieReviewsOkResultsItemAuthorDetails `json:"author_details,omitzero"`
-	Content       string                                  `json:"content,omitzero"`
-	CreatedAt     string                                  `json:"created_at,omitzero"`
-	ID            string                                  `json:"id,omitzero"`
-	UpdatedAt     string                                  `json:"updated_at,omitzero"`
-	URL           string                                  `json:"url,omitzero"`
+	Author        string                                 `json:"author,omitzero"`
+	AuthorDetails MovieReviewsOkResultsItemAuthorDetails `json:"author_details,omitzero"`
+	Content       string                                 `json:"content,omitzero"`
+	CreatedAt     string                                 `json:"created_at,omitzero"`
+	ID            string                                 `json:"id,omitzero"`
+	UpdatedAt     string                                 `json:"updated_at,omitzero"`
+	URL           string                                 `json:"url,omitzero"`
 }
 
 // MovieReviewsOkResultsItemAuthorDetails defines a model
 type MovieReviewsOkResultsItemAuthorDetails struct {
-	Name       string    `json:"name,omitzero"`
-	Username   string    `json:"username,omitzero"`
-	AvatarPath string    `json:"avatar_path,omitzero"`
-	Rating     *struct{} `json:"rating,omitzero"`
+	Name       string   `json:"name,omitzero"`
+	Username   string   `json:"username,omitzero"`
+	AvatarPath string   `json:"avatar_path,omitzero"`
+	Rating     struct{} `json:"rating,omitzero"`
 }
 
 // MovieTranslationsOk defines a model
@@ -2182,11 +2182,11 @@ type MovieTranslationsOkTranslations []MovieTranslationsOkTranslationsItem
 
 // MovieTranslationsOkTranslationsItem defines a model
 type MovieTranslationsOkTranslationsItem struct {
-	ISO3166Part1 string                                   `json:"iso_3166_1,omitzero"`
-	ISO639Part1  string                                   `json:"iso_639_1,omitzero"`
-	Name         string                                   `json:"name,omitzero"`
-	EnglishName  string                                   `json:"english_name,omitzero"`
-	Data         *MovieTranslationsOkTranslationsItemData `json:"data,omitzero"`
+	ISO3166Part1 string                                  `json:"iso_3166_1,omitzero"`
+	ISO639Part1  string                                  `json:"iso_639_1,omitzero"`
+	Name         string                                  `json:"name,omitzero"`
+	EnglishName  string                                  `json:"english_name,omitzero"`
+	Data         MovieTranslationsOkTranslationsItemData `json:"data,omitzero"`
 }
 
 // MovieTranslationsOkTranslationsItemData defines a model
@@ -2206,7 +2206,7 @@ type MovieUpcomingListDates struct {
 
 // MovieUpcomingListOk defines a model
 type MovieUpcomingListOk struct {
-	Dates        *MovieUpcomingListDates    `json:"dates,omitzero"`
+	Dates        MovieUpcomingListDates     `json:"dates,omitzero"`
 	Page         int                        `json:"page,omitzero"`
 	Results      MovieUpcomingListOkResults `json:"results,omitzero"`
 	TotalPages   int                        `json:"total_pages,omitzero"`
@@ -2218,7 +2218,7 @@ type MovieUpcomingListOkResults []MovieUpcomingListOkResultsItem
 
 // MovieUpcomingListOkResultsItem defines a model
 type MovieUpcomingListOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2229,7 +2229,7 @@ type MovieUpcomingListOkResultsItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      int        `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 }
@@ -2252,114 +2252,114 @@ type MovieVideosResultsItem struct {
 	Site         string `json:"site,omitzero"`
 	Size         int    `json:"size,omitzero"`
 	Type         string `json:"type,omitzero"`
-	Official     *bool  `json:"official,omitzero"`
+	Official     bool   `json:"official,omitzero"`
 	PublishedAt  string `json:"published_at,omitzero"`
 	ID           string `json:"id,omitzero"`
 }
 
 // MovieWatchProvidersOk defines a model
 type MovieWatchProvidersOk struct {
-	ID      int                           `json:"id,omitzero"`
-	Results *MovieWatchProvidersOkResults `json:"results,omitzero"`
+	ID      int                          `json:"id,omitzero"`
+	Results MovieWatchProvidersOkResults `json:"results,omitzero"`
 }
 
 // MovieWatchProvidersOkResults defines a model
 type MovieWatchProvidersOkResults struct {
-	Ae *MovieWatchProvidersResultsAe   `json:"AE,omitzero"`
-	Al *MovieWatchProvidersResultsAl   `json:"AL,omitzero"`
-	Ar *MovieWatchProvidersResultsAe   `json:"AR,omitzero"`
-	At *MovieWatchProvidersResultsAe   `json:"AT,omitzero"`
-	Au *MovieWatchProvidersResultsAu   `json:"AU,omitzero"`
-	Ba *MovieWatchProvidersResultsAu   `json:"BA,omitzero"`
-	Bb *MovieWatchProvidersResultsBb   `json:"BB,omitzero"`
-	Be *MovieWatchProvidersResultsAe   `json:"BE,omitzero"`
-	Bg *MovieWatchProvidersResultsAe   `json:"BG,omitzero"`
-	Bh *MovieWatchProvidersResultsAl   `json:"BH,omitzero"`
-	Bo *MovieWatchProvidersResultsBb   `json:"BO,omitzero"`
-	Br *MovieWatchProvidersResultsBb   `json:"BR,omitzero"`
-	Bs *MovieWatchProvidersResultsBb   `json:"BS,omitzero"`
-	Ca *MovieWatchProvidersResultsAe   `json:"CA,omitzero"`
-	Ch *MovieWatchProvidersResultsAe   `json:"CH,omitzero"`
-	Cl *MovieWatchProvidersResultsAe   `json:"CL,omitzero"`
-	Co *MovieWatchProvidersResultsAe   `json:"CO,omitzero"`
-	Cr *MovieWatchProvidersResultsBb   `json:"CR,omitzero"`
-	Cv *MovieWatchProvidersResultsCv   `json:"CV,omitzero"`
-	Cz *MovieWatchProvidersResultsAe   `json:"CZ,omitzero"`
-	De *MovieWatchProvidersResultsAe   `json:"DE,omitzero"`
-	Dk *MovieWatchProvidersResultsAe   `json:"DK,omitzero"`
-	Do *MovieWatchProvidersResultsBb   `json:"DO,omitzero"`
-	Ec *MovieWatchProvidersResultsAe   `json:"EC,omitzero"`
-	Ee *MovieWatchProvidersResultsAe   `json:"EE,omitzero"`
-	Eg *MovieWatchProvidersResultsCv   `json:"EG,omitzero"`
-	Es *MovieWatchProvidersOkResultsEs `json:"ES,omitzero"`
-	Fi *MovieWatchProvidersResultsAe   `json:"FI,omitzero"`
-	Fj *MovieWatchProvidersResultsAl   `json:"FJ,omitzero"`
-	Fr *MovieWatchProvidersResultsAe   `json:"FR,omitzero"`
-	Gb *MovieWatchProvidersResultsAe   `json:"GB,omitzero"`
-	Gf *MovieWatchProvidersResultsBb   `json:"GF,omitzero"`
-	Gi *MovieWatchProvidersResultsBb   `json:"GI,omitzero"`
-	Gr *MovieWatchProvidersResultsAe   `json:"GR,omitzero"`
-	Gt *MovieWatchProvidersResultsBb   `json:"GT,omitzero"`
-	Hk *MovieWatchProvidersResultsBb   `json:"HK,omitzero"`
-	Hn *MovieWatchProvidersResultsBb   `json:"HN,omitzero"`
-	Hr *MovieWatchProvidersOkResultsHr `json:"HR,omitzero"`
-	Hu *MovieWatchProvidersResultsAe   `json:"HU,omitzero"`
-	ID *MovieWatchProvidersResultsBb   `json:"ID,omitzero"`
-	Ie *MovieWatchProvidersResultsAe   `json:"IE,omitzero"`
-	Il *MovieWatchProvidersResultsAu   `json:"IL,omitzero"`
-	In *MovieWatchProvidersResultsAe   `json:"IN,omitzero"`
-	Iq *MovieWatchProvidersResultsBb   `json:"IQ,omitzero"`
-	Is *MovieWatchProvidersResultsAu   `json:"IS,omitzero"`
-	It *MovieWatchProvidersResultsAe   `json:"IT,omitzero"`
-	Jm *MovieWatchProvidersResultsBb   `json:"JM,omitzero"`
-	Jo *MovieWatchProvidersResultsAu   `json:"JO,omitzero"`
-	Jp *MovieWatchProvidersResultsAe   `json:"JP,omitzero"`
-	Kr *MovieWatchProvidersResultsAu   `json:"KR,omitzero"`
-	Kw *MovieWatchProvidersResultsAu   `json:"KW,omitzero"`
-	Lb *MovieWatchProvidersResultsAu   `json:"LB,omitzero"`
-	Li *MovieWatchProvidersResultsBb   `json:"LI,omitzero"`
-	Lt *MovieWatchProvidersResultsAe   `json:"LT,omitzero"`
-	Lv *MovieWatchProvidersResultsAu   `json:"LV,omitzero"`
-	Md *MovieWatchProvidersResultsAu   `json:"MD,omitzero"`
-	Mk *MovieWatchProvidersResultsAu   `json:"MK,omitzero"`
-	Mt *MovieWatchProvidersResultsAe   `json:"MT,omitzero"`
-	Mu *MovieWatchProvidersResultsCv   `json:"MU,omitzero"`
-	Mx *MovieWatchProvidersResultsBb   `json:"MX,omitzero"`
-	My *MovieWatchProvidersResultsBb   `json:"MY,omitzero"`
-	Mz *MovieWatchProvidersResultsCv   `json:"MZ,omitzero"`
-	Nl *MovieWatchProvidersResultsAe   `json:"NL,omitzero"`
-	No *MovieWatchProvidersResultsAe   `json:"NO,omitzero"`
-	Nz *MovieWatchProvidersResultsAu   `json:"NZ,omitzero"`
-	Om *MovieWatchProvidersResultsAe   `json:"OM,omitzero"`
-	Pa *MovieWatchProvidersResultsBb   `json:"PA,omitzero"`
-	Pe *MovieWatchProvidersResultsAe   `json:"PE,omitzero"`
-	Ph *MovieWatchProvidersResultsBb   `json:"PH,omitzero"`
-	Pk *MovieWatchProvidersResultsBb   `json:"PK,omitzero"`
-	Pl *MovieWatchProvidersResultsAe   `json:"PL,omitzero"`
-	Ps *MovieWatchProvidersResultsBb   `json:"PS,omitzero"`
-	Pt *MovieWatchProvidersResultsAe   `json:"PT,omitzero"`
-	Py *MovieWatchProvidersResultsBb   `json:"PY,omitzero"`
-	Qa *MovieWatchProvidersResultsAu   `json:"QA,omitzero"`
-	Ro *MovieWatchProvidersResultsBb   `json:"RO,omitzero"`
-	Rs *MovieWatchProvidersResultsAu   `json:"RS,omitzero"`
-	Ru *MovieWatchProvidersResultsAe   `json:"RU,omitzero"`
-	Sa *MovieWatchProvidersResultsAe   `json:"SA,omitzero"`
-	Se *MovieWatchProvidersResultsAe   `json:"SE,omitzero"`
-	Sg *MovieWatchProvidersResultsBb   `json:"SG,omitzero"`
-	Si *MovieWatchProvidersResultsAu   `json:"SI,omitzero"`
-	Sk *MovieWatchProvidersResultsAe   `json:"SK,omitzero"`
-	Sm *MovieWatchProvidersResultsBb   `json:"SM,omitzero"`
-	Sv *MovieWatchProvidersResultsBb   `json:"SV,omitzero"`
-	Th *MovieWatchProvidersResultsBb   `json:"TH,omitzero"`
-	Tr *MovieWatchProvidersResultsAe   `json:"TR,omitzero"`
-	Tt *MovieWatchProvidersResultsBb   `json:"TT,omitzero"`
-	Tw *MovieWatchProvidersResultsBb   `json:"TW,omitzero"`
-	Ug *MovieWatchProvidersResultsCv   `json:"UG,omitzero"`
-	Us *MovieWatchProvidersResultsAe   `json:"US,omitzero"`
-	Uy *MovieWatchProvidersResultsBb   `json:"UY,omitzero"`
-	Ve *MovieWatchProvidersResultsAe   `json:"VE,omitzero"`
-	Ye *MovieWatchProvidersResultsBb   `json:"YE,omitzero"`
-	Za *MovieWatchProvidersResultsAe   `json:"ZA,omitzero"`
+	Ae MovieWatchProvidersResultsAe   `json:"AE,omitzero"`
+	Al MovieWatchProvidersResultsAl   `json:"AL,omitzero"`
+	Ar MovieWatchProvidersResultsAe   `json:"AR,omitzero"`
+	At MovieWatchProvidersResultsAe   `json:"AT,omitzero"`
+	Au MovieWatchProvidersResultsAu   `json:"AU,omitzero"`
+	Ba MovieWatchProvidersResultsAu   `json:"BA,omitzero"`
+	Bb MovieWatchProvidersResultsBb   `json:"BB,omitzero"`
+	Be MovieWatchProvidersResultsAe   `json:"BE,omitzero"`
+	Bg MovieWatchProvidersResultsAe   `json:"BG,omitzero"`
+	Bh MovieWatchProvidersResultsAl   `json:"BH,omitzero"`
+	Bo MovieWatchProvidersResultsBb   `json:"BO,omitzero"`
+	Br MovieWatchProvidersResultsBb   `json:"BR,omitzero"`
+	Bs MovieWatchProvidersResultsBb   `json:"BS,omitzero"`
+	Ca MovieWatchProvidersResultsAe   `json:"CA,omitzero"`
+	Ch MovieWatchProvidersResultsAe   `json:"CH,omitzero"`
+	Cl MovieWatchProvidersResultsAe   `json:"CL,omitzero"`
+	Co MovieWatchProvidersResultsAe   `json:"CO,omitzero"`
+	Cr MovieWatchProvidersResultsBb   `json:"CR,omitzero"`
+	Cv MovieWatchProvidersResultsCv   `json:"CV,omitzero"`
+	Cz MovieWatchProvidersResultsAe   `json:"CZ,omitzero"`
+	De MovieWatchProvidersResultsAe   `json:"DE,omitzero"`
+	Dk MovieWatchProvidersResultsAe   `json:"DK,omitzero"`
+	Do MovieWatchProvidersResultsBb   `json:"DO,omitzero"`
+	Ec MovieWatchProvidersResultsAe   `json:"EC,omitzero"`
+	Ee MovieWatchProvidersResultsAe   `json:"EE,omitzero"`
+	Eg MovieWatchProvidersResultsCv   `json:"EG,omitzero"`
+	Es MovieWatchProvidersOkResultsEs `json:"ES,omitzero"`
+	Fi MovieWatchProvidersResultsAe   `json:"FI,omitzero"`
+	Fj MovieWatchProvidersResultsAl   `json:"FJ,omitzero"`
+	Fr MovieWatchProvidersResultsAe   `json:"FR,omitzero"`
+	Gb MovieWatchProvidersResultsAe   `json:"GB,omitzero"`
+	Gf MovieWatchProvidersResultsBb   `json:"GF,omitzero"`
+	Gi MovieWatchProvidersResultsBb   `json:"GI,omitzero"`
+	Gr MovieWatchProvidersResultsAe   `json:"GR,omitzero"`
+	Gt MovieWatchProvidersResultsBb   `json:"GT,omitzero"`
+	Hk MovieWatchProvidersResultsBb   `json:"HK,omitzero"`
+	Hn MovieWatchProvidersResultsBb   `json:"HN,omitzero"`
+	Hr MovieWatchProvidersOkResultsHr `json:"HR,omitzero"`
+	Hu MovieWatchProvidersResultsAe   `json:"HU,omitzero"`
+	ID MovieWatchProvidersResultsBb   `json:"ID,omitzero"`
+	Ie MovieWatchProvidersResultsAe   `json:"IE,omitzero"`
+	Il MovieWatchProvidersResultsAu   `json:"IL,omitzero"`
+	In MovieWatchProvidersResultsAe   `json:"IN,omitzero"`
+	Iq MovieWatchProvidersResultsBb   `json:"IQ,omitzero"`
+	Is MovieWatchProvidersResultsAu   `json:"IS,omitzero"`
+	It MovieWatchProvidersResultsAe   `json:"IT,omitzero"`
+	Jm MovieWatchProvidersResultsBb   `json:"JM,omitzero"`
+	Jo MovieWatchProvidersResultsAu   `json:"JO,omitzero"`
+	Jp MovieWatchProvidersResultsAe   `json:"JP,omitzero"`
+	Kr MovieWatchProvidersResultsAu   `json:"KR,omitzero"`
+	Kw MovieWatchProvidersResultsAu   `json:"KW,omitzero"`
+	Lb MovieWatchProvidersResultsAu   `json:"LB,omitzero"`
+	Li MovieWatchProvidersResultsBb   `json:"LI,omitzero"`
+	Lt MovieWatchProvidersResultsAe   `json:"LT,omitzero"`
+	Lv MovieWatchProvidersResultsAu   `json:"LV,omitzero"`
+	Md MovieWatchProvidersResultsAu   `json:"MD,omitzero"`
+	Mk MovieWatchProvidersResultsAu   `json:"MK,omitzero"`
+	Mt MovieWatchProvidersResultsAe   `json:"MT,omitzero"`
+	Mu MovieWatchProvidersResultsCv   `json:"MU,omitzero"`
+	Mx MovieWatchProvidersResultsBb   `json:"MX,omitzero"`
+	My MovieWatchProvidersResultsBb   `json:"MY,omitzero"`
+	Mz MovieWatchProvidersResultsCv   `json:"MZ,omitzero"`
+	Nl MovieWatchProvidersResultsAe   `json:"NL,omitzero"`
+	No MovieWatchProvidersResultsAe   `json:"NO,omitzero"`
+	Nz MovieWatchProvidersResultsAu   `json:"NZ,omitzero"`
+	Om MovieWatchProvidersResultsAe   `json:"OM,omitzero"`
+	Pa MovieWatchProvidersResultsBb   `json:"PA,omitzero"`
+	Pe MovieWatchProvidersResultsAe   `json:"PE,omitzero"`
+	Ph MovieWatchProvidersResultsBb   `json:"PH,omitzero"`
+	Pk MovieWatchProvidersResultsBb   `json:"PK,omitzero"`
+	Pl MovieWatchProvidersResultsAe   `json:"PL,omitzero"`
+	Ps MovieWatchProvidersResultsBb   `json:"PS,omitzero"`
+	Pt MovieWatchProvidersResultsAe   `json:"PT,omitzero"`
+	Py MovieWatchProvidersResultsBb   `json:"PY,omitzero"`
+	Qa MovieWatchProvidersResultsAu   `json:"QA,omitzero"`
+	Ro MovieWatchProvidersResultsBb   `json:"RO,omitzero"`
+	Rs MovieWatchProvidersResultsAu   `json:"RS,omitzero"`
+	Ru MovieWatchProvidersResultsAe   `json:"RU,omitzero"`
+	Sa MovieWatchProvidersResultsAe   `json:"SA,omitzero"`
+	Se MovieWatchProvidersResultsAe   `json:"SE,omitzero"`
+	Sg MovieWatchProvidersResultsBb   `json:"SG,omitzero"`
+	Si MovieWatchProvidersResultsAu   `json:"SI,omitzero"`
+	Sk MovieWatchProvidersResultsAe   `json:"SK,omitzero"`
+	Sm MovieWatchProvidersResultsBb   `json:"SM,omitzero"`
+	Sv MovieWatchProvidersResultsBb   `json:"SV,omitzero"`
+	Th MovieWatchProvidersResultsBb   `json:"TH,omitzero"`
+	Tr MovieWatchProvidersResultsAe   `json:"TR,omitzero"`
+	Tt MovieWatchProvidersResultsBb   `json:"TT,omitzero"`
+	Tw MovieWatchProvidersResultsBb   `json:"TW,omitzero"`
+	Ug MovieWatchProvidersResultsCv   `json:"UG,omitzero"`
+	Us MovieWatchProvidersResultsAe   `json:"US,omitzero"`
+	Uy MovieWatchProvidersResultsBb   `json:"UY,omitzero"`
+	Ve MovieWatchProvidersResultsAe   `json:"VE,omitzero"`
+	Ye MovieWatchProvidersResultsBb   `json:"YE,omitzero"`
+	Za MovieWatchProvidersResultsAe   `json:"ZA,omitzero"`
 }
 
 // MovieWatchProvidersOkResultsEs defines a model
@@ -2481,7 +2481,7 @@ type PersonCast []PersonCastMember
 
 // PersonCastMember defines a model
 type PersonCastMember struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2492,7 +2492,7 @@ type PersonCastMember struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	Character        string     `json:"character,omitzero"`
@@ -2545,7 +2545,7 @@ type PersonCombinedCreditsOkCast []PersonCombinedCreditsOkCastMember
 
 // PersonCombinedCreditsOkCastMember defines a model
 type PersonCombinedCreditsOkCastMember struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2556,7 +2556,7 @@ type PersonCombinedCreditsOkCastMember struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	Character        string     `json:"character,omitzero"`
@@ -2576,7 +2576,7 @@ func (v PersonCombinedCreditsOkCrew) unknownEnum() bool {
 
 // PersonCombinedCreditsOkCrewItem defines a model
 type PersonCombinedCreditsOkCrewItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2587,7 +2587,7 @@ type PersonCombinedCreditsOkCrewItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	CreditID         string     `json:"credit_id,omitzero"`
@@ -2614,13 +2614,13 @@ type PersonDetails struct {
 
 // PersonDetailsOk defines a model
 type PersonDetailsOk struct {
-	Adult              *bool      `json:"adult,omitzero"`
+	Adult              bool       `json:"adult,omitzero"`
 	AlsoKnownAs        []string   `json:"also_known_as,omitzero"`
 	Biography          string     `json:"biography,omitzero"`
 	Birthday           string     `json:"birthday,omitzero"`
-	Deathday           *struct{}  `json:"deathday,omitzero"`
+	Deathday           struct{}   `json:"deathday,omitzero"`
 	Gender             Gender     `json:"gender,omitzero"`
-	Homepage           *struct{}  `json:"homepage,omitzero"`
+	Homepage           struct{}   `json:"homepage,omitzero"`
 	ID                 int        `json:"id,omitzero"`
 	ImdbID             string     `json:"imdb_id,omitzero"`
 	KnownForDepartment Department `json:"known_for_department,omitzero"`
@@ -2639,24 +2639,24 @@ func (v *PersonDetailsOk) unknownEnum() bool {
 
 // PersonExternalIdsOk defines a model
 type PersonExternalIdsOk struct {
-	ID          int       `json:"id,omitzero"`
-	FreebaseMid string    `json:"freebase_mid,omitzero"`
-	FreebaseID  string    `json:"freebase_id,omitzero"`
-	ImdbID      string    `json:"imdb_id,omitzero"`
-	TvrageID    int       `json:"tvrage_id,omitzero"`
-	WikidataID  string    `json:"wikidata_id,omitzero"`
-	FacebookID  string    `json:"facebook_id,omitzero"`
-	InstagramID string    `json:"instagram_id,omitzero"`
-	TiktokID    string    `json:"tiktok_id,omitzero"`
-	TwitterID   string    `json:"twitter_id,omitzero"`
-	YoutubeID   *struct{} `json:"youtube_id,omitzero"`
+	ID          int      `json:"id,omitzero"`
+	FreebaseMid string   `json:"freebase_mid,omitzero"`
+	FreebaseID  string   `json:"freebase_id,omitzero"`
+	ImdbID      string   `json:"imdb_id,omitzero"`
+	TvrageID    int      `json:"tvrage_id,omitzero"`
+	WikidataID  string   `json:"wikidata_id,omitzero"`
+	FacebookID  string   `json:"facebook_id,omitzero"`
+	InstagramID string   `json:"instagram_id,omitzero"`
+	TiktokID    string   `json:"tiktok_id,omitzero"`
+	TwitterID   string   `json:"twitter_id,omitzero"`
+	YoutubeID   struct{} `json:"youtube_id,omitzero"`
 }
 
 // PersonExtra defines a model
 type PersonExtra struct {
-	KnownForDepartment string   `json:"known_for_department,omitzero"`
-	Popularity         *float64 `json:"popularity,omitzero"`
-	Adult              *bool    `json:"adult,omitzero"`
+	KnownForDepartment string  `json:"known_for_department,omitzero"`
+	Popularity         float64 `json:"popularity,omitzero"`
+	Adult              bool    `json:"adult,omitzero"`
 }
 
 // The ID of a person
@@ -2670,20 +2670,20 @@ type PersonImagesOk struct {
 
 // PersonLatestIDOk defines a model
 type PersonLatestIDOk struct {
-	Adult              *bool      `json:"adult,omitzero"`
+	Adult              bool       `json:"adult,omitzero"`
 	AlsoKnownAs        []struct{} `json:"also_known_as,omitzero"`
 	Biography          string     `json:"biography,omitzero"`
-	Birthday           *struct{}  `json:"birthday,omitzero"`
-	Deathday           *struct{}  `json:"deathday,omitzero"`
+	Birthday           struct{}   `json:"birthday,omitzero"`
+	Deathday           struct{}   `json:"deathday,omitzero"`
 	Gender             Gender     `json:"gender,omitzero"`
 	Homepage           url.URL    `json:"homepage,omitzero"`
 	ID                 int        `json:"id,omitzero"`
-	ImdbID             *struct{}  `json:"imdb_id,omitzero"`
+	ImdbID             struct{}   `json:"imdb_id,omitzero"`
 	KnownForDepartment Department `json:"known_for_department,omitzero"`
 	Name               string     `json:"name,omitzero"`
-	PlaceOfBirth       *struct{}  `json:"place_of_birth,omitzero"`
+	PlaceOfBirth       struct{}   `json:"place_of_birth,omitzero"`
 	Popularity         int        `json:"popularity,omitzero"`
-	ProfilePath        *struct{}  `json:"profile_path,omitzero"`
+	ProfilePath        struct{}   `json:"profile_path,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -2717,7 +2717,7 @@ func (v PersonMovieCreditsOkCrew) unknownEnum() bool {
 
 // PersonMovieCreditsOkCrewItem defines a model
 type PersonMovieCreditsOkCrewItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2728,7 +2728,7 @@ type PersonMovieCreditsOkCrewItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	CreditID         string     `json:"credit_id,omitzero"`
@@ -2768,7 +2768,7 @@ func (v PersonPopularListOkResults) unknownEnum() bool {
 
 // PersonPopularListOkResultsItem defines a model
 type PersonPopularListOkResultsItem struct {
-	Adult              *bool                                  `json:"adult,omitzero"`
+	Adult              bool                                   `json:"adult,omitzero"`
 	Gender             Gender                                 `json:"gender,omitzero"`
 	ID                 int                                    `json:"id,omitzero"`
 	KnownFor           PersonPopularListOkResultsItemKnownFor `json:"known_for,omitzero"`
@@ -2790,7 +2790,7 @@ type PersonPopularListOkResultsItemKnownFor []PersonPopularListOkResultsItemKnow
 
 // PersonPopularListOkResultsItemKnownForItem defines a model
 type PersonPopularListOkResultsItemKnownForItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2801,7 +2801,7 @@ type PersonPopularListOkResultsItemKnownForItem struct {
 	PosterPath       string     `json:"poster_path,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
 	Title            string     `json:"title,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 }
@@ -2820,17 +2820,17 @@ type PersonTaggedImagesOkResults []PersonTaggedImagesOkResultsItem
 
 // PersonTaggedImagesOkResultsItem defines a model
 type PersonTaggedImagesOkResultsItem struct {
-	AspectRatio float64                 `json:"aspect_ratio,omitzero"`
-	FilePath    string                  `json:"file_path,omitzero"`
-	Height      int                     `json:"height,omitzero"`
-	ID          string                  `json:"id,omitzero"`
-	ISO639Part1 string                  `json:"iso_639_1,omitzero"`
-	VoteAverage float64                 `json:"vote_average,omitzero"`
-	VoteCount   int                     `json:"vote_count,omitzero"`
-	Width       int                     `json:"width,omitzero"`
-	ImageType   string                  `json:"image_type,omitzero"`
-	Media       *TrendingAllResultsItem `json:"media,omitzero"`
-	MediaType   string                  `json:"media_type,omitzero"`
+	AspectRatio float64                `json:"aspect_ratio,omitzero"`
+	FilePath    string                 `json:"file_path,omitzero"`
+	Height      int                    `json:"height,omitzero"`
+	ID          string                 `json:"id,omitzero"`
+	ISO639Part1 string                 `json:"iso_639_1,omitzero"`
+	VoteAverage float64                `json:"vote_average,omitzero"`
+	VoteCount   int                    `json:"vote_count,omitzero"`
+	Width       int                    `json:"width,omitzero"`
+	ImageType   string                 `json:"image_type,omitzero"`
+	Media       TrendingAllResultsItem `json:"media,omitzero"`
+	MediaType   string                 `json:"media_type,omitzero"`
 }
 
 // PersonTvCreditsOk defines a model
@@ -2851,7 +2851,7 @@ type PersonTvCreditsOkCast []PersonTvCreditsOkCastMember
 
 // PersonTvCreditsOkCastMember defines a model
 type PersonTvCreditsOkCastMember struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2881,7 +2881,7 @@ func (v PersonTvCreditsOkCrew) unknownEnum() bool {
 
 // PersonTvCreditsOkCrewItem defines a model
 type PersonTvCreditsOkCrewItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	ID               int        `json:"id,omitzero"`
@@ -2939,17 +2939,17 @@ type ReviewDetailsAuthorDetails struct {
 
 // ReviewDetailsOk defines a model
 type ReviewDetailsOk struct {
-	ID            string                      `json:"id,omitzero"`
-	Author        string                      `json:"author,omitzero"`
-	AuthorDetails *ReviewDetailsAuthorDetails `json:"author_details,omitzero"`
-	Content       string                      `json:"content,omitzero"`
-	CreatedAt     string                      `json:"created_at,omitzero"`
-	ISO639Part1   string                      `json:"iso_639_1,omitzero"`
-	MediaID       int                         `json:"media_id,omitzero"`
-	MediaTitle    string                      `json:"media_title,omitzero"`
-	MediaType     string                      `json:"media_type,omitzero"`
-	UpdatedAt     string                      `json:"updated_at,omitzero"`
-	URL           string                      `json:"url,omitzero"`
+	ID            string                     `json:"id,omitzero"`
+	Author        string                     `json:"author,omitzero"`
+	AuthorDetails ReviewDetailsAuthorDetails `json:"author_details,omitzero"`
+	Content       string                     `json:"content,omitzero"`
+	CreatedAt     string                     `json:"created_at,omitzero"`
+	ISO639Part1   string                     `json:"iso_639_1,omitzero"`
+	MediaID       int                        `json:"media_id,omitzero"`
+	MediaTitle    string                     `json:"media_title,omitzero"`
+	MediaType     string                     `json:"media_type,omitzero"`
+	UpdatedAt     string                     `json:"updated_at,omitzero"`
+	URL           string                     `json:"url,omitzero"`
 }
 
 // SearchCollectionOk defines a model
@@ -2965,7 +2965,7 @@ type SearchCollectionOkResults []SearchCollectionOkResultsItem
 
 // SearchCollectionOkResultsItem defines a model
 type SearchCollectionOkResultsItem struct {
-	Adult            *bool  `json:"adult,omitzero"`
+	Adult            bool   `json:"adult,omitzero"`
 	BackdropPath     string `json:"backdrop_path,omitzero"`
 	ID               int    `json:"id,omitzero"`
 	Name             string `json:"name,omitzero"`
@@ -3004,7 +3004,7 @@ type SearchMultiOkResults []SearchMultiOkResultsItem
 
 // SearchMultiOkResultsItem defines a model
 type SearchMultiOkResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	ID               int        `json:"id,omitzero"`
 	Title            string     `json:"title,omitzero"`
@@ -3016,7 +3016,7 @@ type SearchMultiOkResultsItem struct {
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	Popularity       float64    `json:"popularity,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 	Name             string     `json:"name,omitzero"`
@@ -3048,7 +3048,7 @@ func (v SearchPersonOkResults) unknownEnum() bool {
 
 // SearchPersonOkResultsItem defines a model
 type SearchPersonOkResultsItem struct {
-	Adult              *bool              `json:"adult,omitzero"`
+	Adult              bool               `json:"adult,omitzero"`
 	Gender             Gender             `json:"gender,omitzero"`
 	ID                 int                `json:"id,omitzero"`
 	KnownForDepartment Department         `json:"known_for_department,omitzero"`
@@ -3095,17 +3095,17 @@ type SeasonChangeItems []SeasonChangeItemsItem
 
 // SeasonChangeItemsItem defines a model
 type SeasonChangeItemsItem struct {
-	ID     string                      `json:"id,omitzero"`
-	Action string                      `json:"action,omitzero"`
-	Time   string                      `json:"time,omitzero"`
-	Value  *SeasonChangeItemsItemValue `json:"value,omitzero"`
+	ID     string                     `json:"id,omitzero"`
+	Action string                     `json:"action,omitzero"`
+	Time   string                     `json:"time,omitzero"`
+	Value  SeasonChangeItemsItemValue `json:"value,omitzero"`
 }
 
 // SeasonChangeItemsItemValue defines a model
 type SeasonChangeItemsItemValue struct {
 	// The ID of the episode
-	EpisodeID     *EpisodeID `json:"episode_id,omitzero"`
-	EpisodeNumber int32      `json:"episode_number,omitzero"`
+	EpisodeID     EpisodeID `json:"episode_id,omitzero"`
+	EpisodeNumber int32     `json:"episode_number,omitzero"`
 }
 
 // SeasonChanges defines a model
@@ -3172,13 +3172,13 @@ type ShowChangeItems []ShowChangeItemsItem
 
 // ShowChangeItemsItem defines a model
 type ShowChangeItemsItem struct {
-	ID            string                             `json:"id,omitzero"`
-	Action        string                             `json:"action,omitzero"`
-	Time          string                             `json:"time,omitzero"`
-	ISO639Part1   string                             `json:"iso_639_1,omitzero"`
-	ISO3166Part1  string                             `json:"iso_3166_1,omitzero"`
-	Value         *TvSeriesChangesItemItemsItemValue `json:"value,omitzero"`
-	OriginalValue *TvSeriesChangesItemItemsItemValue `json:"original_value,omitzero"`
+	ID            string                            `json:"id,omitzero"`
+	Action        string                            `json:"action,omitzero"`
+	Time          string                            `json:"time,omitzero"`
+	ISO639Part1   string                            `json:"iso_639_1,omitzero"`
+	ISO3166Part1  string                            `json:"iso_3166_1,omitzero"`
+	Value         TvSeriesChangesItemItemsItemValue `json:"value,omitzero"`
+	OriginalValue TvSeriesChangesItemItemsItemValue `json:"original_value,omitzero"`
 }
 
 // ShowChanges defines a model
@@ -3200,7 +3200,7 @@ type ShowDetails struct {
 	Languages           []string   `json:"languages"`
 	LastAirDate         civil.Date `json:"last_air_date"`
 	LastEpisodeToAir    Episode    `json:"last_episode_to_air"`
-	NextEpisodeToAir    *struct{}  `json:"next_episode_to_air,omitzero"`
+	NextEpisodeToAir    struct{}   `json:"next_episode_to_air,omitzero"`
 	Networks            Companies  `json:"networks"`
 	NumberOfEpisodes    int        `json:"number_of_episodes"`
 	NumberOfSeasons     int        `json:"number_of_seasons"`
@@ -3375,11 +3375,11 @@ type TranslationsOkTranslations []TranslationsOkTranslationsItem
 
 // TranslationsOkTranslationsItem defines a model
 type TranslationsOkTranslationsItem struct {
-	ISO3166Part1 string                              `json:"iso_3166_1,omitzero"`
-	ISO639Part1  string                              `json:"iso_639_1,omitzero"`
-	Name         string                              `json:"name,omitzero"`
-	EnglishName  string                              `json:"english_name,omitzero"`
-	Data         *TranslationsOkTranslationsItemData `json:"data,omitzero"`
+	ISO3166Part1 string                             `json:"iso_3166_1,omitzero"`
+	ISO639Part1  string                             `json:"iso_639_1,omitzero"`
+	Name         string                             `json:"name,omitzero"`
+	EnglishName  string                             `json:"english_name,omitzero"`
+	Data         TranslationsOkTranslationsItemData `json:"data,omitzero"`
 }
 
 // TranslationsOkTranslationsItemData defines a model
@@ -3401,7 +3401,7 @@ type TrendingAllResults []TrendingAllResultsItem
 
 // TrendingAllResultsItem defines a model
 type TrendingAllResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	ID               int        `json:"id,omitzero"`
 	Title            string     `json:"title,omitzero"`
@@ -3413,7 +3413,7 @@ type TrendingAllResultsItem struct {
 	GenreIDs         []int      `json:"genre_ids,omitzero"`
 	Popularity       float64    `json:"popularity,omitzero"`
 	ReleaseDate      civil.Date `json:"release_date,omitzero"`
-	Video            *bool      `json:"video,omitzero"`
+	Video            bool       `json:"video,omitzero"`
 	VoteAverage      float64    `json:"vote_average,omitzero"`
 	VoteCount        int        `json:"vote_count,omitzero"`
 }
@@ -3443,7 +3443,7 @@ func (v TrendingPeopleOkResults) unknownEnum() bool {
 
 // TrendingPeopleOkResultsItem defines a model
 type TrendingPeopleOkResultsItem struct {
-	Adult              *bool              `json:"adult,omitzero"`
+	Adult              bool               `json:"adult,omitzero"`
 	ID                 int                `json:"id,omitzero"`
 	Name               string             `json:"name,omitzero"`
 	OriginalName       string             `json:"original_name,omitzero"`
@@ -3475,7 +3475,7 @@ type TrendingTvResults []TrendingTvResultsItem
 
 // TrendingTvResultsItem defines a model
 type TrendingTvResultsItem struct {
-	Adult            *bool      `json:"adult,omitzero"`
+	Adult            bool       `json:"adult,omitzero"`
 	BackdropPath     string     `json:"backdrop_path,omitzero"`
 	ID               int        `json:"id,omitzero"`
 	Name             string     `json:"name,omitzero"`
@@ -3527,7 +3527,7 @@ type TvEpisodeGroupDetailsOk struct {
 	Groups       TvEpisodeGroupDetailsOkGroups `json:"groups,omitzero"`
 	ID           string                        `json:"id,omitzero"`
 	Name         string                        `json:"name,omitzero"`
-	Network      *Company                      `json:"network,omitzero"`
+	Network      Company                       `json:"network,omitzero"`
 	Type         int                           `json:"type,omitzero"`
 }
 
@@ -3540,7 +3540,7 @@ type TvEpisodeGroupDetailsOkGroupsItem struct {
 	Name     string                                    `json:"name,omitzero"`
 	Order    int                                       `json:"order,omitzero"`
 	Episodes TvEpisodeGroupDetailsOkGroupsItemEpisodes `json:"episodes,omitzero"`
-	Locked   *bool                                     `json:"locked,omitzero"`
+	Locked   bool                                      `json:"locked,omitzero"`
 }
 
 // TvEpisodeGroupDetailsOkGroupsItemEpisodes defines a model
@@ -3554,10 +3554,10 @@ type TvEpisodeGroupDetailsOkGroupsItemEpisodesItem struct {
 	Name           string     `json:"name,omitzero"`
 	Overview       string     `json:"overview,omitzero"`
 	ProductionCode string     `json:"production_code,omitzero"`
-	Runtime        *struct{}  `json:"runtime,omitzero"`
+	Runtime        struct{}   `json:"runtime,omitzero"`
 	SeasonNumber   int32      `json:"season_number,omitzero"`
 	// The ID of the show (series, TV show).
-	ShowID      *ShowID `json:"show_id,omitzero"`
+	ShowID      ShowID  `json:"show_id,omitzero"`
 	StillPath   string  `json:"still_path,omitzero"`
 	VoteAverage float64 `json:"vote_average,omitzero"`
 	VoteCount   int     `json:"vote_count,omitzero"`
@@ -3581,9 +3581,9 @@ type TvSeasonAccountStatesOkResults []TvSeasonAccountStatesOkResultsItem
 
 // TvSeasonAccountStatesOkResultsItem defines a model
 type TvSeasonAccountStatesOkResultsItem struct {
-	ID            int     `json:"id,omitzero"`
-	EpisodeNumber int32   `json:"episode_number,omitzero"`
-	Rated         *Rating `json:"rated,omitzero"`
+	ID            int    `json:"id,omitzero"`
+	EpisodeNumber int32  `json:"episode_number,omitzero"`
+	Rated         Rating `json:"rated,omitzero"`
 }
 
 // TvSeasonAggregateCreditsCast defines a model
@@ -3597,7 +3597,7 @@ func (v TvSeasonAggregateCreditsCast) unknownEnum() bool {
 
 // TvSeasonAggregateCreditsCastMember defines a model
 type TvSeasonAggregateCreditsCastMember struct {
-	Adult              *bool                                   `json:"adult,omitzero"`
+	Adult              bool                                    `json:"adult,omitzero"`
 	Gender             Gender                                  `json:"gender,omitzero"`
 	ID                 int                                     `json:"id,omitzero"`
 	KnownForDepartment Department                              `json:"known_for_department,omitzero"`
@@ -3674,14 +3674,14 @@ func (v TvSeasonAggregateCreditsOkCrew) unknownEnum() bool {
 
 // TvSeasonAggregateCreditsOkCrewItem defines a model
 type TvSeasonAggregateCreditsOkCrewItem struct {
-	Adult              *bool                                `json:"adult,omitzero"`
+	Adult              bool                                 `json:"adult,omitzero"`
 	Gender             Gender                               `json:"gender,omitzero"`
 	ID                 int                                  `json:"id,omitzero"`
 	KnownForDepartment Department                           `json:"known_for_department,omitzero"`
 	Name               string                               `json:"name,omitzero"`
 	OriginalName       string                               `json:"original_name,omitzero"`
 	Popularity         float64                              `json:"popularity,omitzero"`
-	ProfilePath        *struct{}                            `json:"profile_path,omitzero"`
+	ProfilePath        struct{}                             `json:"profile_path,omitzero"`
 	Jobs               TvSeasonAggregateCreditsCrewItemJobs `json:"jobs,omitzero"`
 	Department         Department                           `json:"department,omitzero"`
 	TotalEpisodeCount  int                                  `json:"total_episode_count,omitzero"`
@@ -3721,14 +3721,14 @@ func (v TvSeasonCreditsOkCrew) unknownEnum() bool {
 
 // TvSeasonCreditsOkCrewItem defines a model
 type TvSeasonCreditsOkCrewItem struct {
-	Adult              *bool      `json:"adult,omitzero"`
+	Adult              bool       `json:"adult,omitzero"`
 	Gender             Gender     `json:"gender,omitzero"`
 	ID                 int        `json:"id,omitzero"`
 	KnownForDepartment Department `json:"known_for_department,omitzero"`
 	Name               string     `json:"name,omitzero"`
 	OriginalName       string     `json:"original_name,omitzero"`
 	Popularity         float64    `json:"popularity,omitzero"`
-	ProfilePath        *struct{}  `json:"profile_path,omitzero"`
+	ProfilePath        struct{}   `json:"profile_path,omitzero"`
 	CreditID           string     `json:"credit_id,omitzero"`
 	Department         Department `json:"department,omitzero"`
 	Job                Job        `json:"job,omitzero"`
@@ -3745,12 +3745,12 @@ func (v *TvSeasonCreditsOkCrewItem) unknownEnum() bool {
 
 // TvSeasonExternalIdsOk defines a model
 type TvSeasonExternalIdsOk struct {
-	ID          int       `json:"id,omitzero"`
-	FreebaseMid string    `json:"freebase_mid,omitzero"`
-	FreebaseID  string    `json:"freebase_id,omitzero"`
-	TvdbID      int       `json:"tvdb_id,omitzero"`
-	TvrageID    *struct{} `json:"tvrage_id,omitzero"`
-	WikidataID  string    `json:"wikidata_id,omitzero"`
+	ID          int      `json:"id,omitzero"`
+	FreebaseMid string   `json:"freebase_mid,omitzero"`
+	FreebaseID  string   `json:"freebase_id,omitzero"`
+	TvdbID      int      `json:"tvdb_id,omitzero"`
+	TvrageID    struct{} `json:"tvrage_id,omitzero"`
+	WikidataID  string   `json:"wikidata_id,omitzero"`
 }
 
 // TvSeasonImagesOk defines a model
@@ -3770,11 +3770,11 @@ type TvSeasonTranslations2 []TvSeasonTranslationsItem
 
 // TvSeasonTranslationsItem defines a model
 type TvSeasonTranslationsItem struct {
-	ISO3166Part1 string                        `json:"iso_3166_1,omitzero"`
-	ISO639Part1  string                        `json:"iso_639_1,omitzero"`
-	Name         string                        `json:"name,omitzero"`
-	EnglishName  string                        `json:"english_name,omitzero"`
-	Data         *TvSeasonTranslationsItemData `json:"data,omitzero"`
+	ISO3166Part1 string                       `json:"iso_3166_1,omitzero"`
+	ISO639Part1  string                       `json:"iso_639_1,omitzero"`
+	Name         string                       `json:"name,omitzero"`
+	EnglishName  string                       `json:"english_name,omitzero"`
+	Data         TvSeasonTranslationsItemData `json:"data,omitzero"`
 }
 
 // TvSeasonTranslationsItemData defines a model
@@ -3785,110 +3785,110 @@ type TvSeasonTranslationsItemData struct {
 
 // TvSeasonWatchProvidersOk defines a model
 type TvSeasonWatchProvidersOk struct {
-	ID      int                              `json:"id,omitzero"`
-	Results *TvSeasonWatchProvidersOkResults `json:"results,omitzero"`
+	ID      int                             `json:"id,omitzero"`
+	Results TvSeasonWatchProvidersOkResults `json:"results,omitzero"`
 }
 
 // TvSeasonWatchProvidersOkResults defines a model
 type TvSeasonWatchProvidersOkResults struct {
-	Ad *MovieWatchProvidersResultsBb `json:"AD,omitzero"`
-	Ae *MovieWatchProvidersResultsBb `json:"AE,omitzero"`
-	Ag *MovieWatchProvidersResultsBb `json:"AG,omitzero"`
-	Ar *MovieWatchProvidersResultsBb `json:"AR,omitzero"`
-	At *MovieWatchProvidersResultsAu `json:"AT,omitzero"`
-	Au *MovieWatchProvidersResultsAu `json:"AU,omitzero"`
-	Ba *MovieWatchProvidersResultsBb `json:"BA,omitzero"`
-	Bb *MovieWatchProvidersResultsBb `json:"BB,omitzero"`
-	Be *MovieWatchProvidersResultsAu `json:"BE,omitzero"`
-	Bg *MovieWatchProvidersResultsBb `json:"BG,omitzero"`
-	Bh *MovieWatchProvidersResultsBb `json:"BH,omitzero"`
-	Bo *MovieWatchProvidersResultsBb `json:"BO,omitzero"`
-	Br *MovieWatchProvidersResultsBb `json:"BR,omitzero"`
-	Bs *MovieWatchProvidersResultsBb `json:"BS,omitzero"`
-	Bz *MovieWatchProvidersResultsBb `json:"BZ,omitzero"`
-	Ca *MovieWatchProvidersResultsAu `json:"CA,omitzero"`
-	Ch *MovieWatchProvidersResultsAu `json:"CH,omitzero"`
-	Ci *MovieWatchProvidersResultsBb `json:"CI,omitzero"`
-	Cl *MovieWatchProvidersResultsBb `json:"CL,omitzero"`
-	Cm *MovieWatchProvidersResultsBb `json:"CM,omitzero"`
-	Co *MovieWatchProvidersResultsBb `json:"CO,omitzero"`
-	Cr *MovieWatchProvidersResultsBb `json:"CR,omitzero"`
-	Cz *MovieWatchProvidersResultsBb `json:"CZ,omitzero"`
-	De *MovieWatchProvidersResultsAu `json:"DE,omitzero"`
-	Dk *MovieWatchProvidersResultsBb `json:"DK,omitzero"`
-	Do *MovieWatchProvidersResultsBb `json:"DO,omitzero"`
-	Ec *MovieWatchProvidersResultsBb `json:"EC,omitzero"`
-	Eg *MovieWatchProvidersResultsBb `json:"EG,omitzero"`
-	Es *MovieWatchProvidersResultsAu `json:"ES,omitzero"`
-	Fi *MovieWatchProvidersResultsAu `json:"FI,omitzero"`
-	Fr *MovieWatchProvidersResultsAu `json:"FR,omitzero"`
-	Gb *MovieWatchProvidersResultsAu `json:"GB,omitzero"`
-	Gg *MovieWatchProvidersResultsAl `json:"GG,omitzero"`
-	Gq *MovieWatchProvidersResultsBb `json:"GQ,omitzero"`
-	Gt *MovieWatchProvidersResultsBb `json:"GT,omitzero"`
-	Gy *MovieWatchProvidersResultsBb `json:"GY,omitzero"`
-	Hk *MovieWatchProvidersResultsBb `json:"HK,omitzero"`
-	Hn *MovieWatchProvidersResultsBb `json:"HN,omitzero"`
-	Hr *MovieWatchProvidersResultsBb `json:"HR,omitzero"`
-	Hu *MovieWatchProvidersResultsBb `json:"HU,omitzero"`
-	ID *MovieWatchProvidersResultsBb `json:"ID,omitzero"`
-	Ie *MovieWatchProvidersResultsAu `json:"IE,omitzero"`
-	In *MovieWatchProvidersResultsBb `json:"IN,omitzero"`
-	Iq *MovieWatchProvidersResultsBb `json:"IQ,omitzero"`
-	It *MovieWatchProvidersResultsAu `json:"IT,omitzero"`
-	Jm *MovieWatchProvidersResultsBb `json:"JM,omitzero"`
-	Jo *MovieWatchProvidersResultsBb `json:"JO,omitzero"`
-	Jp *MovieWatchProvidersResultsAe `json:"JP,omitzero"`
-	Ke *MovieWatchProvidersResultsBb `json:"KE,omitzero"`
-	Lb *MovieWatchProvidersResultsBb `json:"LB,omitzero"`
-	Lc *MovieWatchProvidersResultsBb `json:"LC,omitzero"`
-	Mc *MovieWatchProvidersResultsBb `json:"MC,omitzero"`
-	Md *MovieWatchProvidersResultsBb `json:"MD,omitzero"`
-	Me *MovieWatchProvidersResultsBb `json:"ME,omitzero"`
-	Mg *MovieWatchProvidersResultsBb `json:"MG,omitzero"`
-	Mk *MovieWatchProvidersResultsBb `json:"MK,omitzero"`
-	Ml *MovieWatchProvidersResultsBb `json:"ML,omitzero"`
-	Mu *MovieWatchProvidersResultsBb `json:"MU,omitzero"`
-	Mx *MovieWatchProvidersResultsBb `json:"MX,omitzero"`
-	My *MovieWatchProvidersResultsBb `json:"MY,omitzero"`
-	Mz *MovieWatchProvidersResultsBb `json:"MZ,omitzero"`
-	Ne *MovieWatchProvidersResultsBb `json:"NE,omitzero"`
-	Ng *MovieWatchProvidersResultsBb `json:"NG,omitzero"`
-	Ni *MovieWatchProvidersResultsBb `json:"NI,omitzero"`
-	Nl *MovieWatchProvidersResultsAu `json:"NL,omitzero"`
-	No *MovieWatchProvidersResultsBb `json:"NO,omitzero"`
-	Nz *MovieWatchProvidersResultsAu `json:"NZ,omitzero"`
-	Om *MovieWatchProvidersResultsBb `json:"OM,omitzero"`
-	Pa *MovieWatchProvidersResultsBb `json:"PA,omitzero"`
-	Pe *MovieWatchProvidersResultsBb `json:"PE,omitzero"`
-	Ph *MovieWatchProvidersResultsBb `json:"PH,omitzero"`
-	Pl *MovieWatchProvidersResultsAu `json:"PL,omitzero"`
-	Pt *MovieWatchProvidersResultsAu `json:"PT,omitzero"`
-	Py *MovieWatchProvidersResultsBb `json:"PY,omitzero"`
-	Qa *MovieWatchProvidersResultsBb `json:"QA,omitzero"`
-	Ro *MovieWatchProvidersResultsBb `json:"RO,omitzero"`
-	Rs *MovieWatchProvidersResultsBb `json:"RS,omitzero"`
-	Ru *MovieWatchProvidersResultsBb `json:"RU,omitzero"`
-	Sa *MovieWatchProvidersResultsBb `json:"SA,omitzero"`
-	Sc *MovieWatchProvidersResultsBb `json:"SC,omitzero"`
-	Se *MovieWatchProvidersResultsAu `json:"SE,omitzero"`
-	Sg *MovieWatchProvidersResultsBb `json:"SG,omitzero"`
-	Si *MovieWatchProvidersResultsBb `json:"SI,omitzero"`
-	Sk *MovieWatchProvidersResultsBb `json:"SK,omitzero"`
-	Sn *MovieWatchProvidersResultsBb `json:"SN,omitzero"`
-	Sv *MovieWatchProvidersResultsBb `json:"SV,omitzero"`
-	Tc *MovieWatchProvidersResultsBb `json:"TC,omitzero"`
-	Td *MovieWatchProvidersResultsBb `json:"TD,omitzero"`
-	Th *MovieWatchProvidersResultsBb `json:"TH,omitzero"`
-	Tr *MovieWatchProvidersResultsBb `json:"TR,omitzero"`
-	Tt *MovieWatchProvidersResultsBb `json:"TT,omitzero"`
-	Tw *MovieWatchProvidersResultsBb `json:"TW,omitzero"`
-	Us *MovieWatchProvidersResultsAu `json:"US,omitzero"`
-	Uy *MovieWatchProvidersResultsBb `json:"UY,omitzero"`
-	Ve *MovieWatchProvidersResultsBb `json:"VE,omitzero"`
-	Za *MovieWatchProvidersResultsBb `json:"ZA,omitzero"`
-	Zm *MovieWatchProvidersResultsBb `json:"ZM,omitzero"`
-	Zw *MovieWatchProvidersResultsBb `json:"ZW,omitzero"`
+	Ad MovieWatchProvidersResultsBb `json:"AD,omitzero"`
+	Ae MovieWatchProvidersResultsBb `json:"AE,omitzero"`
+	Ag MovieWatchProvidersResultsBb `json:"AG,omitzero"`
+	Ar MovieWatchProvidersResultsBb `json:"AR,omitzero"`
+	At MovieWatchProvidersResultsAu `json:"AT,omitzero"`
+	Au MovieWatchProvidersResultsAu `json:"AU,omitzero"`
+	Ba MovieWatchProvidersResultsBb `json:"BA,omitzero"`
+	Bb MovieWatchProvidersResultsBb `json:"BB,omitzero"`
+	Be MovieWatchProvidersResultsAu `json:"BE,omitzero"`
+	Bg MovieWatchProvidersResultsBb `json:"BG,omitzero"`
+	Bh MovieWatchProvidersResultsBb `json:"BH,omitzero"`
+	Bo MovieWatchProvidersResultsBb `json:"BO,omitzero"`
+	Br MovieWatchProvidersResultsBb `json:"BR,omitzero"`
+	Bs MovieWatchProvidersResultsBb `json:"BS,omitzero"`
+	Bz MovieWatchProvidersResultsBb `json:"BZ,omitzero"`
+	Ca MovieWatchProvidersResultsAu `json:"CA,omitzero"`
+	Ch MovieWatchProvidersResultsAu `json:"CH,omitzero"`
+	Ci MovieWatchProvidersResultsBb `json:"CI,omitzero"`
+	Cl MovieWatchProvidersResultsBb `json:"CL,omitzero"`
+	Cm MovieWatchProvidersResultsBb `json:"CM,omitzero"`
+	Co MovieWatchProvidersResultsBb `json:"CO,omitzero"`
+	Cr MovieWatchProvidersResultsBb `json:"CR,omitzero"`
+	Cz MovieWatchProvidersResultsBb `json:"CZ,omitzero"`
+	De MovieWatchProvidersResultsAu `json:"DE,omitzero"`
+	Dk MovieWatchProvidersResultsBb `json:"DK,omitzero"`
+	Do MovieWatchProvidersResultsBb `json:"DO,omitzero"`
+	Ec MovieWatchProvidersResultsBb `json:"EC,omitzero"`
+	Eg MovieWatchProvidersResultsBb `json:"EG,omitzero"`
+	Es MovieWatchProvidersResultsAu `json:"ES,omitzero"`
+	Fi MovieWatchProvidersResultsAu `json:"FI,omitzero"`
+	Fr MovieWatchProvidersResultsAu `json:"FR,omitzero"`
+	Gb MovieWatchProvidersResultsAu `json:"GB,omitzero"`
+	Gg MovieWatchProvidersResultsAl `json:"GG,omitzero"`
+	Gq MovieWatchProvidersResultsBb `json:"GQ,omitzero"`
+	Gt MovieWatchProvidersResultsBb `json:"GT,omitzero"`
+	Gy MovieWatchProvidersResultsBb `json:"GY,omitzero"`
+	Hk MovieWatchProvidersResultsBb `json:"HK,omitzero"`
+	Hn MovieWatchProvidersResultsBb `json:"HN,omitzero"`
+	Hr MovieWatchProvidersResultsBb `json:"HR,omitzero"`
+	Hu MovieWatchProvidersResultsBb `json:"HU,omitzero"`
+	ID MovieWatchProvidersResultsBb `json:"ID,omitzero"`
+	Ie MovieWatchProvidersResultsAu `json:"IE,omitzero"`
+	In MovieWatchProvidersResultsBb `json:"IN,omitzero"`
+	Iq MovieWatchProvidersResultsBb `json:"IQ,omitzero"`
+	It MovieWatchProvidersResultsAu `json:"IT,omitzero"`
+	Jm MovieWatchProvidersResultsBb `json:"JM,omitzero"`
+	Jo MovieWatchProvidersResultsBb `json:"JO,omitzero"`
+	Jp MovieWatchProvidersResultsAe `json:"JP,omitzero"`
+	Ke MovieWatchProvidersResultsBb `json:"KE,omitzero"`
+	Lb MovieWatchProvidersResultsBb `json:"LB,omitzero"`
+	Lc MovieWatchProvidersResultsBb `json:"LC,omitzero"`
+	Mc MovieWatchProvidersResultsBb `json:"MC,omitzero"`
+	Md MovieWatchProvidersResultsBb `json:"MD,omitzero"`
+	Me MovieWatchProvidersResultsBb `json:"ME,omitzero"`
+	Mg MovieWatchProvidersResultsBb `json:"MG,omitzero"`
+	Mk MovieWatchProvidersResultsBb `json:"MK,omitzero"`
+	Ml MovieWatchProvidersResultsBb `json:"ML,omitzero"`
+	Mu MovieWatchProvidersResultsBb `json:"MU,omitzero"`
+	Mx MovieWatchProvidersResultsBb `json:"MX,omitzero"`
+	My MovieWatchProvidersResultsBb `json:"MY,omitzero"`
+	Mz MovieWatchProvidersResultsBb `json:"MZ,omitzero"`
+	Ne MovieWatchProvidersResultsBb `json:"NE,omitzero"`
+	Ng MovieWatchProvidersResultsBb `json:"NG,omitzero"`
+	Ni MovieWatchProvidersResultsBb `json:"NI,omitzero"`
+	Nl MovieWatchProvidersResultsAu `json:"NL,omitzero"`
+	No MovieWatchProvidersResultsBb `json:"NO,omitzero"`
+	Nz MovieWatchProvidersResultsAu `json:"NZ,omitzero"`
+	Om MovieWatchProvidersResultsBb `json:"OM,omitzero"`
+	Pa MovieWatchProvidersResultsBb `json:"PA,omitzero"`
+	Pe MovieWatchProvidersResultsBb `json:"PE,omitzero"`
+	Ph MovieWatchProvidersResultsBb `json:"PH,omitzero"`
+	Pl MovieWatchProvidersResultsAu `json:"PL,omitzero"`
+	Pt MovieWatchProvidersResultsAu `json:"PT,omitzero"`
+	Py MovieWatchProvidersResultsBb `json:"PY,omitzero"`
+	Qa MovieWatchProvidersResultsBb `json:"QA,omitzero"`
+	Ro MovieWatchProvidersResultsBb `json:"RO,omitzero"`
+	Rs MovieWatchProvidersResultsBb `json:"RS,omitzero"`
+	Ru MovieWatchProvidersResultsBb `json:"RU,omitzero"`
+	Sa MovieWatchProvidersResultsBb `json:"SA,omitzero"`
+	Sc MovieWatchProvidersResultsBb `json:"SC,omitzero"`
+	Se MovieWatchProvidersResultsAu `json:"SE,omitzero"`
+	Sg MovieWatchProvidersResultsBb `json:"SG,omitzero"`
+	Si MovieWatchProvidersResultsBb `json:"SI,omitzero"`
+	Sk MovieWatchProvidersResultsBb `json:"SK,omitzero"`
+	Sn MovieWatchProvidersResultsBb `json:"SN,omitzero"`
+	Sv MovieWatchProvidersResultsBb `json:"SV,omitzero"`
+	Tc MovieWatchProvidersResultsBb `json:"TC,omitzero"`
+	Td MovieWatchProvidersResultsBb `json:"TD,omitzero"`
+	Th MovieWatchProvidersResultsBb `json:"TH,omitzero"`
+	Tr MovieWatchProvidersResultsBb `json:"TR,omitzero"`
+	Tt MovieWatchProvidersResultsBb `json:"TT,omitzero"`
+	Tw MovieWatchProvidersResultsBb `json:"TW,omitzero"`
+	Us MovieWatchProvidersResultsAu `json:"US,omitzero"`
+	Uy MovieWatchProvidersResultsBb `json:"UY,omitzero"`
+	Ve MovieWatchProvidersResultsBb `json:"VE,omitzero"`
+	Za MovieWatchProvidersResultsBb `json:"ZA,omitzero"`
+	Zm MovieWatchProvidersResultsBb `json:"ZM,omitzero"`
+	Zw MovieWatchProvidersResultsBb `json:"ZW,omitzero"`
 }
 
 // TvSeriesAggregateCreditsOk defines a model
@@ -3916,7 +3916,7 @@ func (v TvSeriesAggregateCreditsOkCrew) unknownEnum() bool {
 
 // TvSeriesAggregateCreditsOkCrewItem defines a model
 type TvSeriesAggregateCreditsOkCrewItem struct {
-	Adult              *bool                                `json:"adult,omitzero"`
+	Adult              bool                                 `json:"adult,omitzero"`
 	Gender             Gender                               `json:"gender,omitzero"`
 	ID                 int                                  `json:"id,omitzero"`
 	KnownForDepartment Department                           `json:"known_for_department,omitzero"`
@@ -3940,7 +3940,7 @@ func (v *TvSeriesAggregateCreditsOkCrewItem) unknownEnum() bool {
 
 // TvSeriesChangesItemItemsItemValue defines a model
 type TvSeriesChangesItemItemsItemValue struct {
-	Poster *TvSeriesChangesItemItemsItemValuePoster `json:"poster,omitzero"`
+	Poster TvSeriesChangesItemItemsItemValuePoster `json:"poster,omitzero"`
 }
 
 // TvSeriesChangesItemItemsItemValuePoster defines a model
@@ -3990,13 +3990,13 @@ type TvSeriesEpisodeGroupsOkResults []TvSeriesEpisodeGroupsOkResultsItem
 
 // TvSeriesEpisodeGroupsOkResultsItem defines a model
 type TvSeriesEpisodeGroupsOkResultsItem struct {
-	Description  string   `json:"description,omitzero"`
-	EpisodeCount int      `json:"episode_count,omitzero"`
-	GroupCount   int      `json:"group_count,omitzero"`
-	ID           string   `json:"id,omitzero"`
-	Name         string   `json:"name,omitzero"`
-	Network      *Company `json:"network,omitzero"`
-	Type         int      `json:"type,omitzero"`
+	Description  string  `json:"description,omitzero"`
+	EpisodeCount int     `json:"episode_count,omitzero"`
+	GroupCount   int     `json:"group_count,omitzero"`
+	ID           string  `json:"id,omitzero"`
+	Name         string  `json:"name,omitzero"`
+	Network      Company `json:"network,omitzero"`
+	Type         int     `json:"type,omitzero"`
 }
 
 // TvSeriesExternalIdsOk defines a model
@@ -4021,38 +4021,38 @@ type TvSeriesKeywordsOk struct {
 
 // TvSeriesLatestIDOk defines a model
 type TvSeriesLatestIDOk struct {
-	Adult               *bool                               `json:"adult,omitzero"`
-	BackdropPath        *struct{}                           `json:"backdrop_path,omitzero"`
-	CreatedBy           []struct{}                          `json:"created_by,omitzero"`
-	EpisodeRunTime      []struct{}                          `json:"episode_run_time,omitzero"`
-	FirstAirDate        civil.Date                          `json:"first_air_date,omitzero"`
-	Genres              []struct{}                          `json:"genres,omitzero"`
-	Homepage            url.URL                             `json:"homepage,omitzero"`
-	ID                  int                                 `json:"id,omitzero"`
-	InProduction        *bool                               `json:"in_production,omitzero"`
-	Languages           []struct{}                          `json:"languages,omitzero"`
-	LastAirDate         civil.Date                          `json:"last_air_date,omitzero"`
-	LastEpisodeToAir    *TvSeriesLatestIDOkLastEpisodeToAir `json:"last_episode_to_air,omitzero"`
-	Name                string                              `json:"name,omitzero"`
-	NextEpisodeToAir    *struct{}                           `json:"next_episode_to_air,omitzero"`
-	Networks            []struct{}                          `json:"networks,omitzero"`
-	NumberOfEpisodes    int                                 `json:"number_of_episodes,omitzero"`
-	NumberOfSeasons     int                                 `json:"number_of_seasons,omitzero"`
-	OriginCountry       []string                            `json:"origin_country,omitzero"`
-	OriginalLanguage    string                              `json:"original_language,omitzero"`
-	OriginalName        string                              `json:"original_name,omitzero"`
-	Overview            string                              `json:"overview,omitzero"`
-	Popularity          int                                 `json:"popularity,omitzero"`
-	PosterPath          *struct{}                           `json:"poster_path,omitzero"`
-	ProductionCompanies []struct{}                          `json:"production_companies,omitzero"`
-	ProductionCountries []struct{}                          `json:"production_countries,omitzero"`
-	Seasons             TvSeriesLatestIDOkSeasons           `json:"seasons,omitzero"`
-	SpokenLanguages     []struct{}                          `json:"spoken_languages,omitzero"`
-	Status              string                              `json:"status,omitzero"`
-	Tagline             string                              `json:"tagline,omitzero"`
-	Type                string                              `json:"type,omitzero"`
-	VoteAverage         int                                 `json:"vote_average,omitzero"`
-	VoteCount           int                                 `json:"vote_count,omitzero"`
+	Adult               bool                               `json:"adult,omitzero"`
+	BackdropPath        struct{}                           `json:"backdrop_path,omitzero"`
+	CreatedBy           []struct{}                         `json:"created_by,omitzero"`
+	EpisodeRunTime      []struct{}                         `json:"episode_run_time,omitzero"`
+	FirstAirDate        civil.Date                         `json:"first_air_date,omitzero"`
+	Genres              []struct{}                         `json:"genres,omitzero"`
+	Homepage            url.URL                            `json:"homepage,omitzero"`
+	ID                  int                                `json:"id,omitzero"`
+	InProduction        bool                               `json:"in_production,omitzero"`
+	Languages           []struct{}                         `json:"languages,omitzero"`
+	LastAirDate         civil.Date                         `json:"last_air_date,omitzero"`
+	LastEpisodeToAir    TvSeriesLatestIDOkLastEpisodeToAir `json:"last_episode_to_air,omitzero"`
+	Name                string                             `json:"name,omitzero"`
+	NextEpisodeToAir    struct{}                           `json:"next_episode_to_air,omitzero"`
+	Networks            []struct{}                         `json:"networks,omitzero"`
+	NumberOfEpisodes    int                                `json:"number_of_episodes,omitzero"`
+	NumberOfSeasons     int                                `json:"number_of_seasons,omitzero"`
+	OriginCountry       []string                           `json:"origin_country,omitzero"`
+	OriginalLanguage    string                             `json:"original_language,omitzero"`
+	OriginalName        string                             `json:"original_name,omitzero"`
+	Overview            string                             `json:"overview,omitzero"`
+	Popularity          int                                `json:"popularity,omitzero"`
+	PosterPath          struct{}                           `json:"poster_path,omitzero"`
+	ProductionCompanies []struct{}                         `json:"production_companies,omitzero"`
+	ProductionCountries []struct{}                         `json:"production_countries,omitzero"`
+	Seasons             TvSeriesLatestIDOkSeasons          `json:"seasons,omitzero"`
+	SpokenLanguages     []struct{}                         `json:"spoken_languages,omitzero"`
+	Status              string                             `json:"status,omitzero"`
+	Tagline             string                             `json:"tagline,omitzero"`
+	Type                string                             `json:"type,omitzero"`
+	VoteAverage         int                                `json:"vote_average,omitzero"`
+	VoteCount           int                                `json:"vote_count,omitzero"`
 }
 
 // TvSeriesLatestIDOkLastEpisodeToAir defines a model
@@ -4065,11 +4065,11 @@ type TvSeriesLatestIDOkLastEpisodeToAir struct {
 	AirDate        civil.Date `json:"air_date,omitzero"`
 	EpisodeNumber  int32      `json:"episode_number,omitzero"`
 	ProductionCode string     `json:"production_code,omitzero"`
-	Runtime        *struct{}  `json:"runtime,omitzero"`
+	Runtime        struct{}   `json:"runtime,omitzero"`
 	SeasonNumber   int32      `json:"season_number,omitzero"`
 	// The ID of the show (series, TV show).
-	ShowID    *ShowID   `json:"show_id,omitzero"`
-	StillPath *struct{} `json:"still_path,omitzero"`
+	ShowID    ShowID   `json:"show_id,omitzero"`
+	StillPath struct{} `json:"still_path,omitzero"`
 }
 
 // TvSeriesLatestIDOkSeasons defines a model
@@ -4077,13 +4077,13 @@ type TvSeriesLatestIDOkSeasons []TvSeriesLatestIDOkSeasonsItem
 
 // TvSeriesLatestIDOkSeasonsItem defines a model
 type TvSeriesLatestIDOkSeasonsItem struct {
-	AirDate      *struct{} `json:"air_date,omitzero"`
-	EpisodeCount int       `json:"episode_count,omitzero"`
-	ID           int       `json:"id,omitzero"`
-	Name         string    `json:"name,omitzero"`
-	Overview     string    `json:"overview,omitzero"`
-	PosterPath   *struct{} `json:"poster_path,omitzero"`
-	SeasonNumber int32     `json:"season_number,omitzero"`
+	AirDate      struct{} `json:"air_date,omitzero"`
+	EpisodeCount int      `json:"episode_count,omitzero"`
+	ID           int      `json:"id,omitzero"`
+	Name         string   `json:"name,omitzero"`
+	Overview     string   `json:"overview,omitzero"`
+	PosterPath   struct{} `json:"poster_path,omitzero"`
+	SeasonNumber int32    `json:"season_number,omitzero"`
 }
 
 // TvSeriesReviewsOk defines a model
@@ -4100,13 +4100,13 @@ type TvSeriesReviewsOkResults []TvSeriesReviewsOkResultsItem
 
 // TvSeriesReviewsOkResultsItem defines a model
 type TvSeriesReviewsOkResultsItem struct {
-	Author        string                      `json:"author,omitzero"`
-	AuthorDetails *ReviewDetailsAuthorDetails `json:"author_details,omitzero"`
-	Content       string                      `json:"content,omitzero"`
-	CreatedAt     string                      `json:"created_at,omitzero"`
-	ID            string                      `json:"id,omitzero"`
-	UpdatedAt     string                      `json:"updated_at,omitzero"`
-	URL           string                      `json:"url,omitzero"`
+	Author        string                     `json:"author,omitzero"`
+	AuthorDetails ReviewDetailsAuthorDetails `json:"author_details,omitzero"`
+	Content       string                     `json:"content,omitzero"`
+	CreatedAt     string                     `json:"created_at,omitzero"`
+	ID            string                     `json:"id,omitzero"`
+	UpdatedAt     string                     `json:"updated_at,omitzero"`
+	URL           string                     `json:"url,omitzero"`
 }
 
 // TvSeriesScreenedTheatricallyOk defines a model
@@ -4138,7 +4138,7 @@ type TvSeriesSimilarOkResults []TvSeriesSimilarOkResultsItem
 
 // TvSeriesSimilarOkResultsItem defines a model
 type TvSeriesSimilarOkResultsItem struct {
-	Adult            *bool    `json:"adult,omitzero"`
+	Adult            bool     `json:"adult,omitzero"`
 	BackdropPath     string   `json:"backdrop_path,omitzero"`
 	GenreIDs         []int    `json:"genre_ids,omitzero"`
 	ID               int      `json:"id,omitzero"`
@@ -4193,11 +4193,11 @@ type TvSeriesTranslationsOkTranslations []TvSeriesTranslationsOkTranslationsItem
 
 // TvSeriesTranslationsOkTranslationsItem defines a model
 type TvSeriesTranslationsOkTranslationsItem struct {
-	ISO3166Part1 string                                      `json:"iso_3166_1,omitzero"`
-	ISO639Part1  string                                      `json:"iso_639_1,omitzero"`
-	Name         string                                      `json:"name,omitzero"`
-	EnglishName  string                                      `json:"english_name,omitzero"`
-	Data         *TvSeriesTranslationsOkTranslationsItemData `json:"data,omitzero"`
+	ISO3166Part1 string                                     `json:"iso_3166_1,omitzero"`
+	ISO639Part1  string                                     `json:"iso_639_1,omitzero"`
+	Name         string                                     `json:"name,omitzero"`
+	EnglishName  string                                     `json:"english_name,omitzero"`
+	Data         TvSeriesTranslationsOkTranslationsItemData `json:"data,omitzero"`
 }
 
 // TvSeriesTranslationsOkTranslationsItemData defines a model
@@ -4210,100 +4210,100 @@ type TvSeriesTranslationsOkTranslationsItemData struct {
 
 // TvSeriesWatchProvidersOk defines a model
 type TvSeriesWatchProvidersOk struct {
-	ID      int                              `json:"id,omitzero"`
-	Results *TvSeriesWatchProvidersOkResults `json:"results,omitzero"`
+	ID      int                             `json:"id,omitzero"`
+	Results TvSeriesWatchProvidersOkResults `json:"results,omitzero"`
 }
 
 // TvSeriesWatchProvidersOkResults defines a model
 type TvSeriesWatchProvidersOkResults struct {
-	Ae *MovieWatchProvidersResultsBb      `json:"AE,omitzero"`
-	Ar *MovieWatchProvidersResultsBb      `json:"AR,omitzero"`
-	At *MovieWatchProvidersResultsAu      `json:"AT,omitzero"`
-	Au *MovieWatchProvidersResultsAu      `json:"AU,omitzero"`
-	Ba *MovieWatchProvidersResultsBb      `json:"BA,omitzero"`
-	Bb *MovieWatchProvidersResultsBb      `json:"BB,omitzero"`
-	Be *MovieWatchProvidersResultsBb      `json:"BE,omitzero"`
-	Bg *MovieWatchProvidersResultsBb      `json:"BG,omitzero"`
-	Bo *MovieWatchProvidersResultsBb      `json:"BO,omitzero"`
-	Br *MovieWatchProvidersResultsBb      `json:"BR,omitzero"`
-	Bs *MovieWatchProvidersResultsBb      `json:"BS,omitzero"`
-	Ca *MovieWatchProvidersResultsAu      `json:"CA,omitzero"`
-	Ch *MovieWatchProvidersResultsAu      `json:"CH,omitzero"`
-	Ci *MovieWatchProvidersResultsBb      `json:"CI,omitzero"`
-	Cl *MovieWatchProvidersResultsBb      `json:"CL,omitzero"`
-	Co *MovieWatchProvidersResultsBb      `json:"CO,omitzero"`
-	Cr *MovieWatchProvidersResultsBb      `json:"CR,omitzero"`
-	Cz *MovieWatchProvidersResultsBb      `json:"CZ,omitzero"`
-	De *MovieWatchProvidersResultsAu      `json:"DE,omitzero"`
-	Dk *MovieWatchProvidersResultsBb      `json:"DK,omitzero"`
-	Do *MovieWatchProvidersResultsBb      `json:"DO,omitzero"`
-	Dz *MovieWatchProvidersResultsBb      `json:"DZ,omitzero"`
-	Ec *MovieWatchProvidersResultsBb      `json:"EC,omitzero"`
-	Eg *MovieWatchProvidersResultsBb      `json:"EG,omitzero"`
-	Es *MovieWatchProvidersResultsBb      `json:"ES,omitzero"`
-	Fi *MovieWatchProvidersResultsAu      `json:"FI,omitzero"`
-	Fr *MovieWatchProvidersResultsAu      `json:"FR,omitzero"`
-	Gb *MovieWatchProvidersResultsAu      `json:"GB,omitzero"`
-	Gf *MovieWatchProvidersResultsBb      `json:"GF,omitzero"`
-	Gh *MovieWatchProvidersResultsBb      `json:"GH,omitzero"`
-	Gq *MovieWatchProvidersResultsBb      `json:"GQ,omitzero"`
-	Gt *MovieWatchProvidersResultsBb      `json:"GT,omitzero"`
-	Hk *MovieWatchProvidersResultsBb      `json:"HK,omitzero"`
-	Hn *MovieWatchProvidersResultsBb      `json:"HN,omitzero"`
-	Hr *MovieWatchProvidersResultsBb      `json:"HR,omitzero"`
-	Hu *MovieWatchProvidersResultsBb      `json:"HU,omitzero"`
-	ID *MovieWatchProvidersResultsBb      `json:"ID,omitzero"`
-	Ie *MovieWatchProvidersResultsAu      `json:"IE,omitzero"`
-	Il *MovieWatchProvidersResultsBb      `json:"IL,omitzero"`
-	Iq *MovieWatchProvidersResultsBb      `json:"IQ,omitzero"`
-	It *MovieWatchProvidersResultsAu      `json:"IT,omitzero"`
-	Jm *MovieWatchProvidersResultsBb      `json:"JM,omitzero"`
-	Jp *MovieWatchProvidersResultsAe      `json:"JP,omitzero"`
-	Ke *MovieWatchProvidersResultsBb      `json:"KE,omitzero"`
-	Kr *MovieWatchProvidersResultsBb      `json:"KR,omitzero"`
-	Lb *MovieWatchProvidersResultsBb      `json:"LB,omitzero"`
-	Lt *MovieWatchProvidersResultsBb      `json:"LT,omitzero"`
-	Ly *MovieWatchProvidersResultsBb      `json:"LY,omitzero"`
-	Md *MovieWatchProvidersResultsBb      `json:"MD,omitzero"`
-	Mk *MovieWatchProvidersResultsBb      `json:"MK,omitzero"`
-	Mu *MovieWatchProvidersResultsBb      `json:"MU,omitzero"`
-	Mx *MovieWatchProvidersResultsBb      `json:"MX,omitzero"`
-	My *MovieWatchProvidersResultsBb      `json:"MY,omitzero"`
-	Mz *MovieWatchProvidersResultsBb      `json:"MZ,omitzero"`
-	Ne *MovieWatchProvidersResultsBb      `json:"NE,omitzero"`
-	Ng *MovieWatchProvidersResultsBb      `json:"NG,omitzero"`
-	Nl *MovieWatchProvidersResultsAu      `json:"NL,omitzero"`
-	No *MovieWatchProvidersResultsAu      `json:"NO,omitzero"`
-	Nz *MovieWatchProvidersResultsBb      `json:"NZ,omitzero"`
-	Pa *MovieWatchProvidersResultsBb      `json:"PA,omitzero"`
-	Pe *MovieWatchProvidersResultsBb      `json:"PE,omitzero"`
-	Ph *MovieWatchProvidersResultsBb      `json:"PH,omitzero"`
-	Pl *TvSeriesWatchProvidersOkResultsPl `json:"PL,omitzero"`
-	Ps *MovieWatchProvidersResultsBb      `json:"PS,omitzero"`
-	Pt *MovieWatchProvidersResultsBb      `json:"PT,omitzero"`
-	Py *MovieWatchProvidersResultsBb      `json:"PY,omitzero"`
-	Ro *MovieWatchProvidersResultsBb      `json:"RO,omitzero"`
-	Rs *MovieWatchProvidersResultsBb      `json:"RS,omitzero"`
-	Ru *TvSeriesWatchProvidersOkResultsRu `json:"RU,omitzero"`
-	Sa *MovieWatchProvidersResultsBb      `json:"SA,omitzero"`
-	Sc *MovieWatchProvidersResultsBb      `json:"SC,omitzero"`
-	Se *MovieWatchProvidersResultsAu      `json:"SE,omitzero"`
-	Sg *MovieWatchProvidersResultsBb      `json:"SG,omitzero"`
-	Si *MovieWatchProvidersResultsBb      `json:"SI,omitzero"`
-	Sk *MovieWatchProvidersResultsBb      `json:"SK,omitzero"`
-	Sn *MovieWatchProvidersResultsBb      `json:"SN,omitzero"`
-	Sv *MovieWatchProvidersResultsBb      `json:"SV,omitzero"`
-	Th *MovieWatchProvidersResultsBb      `json:"TH,omitzero"`
-	Tr *MovieWatchProvidersResultsBb      `json:"TR,omitzero"`
-	Tt *MovieWatchProvidersResultsBb      `json:"TT,omitzero"`
-	Tw *MovieWatchProvidersResultsBb      `json:"TW,omitzero"`
-	Tz *MovieWatchProvidersResultsBb      `json:"TZ,omitzero"`
-	Ug *MovieWatchProvidersResultsBb      `json:"UG,omitzero"`
-	Us *TvSeriesWatchProvidersOkResultsUs `json:"US,omitzero"`
-	Uy *MovieWatchProvidersResultsBb      `json:"UY,omitzero"`
-	Ve *MovieWatchProvidersResultsBb      `json:"VE,omitzero"`
-	Za *MovieWatchProvidersResultsBb      `json:"ZA,omitzero"`
-	Zm *MovieWatchProvidersResultsBb      `json:"ZM,omitzero"`
+	Ae MovieWatchProvidersResultsBb      `json:"AE,omitzero"`
+	Ar MovieWatchProvidersResultsBb      `json:"AR,omitzero"`
+	At MovieWatchProvidersResultsAu      `json:"AT,omitzero"`
+	Au MovieWatchProvidersResultsAu      `json:"AU,omitzero"`
+	Ba MovieWatchProvidersResultsBb      `json:"BA,omitzero"`
+	Bb MovieWatchProvidersResultsBb      `json:"BB,omitzero"`
+	Be MovieWatchProvidersResultsBb      `json:"BE,omitzero"`
+	Bg MovieWatchProvidersResultsBb      `json:"BG,omitzero"`
+	Bo MovieWatchProvidersResultsBb      `json:"BO,omitzero"`
+	Br MovieWatchProvidersResultsBb      `json:"BR,omitzero"`
+	Bs MovieWatchProvidersResultsBb      `json:"BS,omitzero"`
+	Ca MovieWatchProvidersResultsAu      `json:"CA,omitzero"`
+	Ch MovieWatchProvidersResultsAu      `json:"CH,omitzero"`
+	Ci MovieWatchProvidersResultsBb      `json:"CI,omitzero"`
+	Cl MovieWatchProvidersResultsBb      `json:"CL,omitzero"`
+	Co MovieWatchProvidersResultsBb      `json:"CO,omitzero"`
+	Cr MovieWatchProvidersResultsBb      `json:"CR,omitzero"`
+	Cz MovieWatchProvidersResultsBb      `json:"CZ,omitzero"`
+	De MovieWatchProvidersResultsAu      `json:"DE,omitzero"`
+	Dk MovieWatchProvidersResultsBb      `json:"DK,omitzero"`
+	Do MovieWatchProvidersResultsBb      `json:"DO,omitzero"`
+	Dz MovieWatchProvidersResultsBb      `json:"DZ,omitzero"`
+	Ec MovieWatchProvidersResultsBb      `json:"EC,omitzero"`
+	Eg MovieWatchProvidersResultsBb      `json:"EG,omitzero"`
+	Es MovieWatchProvidersResultsBb      `json:"ES,omitzero"`
+	Fi MovieWatchProvidersResultsAu      `json:"FI,omitzero"`
+	Fr MovieWatchProvidersResultsAu      `json:"FR,omitzero"`
+	Gb MovieWatchProvidersResultsAu      `json:"GB,omitzero"`
+	Gf MovieWatchProvidersResultsBb      `json:"GF,omitzero"`
+	Gh MovieWatchProvidersResultsBb      `json:"GH,omitzero"`
+	Gq MovieWatchProvidersResultsBb      `json:"GQ,omitzero"`
+	Gt MovieWatchProvidersResultsBb      `json:"GT,omitzero"`
+	Hk MovieWatchProvidersResultsBb      `json:"HK,omitzero"`
+	Hn MovieWatchProvidersResultsBb      `json:"HN,omitzero"`
+	Hr MovieWatchProvidersResultsBb      `json:"HR,omitzero"`
+	Hu MovieWatchProvidersResultsBb      `json:"HU,omitzero"`
+	ID MovieWatchProvidersResultsBb      `json:"ID,omitzero"`
+	Ie MovieWatchProvidersResultsAu      `json:"IE,omitzero"`
+	Il MovieWatchProvidersResultsBb      `json:"IL,omitzero"`
+	Iq MovieWatchProvidersResultsBb      `json:"IQ,omitzero"`
+	It MovieWatchProvidersResultsAu      `json:"IT,omitzero"`
+	Jm MovieWatchProvidersResultsBb      `json:"JM,omitzero"`
+	Jp MovieWatchProvidersResultsAe      `json:"JP,omitzero"`
+	Ke MovieWatchProvidersResultsBb      `json:"KE,omitzero"`
+	Kr MovieWatchProvidersResultsBb      `json:"KR,omitzero"`
+	Lb MovieWatchProvidersResultsBb      `json:"LB,omitzero"`
+	Lt MovieWatchProvidersResultsBb      `json:"LT,omitzero"`
+	Ly MovieWatchProvidersResultsBb      `json:"LY,omitzero"`
+	Md MovieWatchProvidersResultsBb      `json:"MD,omitzero"`
+	Mk MovieWatchProvidersResultsBb      `json:"MK,omitzero"`
+	Mu MovieWatchProvidersResultsBb      `json:"MU,omitzero"`
+	Mx MovieWatchProvidersResultsBb      `json:"MX,omitzero"`
+	My MovieWatchProvidersResultsBb      `json:"MY,omitzero"`
+	Mz MovieWatchProvidersResultsBb      `json:"MZ,omitzero"`
+	Ne MovieWatchProvidersResultsBb      `json:"NE,omitzero"`
+	Ng MovieWatchProvidersResultsBb      `json:"NG,omitzero"`
+	Nl MovieWatchProvidersResultsAu      `json:"NL,omitzero"`
+	No MovieWatchProvidersResultsAu      `json:"NO,omitzero"`
+	Nz MovieWatchProvidersResultsBb      `json:"NZ,omitzero"`
+	Pa MovieWatchProvidersResultsBb      `json:"PA,omitzero"`
+	Pe MovieWatchProvidersResultsBb      `json:"PE,omitzero"`
+	Ph MovieWatchProvidersResultsBb      `json:"PH,omitzero"`
+	Pl TvSeriesWatchProvidersOkResultsPl `json:"PL,omitzero"`
+	Ps MovieWatchProvidersResultsBb      `json:"PS,omitzero"`
+	Pt MovieWatchProvidersResultsBb      `json:"PT,omitzero"`
+	Py MovieWatchProvidersResultsBb      `json:"PY,omitzero"`
+	Ro MovieWatchProvidersResultsBb      `json:"RO,omitzero"`
+	Rs MovieWatchProvidersResultsBb      `json:"RS,omitzero"`
+	Ru TvSeriesWatchProvidersOkResultsRu `json:"RU,omitzero"`
+	Sa MovieWatchProvidersResultsBb      `json:"SA,omitzero"`
+	Sc MovieWatchProvidersResultsBb      `json:"SC,omitzero"`
+	Se MovieWatchProvidersResultsAu      `json:"SE,omitzero"`
+	Sg MovieWatchProvidersResultsBb      `json:"SG,omitzero"`
+	Si MovieWatchProvidersResultsBb      `json:"SI,omitzero"`
+	Sk MovieWatchProvidersResultsBb      `json:"SK,omitzero"`
+	Sn MovieWatchProvidersResultsBb      `json:"SN,omitzero"`
+	Sv MovieWatchProvidersResultsBb      `json:"SV,omitzero"`
+	Th MovieWatchProvidersResultsBb      `json:"TH,omitzero"`
+	Tr MovieWatchProvidersResultsBb      `json:"TR,omitzero"`
+	Tt MovieWatchProvidersResultsBb      `json:"TT,omitzero"`
+	Tw MovieWatchProvidersResultsBb      `json:"TW,omitzero"`
+	Tz MovieWatchProvidersResultsBb      `json:"TZ,omitzero"`
+	Ug MovieWatchProvidersResultsBb      `json:"UG,omitzero"`
+	Us TvSeriesWatchProvidersOkResultsUs `json:"US,omitzero"`
+	Uy MovieWatchProvidersResultsBb      `json:"UY,omitzero"`
+	Ve MovieWatchProvidersResultsBb      `json:"VE,omitzero"`
+	Za MovieWatchProvidersResultsBb      `json:"ZA,omitzero"`
+	Zm MovieWatchProvidersResultsBb      `json:"ZM,omitzero"`
 }
 
 // TvSeriesWatchProvidersOkResultsPl defines a model
@@ -4345,11 +4345,11 @@ type WatchProviderTvListResults []WatchProviderTvListResultsItem
 
 // WatchProviderTvListResultsItem defines a model
 type WatchProviderTvListResultsItem struct {
-	DisplayPriorities *WatchProviderTvListResultsItemDisplayPriorities `json:"display_priorities,omitzero"`
-	DisplayPriority   int                                              `json:"display_priority,omitzero"`
-	LogoPath          string                                           `json:"logo_path,omitzero"`
-	ProviderName      string                                           `json:"provider_name,omitzero"`
-	ProviderID        int                                              `json:"provider_id,omitzero"`
+	DisplayPriorities WatchProviderTvListResultsItemDisplayPriorities `json:"display_priorities,omitzero"`
+	DisplayPriority   int                                             `json:"display_priority,omitzero"`
+	LogoPath          string                                          `json:"logo_path,omitzero"`
+	ProviderName      string                                          `json:"provider_name,omitzero"`
+	ProviderID        int                                             `json:"provider_id,omitzero"`
 }
 
 // WatchProviderTvListResultsItemDisplayPriorities defines a model
