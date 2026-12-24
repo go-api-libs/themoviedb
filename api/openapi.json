@@ -5842,8 +5842,7 @@
         "type": "object",
         "properties": {
           "RAW_BODY": {
-            "type": "string",
-            "format": "json"
+            "type": "string"
           }
         }
       },
@@ -5880,8 +5879,7 @@
         "type": "object",
         "properties": {
           "RAW_BODY": {
-            "type": "string",
-            "format": "json"
+            "type": "string"
           }
         },
         "required": [
@@ -16950,6 +16948,7 @@
       "Content-Type": {
         "name": "Content-Type",
         "in": "header",
+        "description": "The media type of the request body.",
         "required": true,
         "schema": {
           "type": "string",
@@ -16959,6 +16958,7 @@
       "Content-Type2": {
         "name": "Content-Type",
         "in": "header",
+        "description": "The media type the request declares.",
         "schema": {
           "type": "string",
           "default": "application/json;charset=utf-8"
@@ -16967,6 +16967,7 @@
       "account_id": {
         "name": "account_id",
         "in": "path",
+        "description": "The ID of the account.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -16976,6 +16977,7 @@
       "air_date.gte": {
         "name": "air_date.gte",
         "in": "query",
+        "description": "Only results whose air date is on or after this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -16984,6 +16986,7 @@
       "air_date.lte": {
         "name": "air_date.lte",
         "in": "query",
+        "description": "Only results whose air date is on or before this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17032,6 +17035,7 @@
       "collection_id": {
         "name": "collection_id",
         "in": "path",
+        "description": "The ID of the collection.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17041,6 +17045,7 @@
       "company_id": {
         "name": "company_id",
         "in": "path",
+        "description": "The ID of the company.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17050,6 +17055,7 @@
       "confirm": {
         "name": "confirm",
         "in": "query",
+        "description": "Whether to confirm clearing the list.",
         "required": true,
         "schema": {
           "type": "boolean",
@@ -17067,6 +17073,7 @@
       "credit_id": {
         "name": "credit_id",
         "in": "path",
+        "description": "The ID of the credit.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17075,6 +17082,7 @@
       "end_date": {
         "name": "end_date",
         "in": "query",
+        "description": "The end of the date range to list changes in.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17083,6 +17091,7 @@
       "episode_id": {
         "name": "episode_id",
         "in": "path",
+        "description": "The ID of the episode.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/EpisodeID"
@@ -17091,6 +17100,7 @@
       "episode_number": {
         "name": "episode_number",
         "in": "path",
+        "description": "The number of the episode within its season.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17100,6 +17110,7 @@
       "episode_number4": {
         "name": "episode_number",
         "in": "path",
+        "description": "The number of the episode within its season.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17108,6 +17119,7 @@
       "external_id": {
         "name": "external_id",
         "in": "path",
+        "description": "The ID on the external source to find by.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17116,6 +17128,7 @@
       "external_source": {
         "name": "external_source",
         "in": "query",
+        "description": "The external source the ID is from.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/ExternalSource"
@@ -17124,6 +17137,7 @@
       "first_air_date.gte": {
         "name": "first_air_date.gte",
         "in": "query",
+        "description": "Only results whose first air date is on or after this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17132,6 +17146,7 @@
       "first_air_date.lte": {
         "name": "first_air_date.lte",
         "in": "query",
+        "description": "Only results whose first air date is on or before this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17140,6 +17155,7 @@
       "first_air_date_year": {
         "name": "first_air_date_year",
         "in": "query",
+        "description": "Only results whose first air date is in this year.",
         "schema": {
           "type": "integer",
           "format": "int32"
@@ -17157,6 +17173,7 @@
       "guest_session_id": {
         "name": "guest_session_id",
         "in": "path",
+        "description": "The ID of the guest session.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17165,6 +17182,7 @@
       "guest_session_id10": {
         "name": "guest_session_id",
         "in": "query",
+        "description": "The ID of the guest session.",
         "schema": {
           "type": "string"
         }
@@ -17172,6 +17190,7 @@
       "include_adult": {
         "name": "include_adult",
         "in": "query",
+        "description": "Whether to include adult content in the results.",
         "schema": {
           "type": "boolean",
           "default": false
@@ -17188,6 +17207,7 @@
       "include_null_first_air_dates": {
         "name": "include_null_first_air_dates",
         "in": "query",
+        "description": "Whether to include TV shows without a first air date.",
         "schema": {
           "type": "boolean",
           "default": false
@@ -17196,6 +17216,7 @@
       "include_video": {
         "name": "include_video",
         "in": "query",
+        "description": "Whether to include movies flagged as videos.",
         "schema": {
           "type": "boolean",
           "default": false
@@ -17212,6 +17233,7 @@
       "keyword_id": {
         "name": "keyword_id",
         "in": "path",
+        "description": "The ID of the keyword.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17221,6 +17243,7 @@
       "keyword_id2": {
         "name": "keyword_id",
         "in": "path",
+        "description": "The ID of the keyword.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17229,6 +17252,7 @@
       "language": {
         "name": "language",
         "in": "query",
+        "description": "The language to return the results in, such as en-US.",
         "schema": {
           "type": "string",
           "default": "en-US"
@@ -17237,6 +17261,7 @@
       "language15": {
         "name": "language",
         "in": "query",
+        "description": "The language to return the genre names in, such as en.",
         "schema": {
           "type": "string",
           "default": "en"
@@ -17245,6 +17270,7 @@
       "language29": {
         "name": "language",
         "in": "query",
+        "description": "The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.",
         "schema": {
           "type": "string"
         }
@@ -17261,6 +17287,7 @@
       "list_id": {
         "name": "list_id",
         "in": "path",
+        "description": "The ID of the list.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17270,6 +17297,7 @@
       "movie_id": {
         "name": "movie_id",
         "in": "query",
+        "description": "The ID of the movie to check the list for.",
         "schema": {
           "$ref": "#/components/schemas/MovieID"
         }
@@ -17277,6 +17305,7 @@
       "movie_id_path": {
         "name": "movie_id",
         "in": "path",
+        "description": "The ID of the movie.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/MovieID"
@@ -17285,6 +17314,7 @@
       "network_id": {
         "name": "network_id",
         "in": "path",
+        "description": "The ID of the network.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17294,6 +17324,7 @@
       "page": {
         "name": "page",
         "in": "query",
+        "description": "The page of results to return, starting at 1.",
         "schema": {
           "type": "integer",
           "format": "int32",
@@ -17303,6 +17334,7 @@
       "person_id": {
         "name": "person_id",
         "in": "path",
+        "description": "The ID of the person.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17312,6 +17344,7 @@
       "person_id3": {
         "name": "person_id",
         "in": "path",
+        "description": "The ID of the person.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17320,6 +17353,7 @@
       "primary_release_date.gte": {
         "name": "primary_release_date.gte",
         "in": "query",
+        "description": "Only results whose primary release date is on or after this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17328,6 +17362,7 @@
       "primary_release_date.lte": {
         "name": "primary_release_date.lte",
         "in": "query",
+        "description": "Only results whose primary release date is on or before this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17336,6 +17371,7 @@
       "primary_release_year": {
         "name": "primary_release_year",
         "in": "query",
+        "description": "Only results whose primary release is in this year.",
         "schema": {
           "type": "integer",
           "format": "int32"
@@ -17344,6 +17380,7 @@
       "primary_release_year2": {
         "name": "primary_release_year",
         "in": "query",
+        "description": "Only results whose primary release is in this year.",
         "schema": {
           "type": "string"
         }
@@ -17351,6 +17388,7 @@
       "query": {
         "name": "query",
         "in": "query",
+        "description": "The text to search for.",
         "required": true,
         "schema": {
           "type": "string",
@@ -17360,6 +17398,7 @@
       "region": {
         "name": "region",
         "in": "query",
+        "description": "The region, as an ISO 3166-1 code.",
         "schema": {
           "type": "string"
         }
@@ -17375,6 +17414,7 @@
       "release_date.gte": {
         "name": "release_date.gte",
         "in": "query",
+        "description": "Only results whose release date is on or after this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17383,6 +17423,7 @@
       "release_date.lte": {
         "name": "release_date.lte",
         "in": "query",
+        "description": "Only results whose release date is on or before this date.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17391,6 +17432,7 @@
       "review_id": {
         "name": "review_id",
         "in": "path",
+        "description": "The ID of the review.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17399,6 +17441,7 @@
       "screened_theatrically": {
         "name": "screened_theatrically",
         "in": "query",
+        "description": "Filters TV shows by whether they were screened theatrically.",
         "schema": {
           "type": "boolean"
         }
@@ -17406,6 +17449,7 @@
       "season_id": {
         "name": "season_id",
         "in": "path",
+        "description": "The ID of the season.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/SeasonID"
@@ -17414,6 +17458,7 @@
       "season_number": {
         "name": "season_number",
         "in": "path",
+        "description": "The number of the season within the TV show.",
         "required": true,
         "schema": {
           "type": "integer",
@@ -17423,6 +17468,7 @@
       "series_id": {
         "name": "series_id",
         "in": "path",
+        "description": "The ID of the show (series, TV show).",
         "required": true,
         "schema": {
           "description": "The ID of the show (series, TV show).",
@@ -17432,6 +17478,7 @@
       "session_id": {
         "name": "session_id",
         "in": "query",
+        "description": "The ID of the user's session.",
         "schema": {
           "type": "string"
         }
@@ -17439,6 +17486,7 @@
       "session_id12": {
         "name": "session_id",
         "in": "query",
+        "description": "The ID of the user's session.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17447,6 +17495,7 @@
       "sort_by": {
         "name": "sort_by",
         "in": "query",
+        "description": "The order to sort the results in.",
         "schema": {
           "$ref": "#/components/schemas/SortBy"
         }
@@ -17454,6 +17503,7 @@
       "sort_by8": {
         "name": "sort_by",
         "in": "query",
+        "description": "The order to sort the results in.",
         "schema": {
           "$ref": "#/components/schemas/SortBy8"
         }
@@ -17461,6 +17511,7 @@
       "sort_by9": {
         "name": "sort_by",
         "in": "query",
+        "description": "The order to sort the results in.",
         "schema": {
           "$ref": "#/components/schemas/SortBy9"
         }
@@ -17468,6 +17519,7 @@
       "start_date": {
         "name": "start_date",
         "in": "query",
+        "description": "The start of the date range to list changes in.",
         "schema": {
           "type": "string",
           "format": "date"
@@ -17476,6 +17528,7 @@
       "time_window": {
         "name": "time_window",
         "in": "path",
+        "description": "The time window to rank trending items over: a day or a week.",
         "required": true,
         "schema": {
           "$ref": "#/components/schemas/TimeWindow"
@@ -17484,6 +17537,7 @@
       "timezone": {
         "name": "timezone",
         "in": "query",
+        "description": "The time zone the air dates are taken in.",
         "schema": {
           "type": "string"
         }
@@ -17491,6 +17545,7 @@
       "tv_episode_group_id": {
         "name": "tv_episode_group_id",
         "in": "path",
+        "description": "The ID of the TV episode group.",
         "required": true,
         "schema": {
           "type": "string"
@@ -17499,6 +17554,7 @@
       "vote_average.gte": {
         "name": "vote_average.gte",
         "in": "query",
+        "description": "Only results whose average vote is at least this.",
         "schema": {
           "type": "number",
           "format": "float"
@@ -17507,6 +17563,7 @@
       "vote_average.lte": {
         "name": "vote_average.lte",
         "in": "query",
+        "description": "Only results whose average vote is at most this.",
         "schema": {
           "type": "number",
           "format": "float"
@@ -17515,6 +17572,7 @@
       "vote_count.gte": {
         "name": "vote_count.gte",
         "in": "query",
+        "description": "Only results with at least this many votes.",
         "schema": {
           "type": "number",
           "format": "float"
@@ -17523,6 +17581,7 @@
       "vote_count.lte": {
         "name": "vote_count.lte",
         "in": "query",
+        "description": "Only results with at most this many votes.",
         "schema": {
           "type": "number",
           "format": "float"
@@ -17539,6 +17598,7 @@
       "watch_region3": {
         "name": "watch_region",
         "in": "query",
+        "description": "The region to list the providers for, as an ISO 3166-1 code.",
         "schema": {
           "type": "string"
         }
@@ -17586,6 +17646,7 @@
       "with_networks": {
         "name": "with_networks",
         "in": "query",
+        "description": "Only TV shows from the network with this ID.",
         "schema": {
           "type": "integer",
           "format": "int32"
@@ -17594,6 +17655,7 @@
       "with_origin_country": {
         "name": "with_origin_country",
         "in": "query",
+        "description": "Only results from this country of origin, as an ISO 3166-1 code.",
         "schema": {
           "type": "string"
         }
@@ -17601,6 +17663,7 @@
       "with_original_language": {
         "name": "with_original_language",
         "in": "query",
+        "description": "Only results in this original language, as an ISO 639-1 code.",
         "schema": {
           "type": "string"
         }
@@ -17625,6 +17688,7 @@
       "with_runtime.gte": {
         "name": "with_runtime.gte",
         "in": "query",
+        "description": "Only results whose runtime is at least this many minutes.",
         "schema": {
           "type": "integer",
           "format": "int32"
@@ -17633,6 +17697,7 @@
       "with_runtime.lte": {
         "name": "with_runtime.lte",
         "in": "query",
+        "description": "Only results whose runtime is at most this many minutes.",
         "schema": {
           "type": "integer",
           "format": "int32"
@@ -17673,6 +17738,7 @@
       "without_companies": {
         "name": "without_companies",
         "in": "query",
+        "description": "IDs of companies whose results to leave out.",
         "schema": {
           "type": "string"
         }
@@ -17680,6 +17746,7 @@
       "without_genres": {
         "name": "without_genres",
         "in": "query",
+        "description": "IDs of genres whose results to leave out.",
         "schema": {
           "type": "string"
         }
@@ -17687,6 +17754,7 @@
       "without_keywords": {
         "name": "without_keywords",
         "in": "query",
+        "description": "IDs of keywords whose results to leave out.",
         "schema": {
           "type": "string"
         }
@@ -17694,6 +17762,7 @@
       "without_watch_providers": {
         "name": "without_watch_providers",
         "in": "query",
+        "description": "IDs of watch providers whose results to leave out.",
         "schema": {
           "type": "string"
         }
@@ -17701,6 +17770,7 @@
       "year": {
         "name": "year",
         "in": "query",
+        "description": "Only results from this year.",
         "schema": {
           "type": "integer"
         }
@@ -17714,7 +17784,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "media_type": "movie",
                   "media_id": 550,
@@ -17732,7 +17802,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "media_type": "movie",
                   "media_id": 11,
@@ -17750,7 +17820,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "request_token": "6bc047b88f669d1fb86574f06381005d93d3517a"
                 }
@@ -17766,7 +17836,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "username": "johnny_appleseed",
                   "password": "test123",
@@ -17784,7 +17854,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "access_token": "eyK0eXAiOiJAV1QiLCJhbGciOiUIUzI1NiJ9.eyJhdWQiOiI0Ozc2YzA1ZTg4YTY1Yzk0MjFjZDI1NmBiYzRiNGE0NyIsInN1YiI6IjRiYzg4OTJhMDE3YTNjMGY5MjAwMDAwMiIsInNjb3BlayI6WyJhcGlfcmVhZCJdLCL2ZXJzaW9uIjoxfQ.Bn660W0Vi-_AI5HvwIEqtc2s5mAXDknBnTrUREZYH7A"
                 }
@@ -17800,7 +17870,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "session_id": "2629f70fb498edc263a0adb99118ac41f0053e8c"
                 }
@@ -17816,7 +17886,7 @@
               "$ref": "#/components/schemas/ListAddMovie"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "media_id": 18
                 }
@@ -17832,7 +17902,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "name": "This is my awesome test list.",
                   "description": "Just an awesome list.",
@@ -17850,7 +17920,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "media_id": 18
                 }
@@ -17866,7 +17936,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "value": 8.5
                 }
@@ -17882,7 +17952,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "value": 8.5
                 }
@@ -17898,7 +17968,7 @@
               "$ref": "#/components/schemas/ListCreate"
             },
             "examples": {
-              "Request Example": {
+              "request": {
                 "value": {
                   "value": 8.5
                 }
