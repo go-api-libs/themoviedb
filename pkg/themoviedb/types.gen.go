@@ -1631,12 +1631,13 @@ const (
 	DepartmentCamera        Department = "Camera"
 	DepartmentSound         Department = "Sound"
 	DepartmentVisualEffects Department = "Visual Effects"
+	DepartmentLighting      Department = "Lighting"
 )
 
 // Valid indicates whether the value is a known member of the Department enum.
 func (e Department) Valid() bool {
 	switch e {
-	case DepartmentActing, DepartmentArt, DepartmentCrew, DepartmentDirecting, DepartmentProduction, DepartmentWriting, DepartmentCostumeMakeUp, DepartmentEditing, DepartmentCamera, DepartmentSound, DepartmentVisualEffects:
+	case DepartmentActing, DepartmentArt, DepartmentCrew, DepartmentDirecting, DepartmentProduction, DepartmentWriting, DepartmentCostumeMakeUp, DepartmentEditing, DepartmentCamera, DepartmentSound, DepartmentVisualEffects, DepartmentLighting:
 		return true
 	default:
 		return false
@@ -1774,14 +1775,15 @@ func (v *EpisodeMetadata) unknownEnum() bool {
 type EpisodeType string
 
 const (
-	EpisodeTypeStandard EpisodeType = "standard"
-	EpisodeTypeFinale   EpisodeType = "finale"
+	EpisodeTypeStandard  EpisodeType = "standard"
+	EpisodeTypeFinale    EpisodeType = "finale"
+	EpisodeTypeMidSeason EpisodeType = "mid_season"
 )
 
 // Valid indicates whether the value is a known member of the EpisodeType enum.
 func (e EpisodeType) Valid() bool {
 	switch e {
-	case EpisodeTypeStandard, EpisodeTypeFinale:
+	case EpisodeTypeStandard, EpisodeTypeFinale, EpisodeTypeMidSeason:
 		return true
 	default:
 		return false
@@ -2000,30 +2002,93 @@ type Images []Image
 type Job string
 
 const (
-	JobActor                 Job = "Actor"
-	JobProducer              Job = "Producer"
-	JobDirector              Job = "Director"
-	JobExecutiveProducer     Job = "Executive Producer"
-	JobProductionDesign      Job = "Production Design"
-	JobThanks                Job = "Thanks"
-	JobWriter                Job = "Writer"
-	JobCostumeDesign         Job = "Costume Design"
-	JobEditor                Job = "Editor"
-	JobDirectorOfPhotography Job = "Director of Photography"
-	JobSetDecoration         Job = "Set Decoration"
-	JobCoProducer            Job = "Co-Producer"
-	JobOriginalMusicComposer Job = "Original Music Composer"
-	JobStunts                Job = "Stunts"
-	JobAdditionalCasting     Job = "Additional Casting"
-	JobLineProducer          Job = "Line Producer"
-	JobDigitalCompositor     Job = "Digital Compositor"
-	JobSongs                 Job = "Songs"
+	JobActor                    Job = "Actor"
+	JobProducer                 Job = "Producer"
+	JobDirector                 Job = "Director"
+	JobExecutiveProducer        Job = "Executive Producer"
+	JobProductionDesign         Job = "Production Design"
+	JobThanks                   Job = "Thanks"
+	JobWriter                   Job = "Writer"
+	JobCostumeDesign            Job = "Costume Design"
+	JobEditor                   Job = "Editor"
+	JobDirectorOfPhotography    Job = "Director of Photography"
+	JobSetDecoration            Job = "Set Decoration"
+	JobCoProducer               Job = "Co-Producer"
+	JobOriginalMusicComposer    Job = "Original Music Composer"
+	JobStunts                   Job = "Stunts"
+	JobAdditionalCasting        Job = "Additional Casting"
+	JobLineProducer             Job = "Line Producer"
+	JobDigitalCompositor        Job = "Digital Compositor"
+	JobSongs                    Job = "Songs"
+	JobProductionDesigner       Job = "Production Designer"
+	JobTeleplay                 Job = "Teleplay"
+	JobStory                    Job = "Story"
+	JobProps                    Job = "Props"
+	JobVisualEffectsProducer    Job = "Visual Effects Producer"
+	JobCastingAssistant         Job = "Casting Assistant"
+	JobSoundMixer               Job = "Sound Mixer"
+	JobPictureCarCoordinator    Job = "Picture Car Coordinator"
+	JobAssistantSetDecoration   Job = "Assistant Set Decoration"
+	JobStuntCoordinator         Job = "Stunt Coordinator"
+	JobFirstAssistantDirector   Job = "First Assistant Director"
+	JobBoomOperator             Job = "Boom Operator"
+	JobFloorRunner              Job = "Floor Runner"
+	JobDraughtsman              Job = "Draughtsman"
+	JobOriginalStory            Job = "Original Story"
+	JobFoleyArtist              Job = "Foley Artist"
+	JobCgSupervisor             Job = "CG Supervisor"
+	JobSoundEffects             Job = "Sound Effects"
+	JobVisualEffectsArtist      Job = "Visual Effects Artist"
+	JobSecondAssistantDirector  Job = "Second Assistant Director"
+	JobHairSupervisor           Job = "Hair Supervisor"
+	JobHairstylist              Job = "Hairstylist"
+	JobPropertyBuyer            Job = "Property Buyer"
+	JobConstructionManager      Job = "Construction Manager"
+	JobMakeupSupervisor         Job = "Makeup Supervisor"
+	JobArtDirection             Job = "Art Direction"
+	JobSetDresser               Job = "Set Dresser"
+	JobGaffer                   Job = "Gaffer"
+	JobSpecialEffectsTechnician Job = "Special Effects Technician"
+	JobAssistantHairstylist     Job = "Assistant Hairstylist"
+	JobSoundEffectsEditor       Job = "Sound Effects Editor"
+	JobCameraOperator           Job = "Camera Operator"
+	JobFocusPuller              Job = "Focus Puller"
+	JobAssistantMakeupArtist    Job = "Assistant Makeup Artist"
+	JobMakeupTrainee            Job = "Makeup Trainee"
+	JobPostProductionSupervisor Job = "Post Production Supervisor"
+	JobVisualEffectsSupervisor  Job = "Visual Effects Supervisor"
+	JobPropertyMaster           Job = "Property Master"
+	JobSoundReRecordingMixer    Job = "Sound Re-Recording Mixer"
+	JobCasting                  Job = "Casting"
+	JobMakeupArtist             Job = "Makeup Artist"
+	JobConstructionCoordinator  Job = "Construction Coordinator"
+	JobCostumeSupervisor        Job = "Costume Supervisor"
+	JobLocationScout            Job = "Location Scout"
+	JobAssistantArtDirector     Job = "Assistant Art Director"
+	JobBestBoyElectrician       Job = "Best Boy Electrician"
+	JobCameraTrainee            Job = "Camera Trainee"
+	JobClapperLoader            Job = "Clapper Loader"
+	JobCostumeAssistant         Job = "Costume Assistant"
+	JobCostumeStandby           Job = "Costume Standby"
+	JobDigitalImagingTechnician Job = "Digital Imaging Technician"
+	JobDressingProp             Job = "Dressing Prop"
+	JobElectrician              Job = "Electrician"
+	JobGrip                     Job = "Grip"
+	JobHairDesigner             Job = "Hair Designer"
+	JobKeyGrip                  Job = "Key Grip"
+	JobMakeupDesigner           Job = "Makeup Designer"
+	JobProductionManager        Job = "Production Manager"
+	JobScriptSupervisor         Job = "Script Supervisor"
+	JobSoundRecordist           Job = "Sound Recordist"
+	JobStandbyPropertyMaster    Job = "Standby Property Master"
+	JobSupervisingArtDirector   Job = "Supervising Art Director"
+	JobThirdAssistantDirector   Job = "Third Assistant Director"
 )
 
 // Valid indicates whether the value is a known member of the Job enum.
 func (e Job) Valid() bool {
 	switch e {
-	case JobActor, JobProducer, JobDirector, JobExecutiveProducer, JobProductionDesign, JobThanks, JobWriter, JobCostumeDesign, JobEditor, JobDirectorOfPhotography, JobSetDecoration, JobCoProducer, JobOriginalMusicComposer, JobStunts, JobAdditionalCasting, JobLineProducer, JobDigitalCompositor, JobSongs:
+	case JobActor, JobProducer, JobDirector, JobExecutiveProducer, JobProductionDesign, JobThanks, JobWriter, JobCostumeDesign, JobEditor, JobDirectorOfPhotography, JobSetDecoration, JobCoProducer, JobOriginalMusicComposer, JobStunts, JobAdditionalCasting, JobLineProducer, JobDigitalCompositor, JobSongs, JobProductionDesigner, JobTeleplay, JobStory, JobProps, JobVisualEffectsProducer, JobCastingAssistant, JobSoundMixer, JobPictureCarCoordinator, JobAssistantSetDecoration, JobStuntCoordinator, JobFirstAssistantDirector, JobBoomOperator, JobFloorRunner, JobDraughtsman, JobOriginalStory, JobFoleyArtist, JobCgSupervisor, JobSoundEffects, JobVisualEffectsArtist, JobSecondAssistantDirector, JobHairSupervisor, JobHairstylist, JobPropertyBuyer, JobConstructionManager, JobMakeupSupervisor, JobArtDirection, JobSetDresser, JobGaffer, JobSpecialEffectsTechnician, JobAssistantHairstylist, JobSoundEffectsEditor, JobCameraOperator, JobFocusPuller, JobAssistantMakeupArtist, JobMakeupTrainee, JobPostProductionSupervisor, JobVisualEffectsSupervisor, JobPropertyMaster, JobSoundReRecordingMixer, JobCasting, JobMakeupArtist, JobConstructionCoordinator, JobCostumeSupervisor, JobLocationScout, JobAssistantArtDirector, JobBestBoyElectrician, JobCameraTrainee, JobClapperLoader, JobCostumeAssistant, JobCostumeStandby, JobDigitalImagingTechnician, JobDressingProp, JobElectrician, JobGrip, JobHairDesigner, JobKeyGrip, JobMakeupDesigner, JobProductionManager, JobScriptSupervisor, JobSoundRecordist, JobStandbyPropertyMaster, JobSupervisingArtDirector, JobThirdAssistantDirector:
 		return true
 	default:
 		return false
@@ -3446,7 +3511,7 @@ type ShowDetails struct {
 	Languages           []string   `json:"languages"`
 	LastAirDate         civil.Date `json:"last_air_date"`
 	LastEpisodeToAir    Episode    `json:"last_episode_to_air"`
-	NextEpisodeToAir    struct{}   `json:"next_episode_to_air,omitzero"`
+	NextEpisodeToAir    Episode    `json:"next_episode_to_air,omitzero"`
 	Networks            Companies  `json:"networks"`
 	NumberOfEpisodes    int        `json:"number_of_episodes"`
 	NumberOfSeasons     int        `json:"number_of_seasons"`
@@ -3463,7 +3528,8 @@ type ShowDetails struct {
 // records.
 func (v *ShowDetails) unknownEnum() bool {
 	return v.CreatedBy.unknownEnum() ||
-		v.LastEpisodeToAir.unknownEnum()
+		v.LastEpisodeToAir.unknownEnum() ||
+		v.NextEpisodeToAir.unknownEnum()
 }
 
 // ShowEpisodeDetails defines a model

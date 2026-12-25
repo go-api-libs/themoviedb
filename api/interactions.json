@@ -5944,5 +5944,1134 @@
 				"vote_average": 6.5
 			}
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/91239",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"adult": false,
+				"backdrop_path": "/6umsRLI7t0ydFwCl0JNEIO0q2LH.jpg",
+				"created_by": [
+					{
+						"id": 1224075,
+						"credit_id": "5d2f3fc7caab6d5d98984285",
+						"name": "Chris Van Dusen",
+						"original_name": "Chris Van Dusen",
+						"gender": 2,
+						"profile_path": "/sm5KrdRKGZdPbTbQsz3GHTlDut1.jpg"
+					}
+				],
+				"episode_run_time": [],
+				"first_air_date": "2020-12-25",
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					}
+				],
+				"homepage": "https://www.netflix.com/title/80232398",
+				"id": 91239,
+				"in_production": true,
+				"languages": [
+					"cs"
+				],
+				"last_air_date": "2026-02-26",
+				"last_episode_to_air": {
+					"id": 6599350,
+					"name": "Dance in the Country",
+					"overview": "With Sophie in peril and the entire family's reputation at stake, the Bridgertons must rely on the ton's most powerful currency: scandal.",
+					"vote_average": 6.3,
+					"vote_count": 24,
+					"air_date": "2026-02-26",
+					"episode_number": 8,
+					"episode_type": "finale",
+					"production_code": "",
+					"runtime": 71,
+					"season_number": 4,
+					"show_id": 91239,
+					"still_path": "/izkPxH9s0WeKoG8q97JcFwbudxc.jpg"
+				},
+				"name": "Bridgerton",
+				"next_episode_to_air": {
+					"id": 8330515,
+					"name": "Episode 1",
+					"overview": "",
+					"vote_average": 0.0,
+					"vote_count": 0,
+					"air_date": "2027-05-13",
+					"episode_number": 1,
+					"episode_type": "standard",
+					"production_code": "",
+					"runtime": null,
+					"season_number": 5,
+					"show_id": 91239,
+					"still_path": null
+				},
+				"networks": [
+					{
+						"id": 213,
+						"logo_path": "/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+						"name": "Netflix",
+						"origin_country": ""
+					}
+				],
+				"number_of_episodes": 40,
+				"number_of_seasons": 5,
+				"origin_country": [
+					"US"
+				],
+				"original_language": "en",
+				"original_name": "Bridgerton",
+				"overview": "Wealth, lust, and betrayal set in the backdrop of Regency era England, seen through the eyes of the powerful Bridgerton family.",
+				"popularity": 38.5752,
+				"poster_path": "/uXTg565ahu9RwonCX1V2Hex1NU6.jpg",
+				"production_companies": [
+					{
+						"id": 34209,
+						"logo_path": "/rYt8Q3nYxyE4YBLmVojvoKvIROv.png",
+						"name": "shondaland",
+						"origin_country": "US"
+					},
+					{
+						"id": 292831,
+						"logo_path": null,
+						"name": "CVD Productions",
+						"origin_country": "US"
+					}
+				],
+				"production_countries": [
+					{
+						"iso_3166_1": "US",
+						"name": "United States"
+					}
+				],
+				"seasons": [
+					{
+						"air_date": "2020-12-25",
+						"episode_count": 8,
+						"id": 127918,
+						"name": "Season 1",
+						"overview": "The eight close-knit siblings of the Bridgerton family look for love and happiness in London high society.",
+						"poster_path": "/qaewZKBKmXjb4ZfFBb1LCug6BE8.jpg",
+						"season_number": 1,
+						"vote_average": 6.6
+					},
+					{
+						"air_date": "2022-03-25",
+						"episode_count": 8,
+						"id": 177923,
+						"name": "Season 2",
+						"overview": "Duty, desire and scandal collide when Viscount Anthony Bridgerton decides to marry, only to meet his match in his intended bride's headstrong big sister.",
+						"poster_path": "/luoKpgVwi1E5nQsi7W0UuKHu2Rq.jpg",
+						"season_number": 2,
+						"vote_average": 6.6
+					},
+					{
+						"air_date": "2024-05-16",
+						"episode_count": 8,
+						"id": 301726,
+						"name": "Season 3",
+						"overview": "As a new crop of debutantes yearns to become the brightest of the ball, a wallflower with a double life finds her light amid secrets and surprises.",
+						"poster_path": "/zCEm0xrRMa5fLCQ9d0nvcw6tvcr.jpg",
+						"season_number": 3,
+						"vote_average": 6.7
+					},
+					{
+						"air_date": "2026-01-29",
+						"episode_count": 8,
+						"id": 403308,
+						"name": "Season 4",
+						"overview": "Despite his elder and younger brothers both being happily married, Benedict is loath to settle down — until he meets a captivating Lady in Silver at his mother’s masquerade ball.",
+						"poster_path": "/5dGN6F99kMSRzWVTQRAvTlK48Zu.jpg",
+						"season_number": 4,
+						"vote_average": 6.1
+					},
+					{
+						"air_date": "2027-05-13",
+						"episode_count": 8,
+						"id": 506871,
+						"name": "Season 5",
+						"overview": "",
+						"poster_path": "/eelOcJwsTW0NYRGfhB9X5dePYOB.jpg",
+						"season_number": 5,
+						"vote_average": 0.0
+					}
+				],
+				"softcore": false,
+				"spoken_languages": [
+					{
+						"english_name": "Czech",
+						"iso_639_1": "cs",
+						"name": "čeština"
+					}
+				],
+				"status": "Returning Series",
+				"tagline": "Even a wallflower can bloom.",
+				"type": "Scripted",
+				"vote_average": 8.0,
+				"vote_count": 3482
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/42009/season/1",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 51964,
+				"_id": "52595fb3760ee346619586ed",
+				"air_date": "2011-12-04",
+				"episodes": [
+					{
+						"air_date": "2011-12-04",
+						"episode_number": 1,
+						"episode_type": "standard",
+						"id": 877838,
+						"name": "The National Anthem",
+						"overview": "Prime Minister Michael Callow faces a shocking dilemma when Princess Susannah, a much-loved member of the Royal Family, is kidnapped.",
+						"production_code": null,
+						"runtime": 45,
+						"season_number": 1,
+						"show_id": 42009,
+						"still_path": "/9w27Lgeq8KVxhz4ysygT6ranxf1.jpg",
+						"vote_average": 7.412,
+						"vote_count": 579,
+						"crew": [
+							{
+								"job": "Production Designer",
+								"department": "Art",
+								"credit_id": "5cf7825292514146dcbaa327",
+								"adult": false,
+								"gender": 0,
+								"id": 59531,
+								"known_for_department": "Art",
+								"name": "Robyn Paiba",
+								"original_name": "Robyn Paiba",
+								"popularity": 0.1599,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					}
+				],
+				"name": "Season 1",
+				"networks": [
+					{
+						"id": 26,
+						"logo_path": "/7Ai64ZDaVbGDtm7f0QSZAKohjk4.png",
+						"name": "Channel 4",
+						"origin_country": "GB"
+					}
+				],
+				"overview": "Season one of this sci-fi anthology series imagines realities in which people are forced to power their own existence, receive memory implants and more.",
+				"poster_path": "/eE7fAb7qoheUageST2PBdpoZ3D1.jpg",
+				"season_number": 1,
+				"vote_average": 7.7
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/42009/season/3",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 63871,
+				"_id": "5494b3779251412c4e000de5",
+				"air_date": "2016-10-21",
+				"episodes": [
+					{
+						"air_date": "2016-10-21",
+						"episode_number": 1,
+						"episode_type": "standard",
+						"id": 1226006,
+						"name": "Nosedive",
+						"overview": "A woman desperate to boost her social media score hits the jackpot when she's invited to a swanky wedding. But the trip doesn't go as planned.",
+						"production_code": null,
+						"runtime": 64,
+						"season_number": 3,
+						"show_id": 42009,
+						"still_path": "/dmEDQliQbapSOcbdu0c2KtmIVna.jpg",
+						"vote_average": 7.9,
+						"vote_count": 485,
+						"crew": [
+							{
+								"job": "Teleplay",
+								"department": "Writing",
+								"credit_id": "58868766c3a36843c8006544",
+								"adult": false,
+								"gender": 2,
+								"id": 1226308,
+								"known_for_department": "Writing",
+								"name": "Michael Schur",
+								"original_name": "Michael Schur",
+								"popularity": 1.2867,
+								"profile_path": "/vL9VSJEor1AEVwcAeKYnvnZdXMF.jpg"
+							},
+							{
+								"job": "Story",
+								"department": "Writing",
+								"credit_id": "5886878e925141125e0045a3",
+								"adult": false,
+								"gender": 2,
+								"id": 211845,
+								"known_for_department": "Writing",
+								"name": "Charlie Brooker",
+								"original_name": "Charlie Brooker",
+								"popularity": 1.3255,
+								"profile_path": "/dmdLd5I4cnpCZzoITm26NOwu6Rn.jpg"
+							},
+							{
+								"job": "Props",
+								"department": "Art",
+								"credit_id": "6842707efc9853a6381b03c7",
+								"adult": false,
+								"gender": 2,
+								"id": 2879303,
+								"known_for_department": "Acting",
+								"name": "Arthur Falko",
+								"original_name": "Arthur Falko",
+								"popularity": 0.234,
+								"profile_path": "/lK3jf4ede5AV72StK6ByjMHyZCe.jpg"
+							},
+							{
+								"job": "Visual Effects Producer",
+								"department": "Visual Effects",
+								"credit_id": "6a80db38acadfe41ce63b696",
+								"adult": false,
+								"gender": 2,
+								"id": 2203251,
+								"known_for_department": "Production",
+								"name": "Russell McLean",
+								"original_name": "Russell McLean",
+								"popularity": 0.1382,
+								"profile_path": null
+							},
+							{
+								"job": "Casting Assistant",
+								"department": "Production",
+								"credit_id": "6abd7075b847ac90c643d97a",
+								"adult": false,
+								"gender": 2,
+								"id": 3630941,
+								"known_for_department": "Production",
+								"name": "Satchel Buck Jones",
+								"original_name": "Satchel Buck Jones",
+								"popularity": 0.109,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2016-10-21",
+						"episode_number": 2,
+						"episode_type": "standard",
+						"id": 1226007,
+						"name": "Playtest",
+						"overview": "An American traveler short on cash signs up to test a revolutionary new gaming system, only to discover the thrills are a little too real.",
+						"production_code": null,
+						"runtime": 58,
+						"season_number": 3,
+						"show_id": 42009,
+						"still_path": "/v0zfbxuUnQ4YQ3hkRq7EvFsEKQN.jpg",
+						"vote_average": 7.6,
+						"vote_count": 448,
+						"crew": [
+							{
+								"job": "Sound Mixer",
+								"department": "Sound",
+								"credit_id": "67d4c60a577665ace5f149ab",
+								"adult": false,
+								"gender": 2,
+								"id": 3314572,
+								"known_for_department": "Sound",
+								"name": "David Bowtle-McMillan",
+								"original_name": "David Bowtle-McMillan",
+								"popularity": 0.214,
+								"profile_path": null
+							},
+							{
+								"job": "Picture Car Coordinator",
+								"department": "Crew",
+								"credit_id": "68c9f5640456f0a6821f049b",
+								"adult": false,
+								"gender": 0,
+								"id": 3399553,
+								"known_for_department": "Crew",
+								"name": "Jon Moore",
+								"original_name": "Jon Moore",
+								"popularity": 0.2284,
+								"profile_path": null
+							},
+							{
+								"job": "Assistant Set Decoration",
+								"department": "Art",
+								"credit_id": "699ee8bae580ec3344e85f6f",
+								"adult": false,
+								"gender": 1,
+								"id": 2251535,
+								"known_for_department": "Art",
+								"name": "Ellie Shanks",
+								"original_name": "Ellie Shanks",
+								"popularity": 0.1139,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2016-10-21",
+						"episode_number": 3,
+						"episode_type": "standard",
+						"id": 1226008,
+						"name": "Shut Up and Dance",
+						"overview": "After a virus infects his laptop, a teen faces a daunting choice: carry out orders delivered by text message, or risk having intimate secrets exposed.",
+						"production_code": null,
+						"runtime": 53,
+						"season_number": 3,
+						"show_id": 42009,
+						"still_path": "/MU0lsD08pcuwaYMGOQMFGFWJGg.jpg",
+						"vote_average": 7.9,
+						"vote_count": 430,
+						"crew": [
+							{
+								"job": "Stunt Coordinator",
+								"department": "Crew",
+								"credit_id": "64ff22746a222700aba81aaf",
+								"adult": false,
+								"gender": 2,
+								"id": 40722,
+								"known_for_department": "Crew",
+								"name": "James O'Donnell",
+								"original_name": "James O'Donnell",
+								"popularity": 0.2162,
+								"profile_path": "/6Hg9o41zQAA3e0iJkHBbVst40ZF.jpg"
+							},
+							{
+								"job": "First Assistant Director",
+								"department": "Directing",
+								"credit_id": "64ff2514ffc9de0edf6039fd",
+								"adult": false,
+								"gender": 2,
+								"id": 1485860,
+								"known_for_department": "Directing",
+								"name": "Jim Imber",
+								"original_name": "Jim Imber",
+								"popularity": 0.0814,
+								"profile_path": null
+							},
+							{
+								"job": "Boom Operator",
+								"department": "Sound",
+								"credit_id": "6777e68a15521f83d966951d",
+								"adult": false,
+								"gender": 1,
+								"id": 3736122,
+								"known_for_department": "Sound",
+								"name": "Jen Annor",
+								"original_name": "Jen Annor",
+								"popularity": 0.2657,
+								"profile_path": null
+							},
+							{
+								"job": "Floor Runner",
+								"department": "Crew",
+								"credit_id": "67f828a631775276d6d9b8ed",
+								"adult": false,
+								"gender": 1,
+								"id": 3155195,
+								"known_for_department": "Directing",
+								"name": "Sophie Kenny",
+								"original_name": "Sophie Kenny",
+								"popularity": 0.2645,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2016-10-21",
+						"episode_number": 6,
+						"episode_type": "finale",
+						"id": 1226011,
+						"name": "Hated in the Nation",
+						"overview": "The death of a journalist at the center of a social media firestorm leads a veteran detective and her tech-savvy apprentice to a chilling discovery.",
+						"production_code": null,
+						"runtime": 90,
+						"season_number": 3,
+						"show_id": 42009,
+						"still_path": "/sBrdKKIMwdiFj5Xx8NRzLxqfVkX.jpg",
+						"vote_average": 8.013,
+						"vote_count": 383,
+						"crew": [
+							{
+								"job": "Draughtsman",
+								"department": "Art",
+								"credit_id": "69a97196ac9b62d9a132a064",
+								"adult": false,
+								"gender": 0,
+								"id": 2107263,
+								"known_for_department": "Art",
+								"name": "Diego De Lajonquiere",
+								"original_name": "Diego De Lajonquiere",
+								"popularity": 0.1678,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					}
+				],
+				"name": "Season 3",
+				"networks": [
+					{
+						"id": 213,
+						"logo_path": "/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+						"name": "Netflix",
+						"origin_country": ""
+					}
+				],
+				"overview": "Lovers meet in a surreal paradise, a young man is tormented by strange texts, and a social app wields disturbing power in these high-tech tales.",
+				"poster_path": "/3mKYrlZpFbpFu7CaVxoleO68MFG.jpg",
+				"season_number": 3,
+				"vote_average": 7.7
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/42009/season/2",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 51965,
+				"_id": "52595fb3760ee34661958701",
+				"air_date": "2013-02-11",
+				"episodes": [
+					{
+						"air_date": "2013-02-25",
+						"episode_number": 3,
+						"episode_type": "mid_season",
+						"id": 877839,
+						"name": "The Waldo Moment",
+						"overview": "A failed comedian who voices a popular cartoon bear named Waldo finds himself mixing in politics when TV executives want Waldo to run for office.",
+						"production_code": null,
+						"runtime": 44,
+						"season_number": 2,
+						"show_id": 42009,
+						"still_path": "/hSEwesgbIQWoMucQdc55c4qaAQM.jpg",
+						"vote_average": 6.378,
+						"vote_count": 393,
+						"crew": [
+							{
+								"job": "Original Story",
+								"department": "Writing",
+								"credit_id": "5a5a1eb9c3a368680200a956",
+								"adult": false,
+								"gender": 2,
+								"id": 117794,
+								"known_for_department": "Writing",
+								"name": "Chris Morris",
+								"original_name": "Chris Morris",
+								"popularity": 1.1024,
+								"profile_path": "/uwaXrxAgqDUF7qr43vOnwA6Aztl.jpg"
+							}
+						],
+						"guest_stars": []
+					}
+				],
+				"name": "Season 2",
+				"networks": [
+					{
+						"id": 26,
+						"logo_path": "/7Ai64ZDaVbGDtm7f0QSZAKohjk4.png",
+						"name": "Channel 4",
+						"origin_country": "GB"
+					}
+				],
+				"overview": "This anthology series' second season examines the dark stories of a social media addict, a woman who's part of a live \"life\" show, and more.",
+				"poster_path": "/2MSkpDTRgtDEi0anYpfCNUVVLtt.jpg",
+				"season_number": 2,
+				"vote_average": 7.5
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/42009/season/4",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 96276,
+				"_id": "5a295233c3a3680b9d106ee6",
+				"air_date": "2017-12-29",
+				"episodes": [
+					{
+						"air_date": "2017-12-29",
+						"episode_number": 1,
+						"episode_type": "standard",
+						"id": 1402684,
+						"name": "USS Callister",
+						"overview": "Capt. Robert Daly presides over his crew with wisdom and courage. But a new recruit will soon discover nothing on this spaceship is what it seems.",
+						"production_code": null,
+						"runtime": 77,
+						"season_number": 4,
+						"show_id": 42009,
+						"still_path": "/dagpqvCO48XDFCUe7I2SYCuXCA1.jpg",
+						"vote_average": 7.646,
+						"vote_count": 424,
+						"crew": [
+							{
+								"job": "Foley Artist",
+								"department": "Sound",
+								"credit_id": "66f0b1a77300a5ba213b6cad",
+								"adult": false,
+								"gender": 1,
+								"id": 117242,
+								"known_for_department": "Sound",
+								"name": "Ruth Sullivan",
+								"original_name": "Ruth Sullivan",
+								"popularity": 0.2226,
+								"profile_path": null
+							},
+							{
+								"job": "CG Supervisor",
+								"department": "Visual Effects",
+								"credit_id": "69b981d531d4322d8296032f",
+								"adult": false,
+								"gender": 2,
+								"id": 5456157,
+								"known_for_department": "Visual Effects",
+								"name": "Robert Harrington",
+								"original_name": "Robert Harrington",
+								"popularity": 0.2588,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2017-12-29",
+						"episode_number": 3,
+						"episode_type": "standard",
+						"id": 1402686,
+						"name": "Crocodile",
+						"overview": "Architect Mia scrambles to keep a dark secret under wraps, while insurance investigator Shazia harvests people's memories of a nearby accident scene.",
+						"production_code": null,
+						"runtime": 60,
+						"season_number": 4,
+						"show_id": 42009,
+						"still_path": "/mvNCd4qfwtdXeRHgvWHRRPUA1TF.jpg",
+						"vote_average": 6.926,
+						"vote_count": 345,
+						"crew": [
+							{
+								"job": "Sound Effects",
+								"department": "Sound",
+								"credit_id": "6206f33000508a0040a85bf8",
+								"adult": false,
+								"gender": 2,
+								"id": 1768342,
+								"known_for_department": "Sound",
+								"name": "Tim Harrison",
+								"original_name": "Tim Harrison",
+								"popularity": 0.088,
+								"profile_path": "/glrXysD720aYDbx07OjdyemFa3n.jpg"
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2017-12-29",
+						"episode_number": 6,
+						"episode_type": "finale",
+						"id": 1402689,
+						"name": "Black Museum",
+						"overview": "On a dusty stretch of highway, a traveler stumbles across a museum that boasts rare criminal artifacts -- and a disturbing main attraction.",
+						"production_code": "6113566",
+						"runtime": 70,
+						"season_number": 4,
+						"show_id": 42009,
+						"still_path": "/fOKwBPMBSm1B6zc3wkN4hCkbtsf.jpg",
+						"vote_average": 7.967,
+						"vote_count": 360,
+						"crew": [
+							{
+								"job": "Visual Effects Artist",
+								"department": "Visual Effects",
+								"credit_id": "6199f6339512e10088dda97e",
+								"adult": false,
+								"gender": 2,
+								"id": 2341028,
+								"known_for_department": "Visual Effects",
+								"name": "Grant White",
+								"original_name": "Grant White",
+								"popularity": 0.1457,
+								"profile_path": null
+							},
+							{
+								"job": "Second Assistant Director",
+								"department": "Directing",
+								"credit_id": "647f9bb0be6d8800ac4a287a",
+								"adult": false,
+								"gender": 0,
+								"id": 3655943,
+								"known_for_department": "Directing",
+								"name": "Angie Paul Risque",
+								"original_name": "Angie Paúl Risque",
+								"popularity": 0.3067,
+								"profile_path": null
+							},
+							{
+								"job": "Hair Supervisor",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1c6fefea7a00fd1aca6f",
+								"adult": false,
+								"gender": 1,
+								"id": 1720810,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Sally Rose Davidson",
+								"original_name": "Sally Rose Davidson",
+								"popularity": 0.0889,
+								"profile_path": null
+							},
+							{
+								"job": "Hairstylist",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1d57ffc9de0edf603626",
+								"adult": false,
+								"gender": 0,
+								"id": 3622444,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Pati Martí Donoghue",
+								"original_name": "Pati Martí Donoghue",
+								"popularity": 0.0959,
+								"profile_path": null
+							},
+							{
+								"job": "Property Buyer",
+								"department": "Art",
+								"credit_id": "64ff18caefea7a00c396176c",
+								"adult": false,
+								"gender": 0,
+								"id": 2319959,
+								"known_for_department": "Art",
+								"name": "Maggie Ogden",
+								"original_name": "Maggie Ogden",
+								"popularity": 0.0496,
+								"profile_path": null
+							},
+							{
+								"job": "Construction Manager",
+								"department": "Art",
+								"credit_id": "64ff19e7ffc9de0edf603458",
+								"adult": false,
+								"gender": 0,
+								"id": 4265579,
+								"known_for_department": "Art",
+								"name": "Philip Shaw",
+								"original_name": "Philip Shaw",
+								"popularity": 0.1033,
+								"profile_path": null
+							},
+							{
+								"job": "Makeup Supervisor",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1c75efea7a00aad6d883",
+								"adult": false,
+								"gender": 1,
+								"id": 1720810,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Sally Rose Davidson",
+								"original_name": "Sally Rose Davidson",
+								"popularity": 0.0889,
+								"profile_path": null
+							},
+							{
+								"job": "Art Direction",
+								"department": "Art",
+								"credit_id": "64ff1cbdefea7a00aad6d8cc",
+								"adult": false,
+								"gender": 1,
+								"id": 1376628,
+								"known_for_department": "Art",
+								"name": "Mani Martínez",
+								"original_name": "Mani Martínez",
+								"popularity": 0.116,
+								"profile_path": null
+							},
+							{
+								"job": "Set Dresser",
+								"department": "Art",
+								"credit_id": "64ff1d39eb14fa00ada5c7ac",
+								"adult": false,
+								"gender": 0,
+								"id": 4265600,
+								"known_for_department": "Art",
+								"name": "Neil Trepat",
+								"original_name": "Neil Trepat",
+								"popularity": 0.1407,
+								"profile_path": null
+							},
+							{
+								"job": "Gaffer",
+								"department": "Lighting",
+								"credit_id": "64ff1d99db4ed61032a6cf96",
+								"adult": false,
+								"gender": 0,
+								"id": 4265602,
+								"known_for_department": "Lighting",
+								"name": "William Spruytte",
+								"original_name": "William Spruytte",
+								"popularity": 0.0299,
+								"profile_path": null
+							},
+							{
+								"job": "Special Effects Technician",
+								"department": "Crew",
+								"credit_id": "64ff1a006a222700fd1f98ac",
+								"adult": false,
+								"gender": 2,
+								"id": 1620234,
+								"known_for_department": "Crew",
+								"name": "David Holt",
+								"original_name": "David Holt",
+								"popularity": 0.0586,
+								"profile_path": null
+							},
+							{
+								"job": "Assistant Hairstylist",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1c8b6a222700fd1f9a7a",
+								"adult": false,
+								"gender": 0,
+								"id": 2464008,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Holly Caddy",
+								"original_name": "Holly Caddy",
+								"popularity": 0.2797,
+								"profile_path": null
+							},
+							{
+								"job": "Sound Effects Editor",
+								"department": "Sound",
+								"credit_id": "64ff1ebbefea7a00e034b2ba",
+								"adult": false,
+								"gender": 0,
+								"id": 1408374,
+								"known_for_department": "Sound",
+								"name": "Dillon Bennett",
+								"original_name": "Dillon Bennett",
+								"popularity": 0.1784,
+								"profile_path": null
+							},
+							{
+								"job": "Camera Operator",
+								"department": "Camera",
+								"credit_id": "64ff1a1b6a222700e0f19d44",
+								"adult": false,
+								"gender": 0,
+								"id": 1922398,
+								"known_for_department": "Camera",
+								"name": "Danny Bishop",
+								"original_name": "Danny Bishop",
+								"popularity": 0.1262,
+								"profile_path": null
+							},
+							{
+								"job": "Focus Puller",
+								"department": "Camera",
+								"credit_id": "64ff1a36efea7a00c39618b3",
+								"adult": false,
+								"gender": 2,
+								"id": 2064623,
+								"known_for_department": "Camera",
+								"name": "Job Reineke",
+								"original_name": "Job Reineke",
+								"popularity": 0.0797,
+								"profile_path": null
+							},
+							{
+								"job": "Assistant Makeup Artist",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1c846a222700fd1f9a76",
+								"adult": false,
+								"gender": 0,
+								"id": 2464008,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Holly Caddy",
+								"original_name": "Holly Caddy",
+								"popularity": 0.2797,
+								"profile_path": null
+							},
+							{
+								"job": "Makeup Trainee",
+								"department": "Costume & Make-Up",
+								"credit_id": "64ff1ca0e0ca7f00cbea0253",
+								"adult": false,
+								"gender": 0,
+								"id": 1641559,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Bethany Lewis",
+								"original_name": "Bethany Lewis",
+								"popularity": 0.1952,
+								"profile_path": null
+							},
+							{
+								"job": "Post Production Supervisor",
+								"department": "Crew",
+								"credit_id": "64ff170be0ca7f012eb82ae2",
+								"adult": false,
+								"gender": 0,
+								"id": 1731944,
+								"known_for_department": "Crew",
+								"name": "Moira Brophy",
+								"original_name": "Moira Brophy",
+								"popularity": 0.1085,
+								"profile_path": null
+							},
+							{
+								"job": "Visual Effects Supervisor",
+								"department": "Visual Effects",
+								"credit_id": "64ff1e136a222700c3b563f3",
+								"adult": false,
+								"gender": 0,
+								"id": 1798498,
+								"known_for_department": "Visual Effects",
+								"name": "Duncan Malcolm",
+								"original_name": "Duncan Malcolm",
+								"popularity": 0.1809,
+								"profile_path": null
+							},
+							{
+								"job": "Property Master",
+								"department": "Art",
+								"credit_id": "64ff185cffc9de0ee00cc6ed",
+								"adult": false,
+								"gender": 0,
+								"id": 1456007,
+								"known_for_department": "Art",
+								"name": "Craig Cheeseman",
+								"original_name": "Craig Cheeseman",
+								"popularity": 0.207,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					}
+				],
+				"name": "Season 4",
+				"networks": [
+					{
+						"id": 213,
+						"logo_path": "/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+						"name": "Netflix",
+						"origin_country": ""
+					}
+				],
+				"overview": "A fantasy spins out of control, all-seeing devices expose dark secrets, and a woman flees a ruthless hunter in more tales of technology run wild.",
+				"poster_path": "/zvLZvFU6RhdIPEH4afbUa4rmYtW.jpg",
+				"season_number": 4,
+				"vote_average": 7.4
+			}
+		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/72796/season/2",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 96746,
+				"_id": "5a38fa8a0e0a264cbe1f6277",
+				"air_date": "2018-01-08",
+				"episodes": [
+					{
+						"air_date": "2018-01-08",
+						"episode_number": 1,
+						"episode_type": "standard",
+						"id": 1407387,
+						"name": "Episode 1",
+						"overview": "Tannbach, 1960. The Cold War claims its victims. In the west a child dies in a grenade incident, the east enforces collectivization by all means. Unrest is growing in the village.",
+						"production_code": "",
+						"runtime": 90,
+						"season_number": 2,
+						"show_id": 72796,
+						"still_path": "/a1QWRI0QgOjbFanjiwOmNEvf700.jpg",
+						"vote_average": 8.0,
+						"vote_count": 1,
+						"crew": [
+							{
+								"job": "Sound Re-Recording Mixer",
+								"department": "Sound",
+								"credit_id": "5cc0c5a6c3a3687f8f8ad55c",
+								"adult": false,
+								"gender": 2,
+								"id": 40482,
+								"known_for_department": "Sound",
+								"name": "Hubertus Rath",
+								"original_name": "Hubertus Rath",
+								"popularity": 0.2375,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					},
+					{
+						"air_date": "2018-01-11",
+						"episode_number": 3,
+						"episode_type": "finale",
+						"id": 1407389,
+						"name": "Episode 3",
+						"overview": "1968. The Prague Spring brings hope for a world without walls. But fear grows in the divided village of Tannbach. Those who believe in a new beginning will be bitterly disappointed.",
+						"production_code": "",
+						"runtime": 90,
+						"season_number": 2,
+						"show_id": 72796,
+						"still_path": "/4xCsFY2SDKuruhWwAqh4mbOIIRO.jpg",
+						"vote_average": 0.0,
+						"vote_count": 0,
+						"crew": [
+							{
+								"job": "Casting",
+								"department": "Production",
+								"credit_id": "5cc0c63c9251410671fd4797",
+								"adult": false,
+								"gender": 1,
+								"id": 1180345,
+								"known_for_department": "Production",
+								"name": "Miroslava Hyžíková",
+								"original_name": "Miroslava Hyžíková",
+								"popularity": 0.0901,
+								"profile_path": null
+							},
+							{
+								"job": "Makeup Artist",
+								"department": "Costume & Make-Up",
+								"credit_id": "5cc0c616c3a368694c8beb72",
+								"adult": false,
+								"gender": 1,
+								"id": 2296217,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Marie Navrátilová",
+								"original_name": "Marie Navrátilová",
+								"popularity": 0.1676,
+								"profile_path": null
+							},
+							{
+								"job": "Construction Coordinator",
+								"department": "Art",
+								"credit_id": "5cc0c628c3a368694c8beba4",
+								"adult": false,
+								"gender": 2,
+								"id": 1335046,
+								"known_for_department": "Art",
+								"name": "Martin Malý",
+								"original_name": "Martin Malý",
+								"popularity": 0.207,
+								"profile_path": null
+							},
+							{
+								"job": "Costume Supervisor",
+								"department": "Costume & Make-Up",
+								"credit_id": "5cc0c644c3a36814588534ac",
+								"adult": false,
+								"gender": 0,
+								"id": 2296219,
+								"known_for_department": "Costume & Make-Up",
+								"name": "Ljuba Rezinckova",
+								"original_name": "Ljuba Rezinckova",
+								"popularity": 0.2027,
+								"profile_path": null
+							},
+							{
+								"job": "Location Scout",
+								"department": "Production",
+								"credit_id": "5cc0c6569251417d39fd77be",
+								"adult": false,
+								"gender": 2,
+								"id": 1638830,
+								"known_for_department": "Production",
+								"name": "Benno Pastewka",
+								"original_name": "Benno Pastewka",
+								"popularity": 0.0432,
+								"profile_path": null
+							}
+						],
+						"guest_stars": []
+					}
+				],
+				"name": "Season 2",
+				"networks": [
+					{
+						"id": 31,
+						"logo_path": "/2OHAgbf6QUj4cWjmFkFKu4jIsq1.png",
+						"name": "ZDF",
+						"origin_country": "DE"
+					}
+				],
+				"overview": "",
+				"poster_path": "/l0PNW21Jj0EZJPAExa3gSR7jWl2.jpg",
+				"season_number": 2,
+				"vote_average": 8.0
+			}
+		}
 	}
 ]

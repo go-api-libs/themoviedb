@@ -28100,4 +28100,64 @@ func TestClient_Interactions(t *testing.T) {
 			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
 		}
 	}
+
+	if out, err := c.GetShow(ctx, 91239, &GetShowParams{}); err != nil {
+		t.Fatalf("GetShow: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShow", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShow: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetShowSeason(ctx, 42009, 1, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetShowSeason(ctx, 42009, 3, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetShowSeason(ctx, 42009, 2, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetShowSeason(ctx, 42009, 4, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetShowSeason(ctx, 72796, 2, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
 }
