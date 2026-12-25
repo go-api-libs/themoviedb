@@ -31,104 +31,147 @@ var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false
 
 // AccountDetailsParams holds the query parameters for AccountDetails.
 type AccountDetailsParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // AccountAddFavoriteParams holds the query parameters for AccountAddFavorite.
 type AccountAddFavoriteParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // AccountAddToWatchlistParams holds the query parameters for AccountAddToWatchlist.
 type AccountAddToWatchlistParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // AccountGetFavoritesParams holds the query parameters for AccountGetFavorites.
 type AccountGetFavoritesParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // AccountFavoriteTvParams holds the query parameters for AccountFavoriteTv.
 type AccountFavoriteTvParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // AccountListsParams holds the query parameters for AccountLists.
 type AccountListsParams struct {
-	Page      int32
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
 }
 
 // AccountRatedMoviesParams holds the query parameters for AccountRatedMovies.
 type AccountRatedMoviesParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // AccountRatedTvParams holds the query parameters for AccountRatedTv.
 type AccountRatedTvParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // GetRatedTvEpisodesParams holds the query parameters for GetRatedTvEpisodes.
 type GetRatedTvEpisodesParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // AccountWatchlistMoviesParams holds the query parameters for AccountWatchlistMovies.
 type AccountWatchlistMoviesParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // AccountWatchlistTvParams holds the query parameters for AccountWatchlistTv.
 type AccountWatchlistTvParams struct {
-	Language  string
-	Page      int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The ID of the user's session.
 	SessionID string
-	SortBy    SortBy
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // ChangesMovieListParams holds the query parameters for ChangesMovieList.
 type ChangesMovieListParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // ChangesPeopleListParams holds the query parameters for ChangesPeopleList.
 type ChangesPeopleListParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // ChangesTvListParams holds the query parameters for ChangesTvList.
 type ChangesTvListParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // CollectionDetailsParams holds the query parameters for CollectionDetails.
 type CollectionDetailsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -136,16 +179,19 @@ type CollectionDetailsParams struct {
 type CollectionImagesParams struct {
 	// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
 	IncludeImageLanguage string
-	Language             string
+	// The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.
+	Language string
 }
 
 // ConfigurationCountriesParams holds the query parameters for ConfigurationCountries.
 type ConfigurationCountriesParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // CreditDetailsParams holds the query parameters for CreditDetails.
 type CreditDetailsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -158,22 +204,37 @@ type DiscoverMovieParams struct {
 	// use in conjunction with `region`
 	CertificationLte string
 	// use in conjunction with the `certification`, `certification.gte` and `certification.lte` filters
-	CertificationCountry  string
-	IncludeAdult          bool
-	IncludeVideo          bool
-	Language              string
-	Page                  int32
-	PrimaryReleaseYear    int32
+	CertificationCountry string
+	// Whether to include adult content in the results.
+	IncludeAdult bool
+	// Whether to include movies flagged as videos.
+	IncludeVideo bool
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// Only results whose primary release is in this year.
+	PrimaryReleaseYear int32
+	// Only results whose primary release date is on or after this date.
 	PrimaryReleaseDateGte civil.Date
+	// Only results whose primary release date is on or before this date.
 	PrimaryReleaseDateLte civil.Date
-	Region                string
-	ReleaseDateGte        civil.Date
-	ReleaseDateLte        civil.Date
-	SortBy                SortBy8
-	VoteAverageGte        float32
-	VoteAverageLte        float32
-	VoteCountGte          float32
-	VoteCountLte          float32
+	// The region, as an ISO 3166-1 code.
+	Region string
+	// Only results whose release date is on or after this date.
+	ReleaseDateGte civil.Date
+	// Only results whose release date is on or before this date.
+	ReleaseDateLte civil.Date
+	// The order to sort the results in.
+	SortBy SortBy8
+	// Only results whose average vote is at least this.
+	VoteAverageGte float32
+	// Only results whose average vote is at most this.
+	VoteAverageLte float32
+	// Only results with at least this many votes.
+	VoteCountGte float32
+	// Only results with at most this many votes.
+	VoteCountLte float32
 	// use in conjunction with `with_watch_monetization_types ` or `with_watch_providers `
 	WatchRegion string
 	// can be a comma (`AND`) or pipe (`OR`) separated query
@@ -185,44 +246,69 @@ type DiscoverMovieParams struct {
 	// can be a comma (`AND`) or pipe (`OR`) separated query
 	WithGenres string
 	// can be a comma (`AND`) or pipe (`OR`) separated query
-	WithKeywords         string
-	WithOriginCountry    string
+	WithKeywords string
+	// Only results from this country of origin, as an ISO 3166-1 code.
+	WithOriginCountry string
+	// Only results in this original language, as an ISO 639-1 code.
 	WithOriginalLanguage string
 	// can be a comma (`AND`) or pipe (`OR`) separated query
 	WithPeople string
 	// possible values are: [1, 2, 3, 4, 5, 6] can be a comma (`AND`) or pipe (`OR`) separated query, can be used in conjunction with `region`
 	WithReleaseType int32
-	WithRuntimeGte  int32
-	WithRuntimeLte  int32
+	// Only results whose runtime is at least this many minutes.
+	WithRuntimeGte int32
+	// Only results whose runtime is at most this many minutes.
+	WithRuntimeLte int32
 	// possible values are: [flatrate, free, ads, rent, buy] use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query
 	WithWatchMonetizationTypes string
 	// use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query
-	WithWatchProviders    string
-	WithoutCompanies      string
-	WithoutGenres         string
-	WithoutKeywords       string
+	WithWatchProviders string
+	// IDs of companies whose results to leave out.
+	WithoutCompanies string
+	// IDs of genres whose results to leave out.
+	WithoutGenres string
+	// IDs of keywords whose results to leave out.
+	WithoutKeywords string
+	// IDs of watch providers whose results to leave out.
 	WithoutWatchProviders string
-	Year                  int
+	// Only results from this year.
+	Year int
 }
 
 // DiscoverTvParams holds the query parameters for DiscoverTv.
 type DiscoverTvParams struct {
-	AirDateGte               civil.Date
-	AirDateLte               civil.Date
-	FirstAirDateYear         int32
-	FirstAirDateGte          civil.Date
-	FirstAirDateLte          civil.Date
-	IncludeAdult             bool
+	// Only results whose air date is on or after this date.
+	AirDateGte civil.Date
+	// Only results whose air date is on or before this date.
+	AirDateLte civil.Date
+	// Only results whose first air date is in this year.
+	FirstAirDateYear int32
+	// Only results whose first air date is on or after this date.
+	FirstAirDateGte civil.Date
+	// Only results whose first air date is on or before this date.
+	FirstAirDateLte civil.Date
+	// Whether to include adult content in the results.
+	IncludeAdult bool
+	// Whether to include TV shows without a first air date.
 	IncludeNullFirstAirDates bool
-	Language                 string
-	Page                     int32
-	ScreenedTheatrically     bool
-	SortBy                   SortBy9
-	Timezone                 string
-	VoteAverageGte           float32
-	VoteAverageLte           float32
-	VoteCountGte             float32
-	VoteCountLte             float32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// Filters TV shows by whether they were screened theatrically.
+	ScreenedTheatrically bool
+	// The order to sort the results in.
+	SortBy SortBy9
+	// The time zone the air dates are taken in.
+	Timezone string
+	// Only results whose average vote is at least this.
+	VoteAverageGte float32
+	// Only results whose average vote is at most this.
+	VoteAverageLte float32
+	// Only results with at least this many votes.
+	VoteCountGte float32
+	// Only results with at most this many votes.
+	VoteCountLte float32
 	// use in conjunction with `with_watch_monetization_types ` or `with_watch_providers `
 	WatchRegion string
 	// can be a comma (`AND`) or pipe (`OR`) separated query
@@ -230,21 +316,30 @@ type DiscoverTvParams struct {
 	// can be a comma (`AND`) or pipe (`OR`) separated query
 	WithGenres string
 	// can be a comma (`AND`) or pipe (`OR`) separated query
-	WithKeywords         string
-	WithNetworks         int32
-	WithOriginCountry    string
+	WithKeywords string
+	// Only TV shows from the network with this ID.
+	WithNetworks int32
+	// Only results from this country of origin, as an ISO 3166-1 code.
+	WithOriginCountry string
+	// Only results in this original language, as an ISO 639-1 code.
 	WithOriginalLanguage string
-	WithRuntimeGte       int32
-	WithRuntimeLte       int32
+	// Only results whose runtime is at least this many minutes.
+	WithRuntimeGte int32
+	// Only results whose runtime is at most this many minutes.
+	WithRuntimeLte int32
 	// possible values are: [0, 1, 2, 3, 4, 5], can be a comma (`AND`) or pipe (`OR`) separated query
 	WithStatus string
 	// possible values are: [flatrate, free, ads, rent, buy] use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query
 	WithWatchMonetizationTypes string
 	// use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query
-	WithWatchProviders    string
-	WithoutCompanies      string
-	WithoutGenres         string
-	WithoutKeywords       string
+	WithWatchProviders string
+	// IDs of companies whose results to leave out.
+	WithoutCompanies string
+	// IDs of genres whose results to leave out.
+	WithoutGenres string
+	// IDs of keywords whose results to leave out.
+	WithoutKeywords string
+	// IDs of watch providers whose results to leave out.
 	WithoutWatchProviders string
 	// possible values are: [0, 1, 2, 3, 4, 5, 6], can be a comma (`AND`) or pipe (`OR`) separated query
 	WithType string
@@ -252,114 +347,148 @@ type DiscoverTvParams struct {
 
 // FindByIDParams holds the query parameters for FindByID.
 type FindByIDParams struct {
+	// The external source the ID is from.
 	ExternalSource ExternalSource
-	Language       string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // GenreMovieListParams holds the query parameters for GenreMovieList.
 type GenreMovieListParams struct {
+	// The language to return the genre names in, such as en.
 	Language string
 }
 
 // GenreTvListParams holds the query parameters for GenreTvList.
 type GenreTvListParams struct {
+	// The language to return the genre names in, such as en.
 	Language string
 }
 
 // GuestSessionRatedMoviesParams holds the query parameters for GuestSessionRatedMovies.
 type GuestSessionRatedMoviesParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
-	SortBy   SortBy
+	// The page of results to return, starting at 1.
+	Page int32
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // GuestSessionRatedTvParams holds the query parameters for GuestSessionRatedTv.
 type GuestSessionRatedTvParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
-	SortBy   SortBy
+	// The page of results to return, starting at 1.
+	Page int32
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // GuestSessionRatedTvEpisodesParams holds the query parameters for GuestSessionRatedTvEpisodes.
 type GuestSessionRatedTvEpisodesParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
-	SortBy   SortBy
+	// The page of results to return, starting at 1.
+	Page int32
+	// The order to sort the results in.
+	SortBy SortBy
 }
 
 // KeywordMoviesParams holds the query parameters for KeywordMovies.
 type KeywordMoviesParams struct {
+	// Whether to include adult content in the results.
 	IncludeAdult bool
-	Language     string
-	Page         int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // ListAddMovieParams holds the query parameters for ListAddMovie.
 type ListAddMovieParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // ListCheckItemStatusParams holds the query parameters for ListCheckItemStatus.
 type ListCheckItemStatusParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	MovieID  MovieID
+	// The ID of the movie to check the list for.
+	MovieID MovieID
 }
 
 // ListClearParams holds the query parameters for ListClear.
 type ListClearParams struct {
+	// The ID of the user's session.
 	SessionID string
-	Confirm   bool
+	// Whether to confirm clearing the list.
+	Confirm bool
 }
 
 // ListCreateParams holds the query parameters for ListCreate.
 type ListCreateParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // ListDetailsParams holds the query parameters for ListDetails.
 type ListDetailsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // ListDeleteParams holds the query parameters for ListDelete.
 type ListDeleteParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // ListRemoveMovieParams holds the query parameters for ListRemoveMovie.
 type ListRemoveMovieParams struct {
+	// The ID of the user's session.
 	SessionID string
 }
 
 // GetNowPlayingParams holds the query parameters for GetNowPlaying.
 type GetNowPlayingParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 	// ISO-3166-1 code
 	Region string
 }
 
 // GetPopularParams holds the query parameters for GetPopular.
 type GetPopularParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 	// ISO-3166-1 code
 	Region string
 }
 
 // GetTopRatedParams holds the query parameters for GetTopRated.
 type GetTopRatedParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 	// ISO-3166-1 code
 	Region string
 }
 
 // GetUpcomingParams holds the query parameters for GetUpcoming.
 type GetUpcomingParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 	// ISO-3166-1 code
 	Region string
 }
@@ -368,12 +497,15 @@ type GetUpcomingParams struct {
 type GetMovieParams struct {
 	// comma separated list of endpoints within this namespace, 20 items max
 	AppendToResponse string
-	Language         string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // MovieAccountStatesParams holds the query parameters for MovieAccountStates.
 type MovieAccountStatesParams struct {
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
+	// The ID of the guest session.
 	GuestSessionID string
 }
 
@@ -385,13 +517,17 @@ type GetAlternativeTitlesParams struct {
 
 // MovieChangesParams holds the query parameters for MovieChanges.
 type MovieChangesParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // MovieCreditsParams holds the query parameters for MovieCredits.
 type MovieCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -399,146 +535,198 @@ type MovieCreditsParams struct {
 type GetMovieImagesParams struct {
 	// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
 	IncludeImageLanguage string
-	Language             string
+	// The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.
+	Language string
 }
 
 // MovieListsParams holds the query parameters for MovieLists.
 type MovieListsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // MovieRecommendationsParams holds the query parameters for MovieRecommendations.
 type MovieRecommendationsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // MovieReviewsParams holds the query parameters for MovieReviews.
 type MovieReviewsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // MovieSimilarParams holds the query parameters for MovieSimilar.
 type MovieSimilarParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // MovieVideosParams holds the query parameters for MovieVideos.
 type MovieVideosParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // MovieAddRatingParams holds the query parameters for MovieAddRating.
 type MovieAddRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // MovieDeleteRatingParams holds the query parameters for MovieDeleteRating.
 type MovieDeleteRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // PersonPopularListParams holds the query parameters for PersonPopularList.
 type PersonPopularListParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // PersonDetailsParams holds the query parameters for PersonDetails.
 type PersonDetailsParams struct {
 	// comma separated list of endpoints within this namespace, 20 items max
 	AppendToResponse string
-	Language         string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // PersonChangesParams holds the query parameters for PersonChanges.
 type PersonChangesParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // PersonCombinedCreditsParams holds the query parameters for PersonCombinedCredits.
 type PersonCombinedCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // PersonMovieCreditsParams holds the query parameters for PersonMovieCredits.
 type PersonMovieCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // PersonTvCreditsParams holds the query parameters for PersonTvCredits.
 type PersonTvCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // PersonTaggedImagesParams holds the query parameters for PersonTaggedImages.
 type PersonTaggedImagesParams struct {
+	// The page of results to return, starting at 1.
 	Page int32
 }
 
 // SearchCollectionParams holds the query parameters for SearchCollection.
 type SearchCollectionParams struct {
-	Query        string
+	// The text to search for.
+	Query string
+	// Whether to include adult content in the results.
 	IncludeAdult bool
-	Language     string
-	Page         int32
-	Region       string
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
+	// The region, as an ISO 3166-1 code.
+	Region string
 }
 
 // SearchCompanyParams holds the query parameters for SearchCompany.
 type SearchCompanyParams struct {
+	// The text to search for.
 	Query string
-	Page  int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // SearchKeywordParams holds the query parameters for SearchKeyword.
 type SearchKeywordParams struct {
+	// The text to search for.
 	Query string
-	Page  int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // SearchMoviesParams holds the query parameters for SearchMovies.
 type SearchMoviesParams struct {
-	Query              string
-	IncludeAdult       bool
-	Language           string
+	// The text to search for.
+	Query string
+	// Whether to include adult content in the results.
+	IncludeAdult bool
+	// The language to return the results in, such as en-US.
+	Language string
+	// Only results whose primary release is in this year.
 	PrimaryReleaseYear string
-	Page               int32
-	Region             string
-	Year               int
+	// The page of results to return, starting at 1.
+	Page int32
+	// The region, as an ISO 3166-1 code.
+	Region string
+	// Only results from this year.
+	Year int
 }
 
 // SearchMultiParams holds the query parameters for SearchMulti.
 type SearchMultiParams struct {
-	Query        string
+	// The text to search for.
+	Query string
+	// Whether to include adult content in the results.
 	IncludeAdult bool
-	Language     string
-	Page         int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // SearchPersonParams holds the query parameters for SearchPerson.
 type SearchPersonParams struct {
-	Query        string
+	// The text to search for.
+	Query string
+	// Whether to include adult content in the results.
 	IncludeAdult bool
-	Language     string
-	Page         int32
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // SearchShowsParams holds the query parameters for SearchShows.
 type SearchShowsParams struct {
+	// The text to search for.
 	Query string
 	// Search only the first air date. Valid values are: 1000..9999
 	FirstAirDateYear int32
-	IncludeAdult     bool
-	Language         string
-	Page             int32
+	// Whether to include adult content in the results.
+	IncludeAdult bool
+	// The language to return the results in, such as en-US.
+	Language string
+	// The page of results to return, starting at 1.
+	Page int32
 	// Search the first air date and all episode air dates. Valid values are: 1000..9999
 	Year int
 }
@@ -569,57 +757,75 @@ type TrendingTvParams struct {
 
 // TvSeriesAiringTodayListParams holds the query parameters for TvSeriesAiringTodayList.
 type TvSeriesAiringTodayListParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
+	// The time zone the air dates are taken in.
 	Timezone string
 }
 
 // TvSeriesOnTheAirListParams holds the query parameters for TvSeriesOnTheAirList.
 type TvSeriesOnTheAirListParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
+	// The time zone the air dates are taken in.
 	Timezone string
 }
 
 // TvSeriesPopularListParams holds the query parameters for TvSeriesPopularList.
 type TvSeriesPopularListParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // TvSeriesTopRatedListParams holds the query parameters for TvSeriesTopRatedList.
 type TvSeriesTopRatedListParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // GetShowParams holds the query parameters for GetShow.
 type GetShowParams struct {
 	// comma separated list of endpoints within this namespace, 20 items max
 	AppendToResponse string
-	Language         string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvSeriesAccountStatesParams holds the query parameters for TvSeriesAccountStates.
 type TvSeriesAccountStatesParams struct {
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
+	// The ID of the guest session.
 	GuestSessionID string
 }
 
 // TvSeriesAggregateCreditsParams holds the query parameters for TvSeriesAggregateCredits.
 type TvSeriesAggregateCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // GetShowChangesParams holds the query parameters for GetShowChanges.
 type GetShowChangesParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // TvSeriesCreditsParams holds the query parameters for TvSeriesCredits.
 type TvSeriesCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -627,79 +833,101 @@ type TvSeriesCreditsParams struct {
 type TvSeriesImagesParams struct {
 	// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
 	IncludeImageLanguage string
-	Language             string
+	// The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.
+	Language string
 }
 
 // ListsCopyParams holds the query parameters for ListsCopy.
 type ListsCopyParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // TvSeriesRecommendationsParams holds the query parameters for TvSeriesRecommendations.
 type TvSeriesRecommendationsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // TvSeriesReviewsParams holds the query parameters for TvSeriesReviews.
 type TvSeriesReviewsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // TvSeriesSimilarParams holds the query parameters for TvSeriesSimilar.
 type TvSeriesSimilarParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
-	Page     int32
+	// The page of results to return, starting at 1.
+	Page int32
 }
 
 // TvSeriesVideosParams holds the query parameters for TvSeriesVideos.
 type TvSeriesVideosParams struct {
 	// filter the list results by language, supports more than one value by using a comma
 	IncludeVideoLanguage string
-	Language             string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvSeriesAddRatingParams holds the query parameters for TvSeriesAddRating.
 type TvSeriesAddRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // TvSeriesDeleteRatingParams holds the query parameters for TvSeriesDeleteRating.
 type TvSeriesDeleteRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // GetShowSeasonParams holds the query parameters for GetShowSeason.
 type GetShowSeasonParams struct {
 	// comma separated list of endpoints within this namespace, 20 items max
 	AppendToResponse string
-	Language         string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvSeasonAccountStatesParams holds the query parameters for TvSeasonAccountStates.
 type TvSeasonAccountStatesParams struct {
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
+	// The ID of the guest session.
 	GuestSessionID string
 }
 
 // TvSeasonAggregateCreditsParams holds the query parameters for TvSeasonAggregateCredits.
 type TvSeasonAggregateCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // GetSeasonChangesParams holds the query parameters for GetSeasonChanges.
 type GetSeasonChangesParams struct {
-	EndDate   civil.Date
-	Page      int32
+	// The end of the date range to list changes in.
+	EndDate civil.Date
+	// The page of results to return, starting at 1.
+	Page int32
+	// The start of the date range to list changes in.
 	StartDate civil.Date
 }
 
 // TvSeasonCreditsParams holds the query parameters for TvSeasonCredits.
 type TvSeasonCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -707,18 +935,21 @@ type TvSeasonCreditsParams struct {
 type TvSeasonImagesParams struct {
 	// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
 	IncludeImageLanguage string
-	Language             string
+	// The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.
+	Language string
 }
 
 // TvSeasonVideosParams holds the query parameters for TvSeasonVideos.
 type TvSeasonVideosParams struct {
 	// filter the list results by language, supports more than one value by using a comma
 	IncludeVideoLanguage string
-	Language             string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvSeasonWatchProvidersParams holds the query parameters for TvSeasonWatchProviders.
 type TvSeasonWatchProvidersParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -726,17 +957,21 @@ type TvSeasonWatchProvidersParams struct {
 type GetEpisodeDetailsParams struct {
 	// comma separated list of endpoints within this namespace, 20 items max
 	AppendToResponse string
-	Language         string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvEpisodeAccountStatesParams holds the query parameters for TvEpisodeAccountStates.
 type TvEpisodeAccountStatesParams struct {
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
+	// The ID of the guest session.
 	GuestSessionID string
 }
 
 // TvEpisodeCreditsParams holds the query parameters for TvEpisodeCredits.
 type TvEpisodeCreditsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
@@ -744,42 +979,53 @@ type TvEpisodeCreditsParams struct {
 type TvEpisodeImagesParams struct {
 	// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
 	IncludeImageLanguage string
-	Language             string
+	// The language, as an ISO 639-1 code optionally followed by an ISO 3166-1 region.
+	Language string
 }
 
 // TvEpisodeVideosParams holds the query parameters for TvEpisodeVideos.
 type TvEpisodeVideosParams struct {
 	// filter the list results by language, supports more than one value by using a comma
 	IncludeVideoLanguage string
-	Language             string
+	// The language to return the results in, such as en-US.
+	Language string
 }
 
 // TvEpisodeAddRatingParams holds the query parameters for TvEpisodeAddRating.
 type TvEpisodeAddRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // TvEpisodeDeleteRatingParams holds the query parameters for TvEpisodeDeleteRating.
 type TvEpisodeDeleteRatingParams struct {
+	// The ID of the guest session.
 	GuestSessionID string
-	SessionID      string
+	// The ID of the user's session.
+	SessionID string
 }
 
 // WatchProvidersAvailableRegionsParams holds the query parameters for WatchProvidersAvailableRegions.
 type WatchProvidersAvailableRegionsParams struct {
+	// The language to return the results in, such as en-US.
 	Language string
 }
 
 // WatchProvidersMovieListParams holds the query parameters for WatchProvidersMovieList.
 type WatchProvidersMovieListParams struct {
-	Language    string
+	// The language to return the results in, such as en-US.
+	Language string
+	// The region to list the providers for, as an ISO 3166-1 code.
 	WatchRegion string
 }
 
 // WatchProviderTvListParams holds the query parameters for WatchProviderTvList.
 type WatchProviderTvListParams struct {
-	Language    string
+	// The language to return the results in, such as en-US.
+	Language string
+	// The region to list the providers for, as an ISO 3166-1 code.
 	WatchRegion string
 }
 
