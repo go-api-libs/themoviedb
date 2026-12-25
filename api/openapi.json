@@ -4915,7 +4915,8 @@
           "Editing",
           "Camera",
           "Sound",
-          "Visual Effects"
+          "Visual Effects",
+          "Lighting"
         ],
         "example": "Acting"
       },
@@ -5095,16 +5096,25 @@
             "example": "2011-04-17"
           },
           "production_code": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "example": "101"
           },
           "runtime": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "default": 0,
             "example": 62
           },
           "still_path": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "example": "/9hGF3WUkBf7cSjMg0cdMDHJkByd.jpg"
           },
           "vote_average": {
@@ -5230,7 +5240,8 @@
         "type": "string",
         "enum": [
           "standard",
-          "finale"
+          "finale",
+          "mid_season"
         ],
         "example": "standard"
       },
@@ -5762,7 +5773,70 @@
           "Additional Casting",
           "Line Producer",
           "Digital Compositor",
-          "Songs"
+          "Songs",
+          "Production Designer",
+          "Teleplay",
+          "Story",
+          "Props",
+          "Visual Effects Producer",
+          "Casting Assistant",
+          "Sound Mixer",
+          "Picture Car Coordinator",
+          "Assistant Set Decoration",
+          "Stunt Coordinator",
+          "First Assistant Director",
+          "Boom Operator",
+          "Floor Runner",
+          "Draughtsman",
+          "Original Story",
+          "Foley Artist",
+          "CG Supervisor",
+          "Sound Effects",
+          "Visual Effects Artist",
+          "Second Assistant Director",
+          "Hair Supervisor",
+          "Hairstylist",
+          "Property Buyer",
+          "Construction Manager",
+          "Makeup Supervisor",
+          "Art Direction",
+          "Set Dresser",
+          "Gaffer",
+          "Special Effects Technician",
+          "Assistant Hairstylist",
+          "Sound Effects Editor",
+          "Camera Operator",
+          "Focus Puller",
+          "Assistant Makeup Artist",
+          "Makeup Trainee",
+          "Post Production Supervisor",
+          "Visual Effects Supervisor",
+          "Property Master",
+          "Sound Re-Recording Mixer",
+          "Casting",
+          "Makeup Artist",
+          "Construction Coordinator",
+          "Costume Supervisor",
+          "Location Scout",
+          "Assistant Art Director",
+          "Best Boy Electrician",
+          "Camera Trainee",
+          "Clapper Loader",
+          "Costume Assistant",
+          "Costume Standby",
+          "Digital Imaging Technician",
+          "Dressing Prop",
+          "Electrician",
+          "Grip",
+          "Hair Designer",
+          "Key Grip",
+          "Makeup Designer",
+          "Production Manager",
+          "Script Supervisor",
+          "Sound Recordist",
+          "Standby Property Master",
+          "Supervising Art Director",
+          "Third Assistant Director"
         ],
         "example": "Producer"
       },
@@ -9633,7 +9707,9 @@
           "last_episode_to_air": {
             "$ref": "#/components/schemas/Episode"
           },
-          "next_episode_to_air": {},
+          "next_episode_to_air": {
+            "$ref": "#/components/schemas/Episode"
+          },
           "networks": {
             "$ref": "#/components/schemas/Companies"
           },

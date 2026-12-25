@@ -10,7 +10,7 @@ import (
 
 // TestEnums_Valid checks that every member of an enum is valid, and that a value of its type none is, is not.
 func TestEnums_Valid(t *testing.T) {
-	for _, v := range []Department{DepartmentActing, DepartmentArt, DepartmentCrew, DepartmentDirecting, DepartmentProduction, DepartmentWriting, DepartmentCostumeMakeUp, DepartmentEditing, DepartmentCamera, DepartmentSound, DepartmentVisualEffects} {
+	for _, v := range []Department{DepartmentActing, DepartmentArt, DepartmentCrew, DepartmentDirecting, DepartmentProduction, DepartmentWriting, DepartmentCostumeMakeUp, DepartmentEditing, DepartmentCamera, DepartmentSound, DepartmentVisualEffects, DepartmentLighting} {
 		if !v.Valid() {
 			t.Errorf("Department %v: not valid", v)
 		}
@@ -20,7 +20,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("Department(%v): valid, though no member", "not a member")
 	}
 
-	for _, v := range []EpisodeType{EpisodeTypeStandard, EpisodeTypeFinale} {
+	for _, v := range []EpisodeType{EpisodeTypeStandard, EpisodeTypeFinale, EpisodeTypeMidSeason} {
 		if !v.Valid() {
 			t.Errorf("EpisodeType %v: not valid", v)
 		}
@@ -50,7 +50,7 @@ func TestEnums_Valid(t *testing.T) {
 		t.Errorf("Gender(%v): valid, though no member", 4)
 	}
 
-	for _, v := range []Job{JobActor, JobProducer, JobDirector, JobExecutiveProducer, JobProductionDesign, JobThanks, JobWriter, JobCostumeDesign, JobEditor, JobDirectorOfPhotography, JobSetDecoration, JobCoProducer, JobOriginalMusicComposer, JobStunts, JobAdditionalCasting, JobLineProducer, JobDigitalCompositor, JobSongs} {
+	for _, v := range []Job{JobActor, JobProducer, JobDirector, JobExecutiveProducer, JobProductionDesign, JobThanks, JobWriter, JobCostumeDesign, JobEditor, JobDirectorOfPhotography, JobSetDecoration, JobCoProducer, JobOriginalMusicComposer, JobStunts, JobAdditionalCasting, JobLineProducer, JobDigitalCompositor, JobSongs, JobProductionDesigner, JobTeleplay, JobStory, JobProps, JobVisualEffectsProducer, JobCastingAssistant, JobSoundMixer, JobPictureCarCoordinator, JobAssistantSetDecoration, JobStuntCoordinator, JobFirstAssistantDirector, JobBoomOperator, JobFloorRunner, JobDraughtsman, JobOriginalStory, JobFoleyArtist, JobCgSupervisor, JobSoundEffects, JobVisualEffectsArtist, JobSecondAssistantDirector, JobHairSupervisor, JobHairstylist, JobPropertyBuyer, JobConstructionManager, JobMakeupSupervisor, JobArtDirection, JobSetDresser, JobGaffer, JobSpecialEffectsTechnician, JobAssistantHairstylist, JobSoundEffectsEditor, JobCameraOperator, JobFocusPuller, JobAssistantMakeupArtist, JobMakeupTrainee, JobPostProductionSupervisor, JobVisualEffectsSupervisor, JobPropertyMaster, JobSoundReRecordingMixer, JobCasting, JobMakeupArtist, JobConstructionCoordinator, JobCostumeSupervisor, JobLocationScout, JobAssistantArtDirector, JobBestBoyElectrician, JobCameraTrainee, JobClapperLoader, JobCostumeAssistant, JobCostumeStandby, JobDigitalImagingTechnician, JobDressingProp, JobElectrician, JobGrip, JobHairDesigner, JobKeyGrip, JobMakeupDesigner, JobProductionManager, JobScriptSupervisor, JobSoundRecordist, JobStandbyPropertyMaster, JobSupervisingArtDirector, JobThirdAssistantDirector} {
 		if !v.Valid() {
 			t.Errorf("Job %v: not valid", v)
 		}
