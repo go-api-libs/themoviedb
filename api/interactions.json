@@ -7073,5 +7073,86 @@
 				"vote_average": 8.0
 			}
 		}
+	},
+	{
+		"request": {
+			"method": "GET",
+			"url": "https://api.themoviedb.org/3/tv/2426/season/3",
+			"header": {
+				"Authorization": "Bearer ***********************************************************************************************************************************************************************************************************************************************",
+				"User-Agent": "tmdb-api"
+			}
+		},
+		"response": {
+			"statusCode": 200,
+			"header": {
+				"Content-Type": "application/json;charset=utf-8"
+			},
+			"body": {
+				"id": 7628,
+				"_id": "5257382e760ee3668d006abe",
+				"air_date": "2001-09-24",
+				"episodes": [
+					{
+						"air_date": "2001-11-12",
+						"episode_number": 8,
+						"episode_type": "standard",
+						"id": 183047,
+						"name": "Quickening",
+						"overview": "As Angel and his friends try to determine what kind of baby Darla will have, Holtz starts his search for Angel... while Lilah and Nathan send out a SWAT team to find Darla.",
+						"production_code": "",
+						"runtime": 41,
+						"season_number": 3,
+						"show_id": 2426,
+						"still_path": "/dp5ik6Z7h82yr9924RQtYJY4YwQ.jpg",
+						"vote_average": 7.2,
+						"vote_count": 5,
+						"crew": [
+							{
+								"job": "Fight Choreographer",
+								"department": "Crew",
+								"credit_id": "68124efe741698015961702c",
+								"adult": false,
+								"gender": 2,
+								"id": 1444239,
+								"known_for_department": "Crew",
+								"name": "Robert Alonzo",
+								"original_name": "Robert Alonzo",
+								"popularity": 0.8463,
+								"profile_path": "/7OoQpZ0wdwo8G2zrzNiHhbdfalW.jpg"
+							}
+						],
+						"guest_stars": [
+							{
+								"character": "Daniel Holtz",
+								"credit_id": "52573856760ee3668d009d81",
+								"order": 502,
+								"adult": false,
+								"gender": 2,
+								"id": 87957,
+								"known_for_department": "Acting",
+								"name": "Keith Szarabajka",
+								"original_name": "Keith Szarabajka",
+								"popularity": 1.7125,
+								"profile_path": "/z45Goe7lfBvs3cBP5igsCE8ISWG.jpg"
+							}
+						]
+					}
+				],
+				"name": "Season 3",
+				"networks": [
+					{
+						"id": 21,
+						"logo_path": "/9GlDHjQj9c2dkfARCR3zlH87R66.png",
+						"name": "The WB",
+						"origin_country": "US"
+					}
+				],
+				"overview": "Even as Angel mourns the death of Buffy, Darla makes her way to L.A. with a mysterious new life growing within her. Now thrust into a role he never imagined, Angel needs the assistance of the Angel Investigations team more than ever. But while Cordelia, Gunn and Fred rally round the new dad, an ancient and deadly prophecy convinces Wesley to commit the ultimate betrayal.",
+				"poster_path": "/y5COQHIM38bQETJK2m76jHItWwm.jpg",
+				"season_number": 3,
+				"vote_average": 7.5
+			}
+		}
 	}
 ]

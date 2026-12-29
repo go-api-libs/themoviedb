@@ -28160,4 +28160,14 @@ func TestClient_Interactions(t *testing.T) {
 			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
 		}
 	}
+
+	if out, err := c.GetShowSeason(ctx, 2426, 3, &GetShowSeasonParams{}); err != nil {
+		t.Fatalf("GetShowSeason: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetShowSeason", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetShowSeason: holds a value of an enum the specification does not list")
+		}
+	}
 }
