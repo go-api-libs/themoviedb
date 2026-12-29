@@ -369,8 +369,8 @@ func (c *Client) AccountGetFavorites(ctx context.Context, accountID int32, param
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -436,8 +436,8 @@ func (c *Client) AccountFavoriteTv(ctx context.Context, accountID int32, params 
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -499,8 +499,8 @@ func (c *Client) AccountLists(ctx context.Context, accountID int32, params *Acco
 	if params != nil {
 		q := make(url.Values, 2)
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -562,8 +562,8 @@ func (c *Client) AccountRatedMovies(ctx context.Context, accountID int32, params
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -629,8 +629,8 @@ func (c *Client) AccountRatedTv(ctx context.Context, accountID int32, params *Ac
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -696,8 +696,8 @@ func (c *Client) GetRatedTvEpisodes(ctx context.Context, accountID int32, params
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -763,8 +763,8 @@ func (c *Client) AccountWatchlistMovies(ctx context.Context, accountID int32, pa
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -830,8 +830,8 @@ func (c *Client) AccountWatchlistTv(ctx context.Context, accountID int32, params
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SessionID != "" {
@@ -1285,8 +1285,8 @@ func (c *Client) ChangesMovieList(ctx context.Context, params *ChangesMovieListP
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -1348,8 +1348,8 @@ func (c *Client) ChangesPeopleList(ctx context.Context, params *ChangesPeopleLis
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -1411,8 +1411,8 @@ func (c *Client) ChangesTvList(ctx context.Context, params *ChangesTvListParams)
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -2141,12 +2141,12 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
-		if params.PrimaryReleaseYear != 0 {
-			q["primary_release_year"] = []string{strconv.FormatInt(int64(params.PrimaryReleaseYear), 10)}
+		if params.PrimaryReleaseYear != nil {
+			q["primary_release_year"] = []string{strconv.FormatInt(int64(*params.PrimaryReleaseYear), 10)}
 		}
 
 		if params.PrimaryReleaseDateGte != (civil.Date{}) {
@@ -2173,20 +2173,20 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 			q["sort_by"] = []string{string(params.SortBy)}
 		}
 
-		if params.VoteAverageGte != 0 {
-			q["vote_average.gte"] = []string{strconv.FormatFloat(float64(params.VoteAverageGte), 'f', -1, 32)}
+		if params.VoteAverageGte != nil {
+			q["vote_average.gte"] = []string{strconv.FormatFloat(float64(*params.VoteAverageGte), 'f', -1, 32)}
 		}
 
-		if params.VoteAverageLte != 0 {
-			q["vote_average.lte"] = []string{strconv.FormatFloat(float64(params.VoteAverageLte), 'f', -1, 32)}
+		if params.VoteAverageLte != nil {
+			q["vote_average.lte"] = []string{strconv.FormatFloat(float64(*params.VoteAverageLte), 'f', -1, 32)}
 		}
 
-		if params.VoteCountGte != 0 {
-			q["vote_count.gte"] = []string{strconv.FormatFloat(float64(params.VoteCountGte), 'f', -1, 32)}
+		if params.VoteCountGte != nil {
+			q["vote_count.gte"] = []string{strconv.FormatFloat(float64(*params.VoteCountGte), 'f', -1, 32)}
 		}
 
-		if params.VoteCountLte != 0 {
-			q["vote_count.lte"] = []string{strconv.FormatFloat(float64(params.VoteCountLte), 'f', -1, 32)}
+		if params.VoteCountLte != nil {
+			q["vote_count.lte"] = []string{strconv.FormatFloat(float64(*params.VoteCountLte), 'f', -1, 32)}
 		}
 
 		if params.WatchRegion != "" {
@@ -2225,16 +2225,16 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 			q["with_people"] = []string{params.WithPeople}
 		}
 
-		if params.WithReleaseType != 0 {
-			q["with_release_type"] = []string{strconv.FormatInt(int64(params.WithReleaseType), 10)}
+		if params.WithReleaseType != nil {
+			q["with_release_type"] = []string{strconv.FormatInt(int64(*params.WithReleaseType), 10)}
 		}
 
-		if params.WithRuntimeGte != 0 {
-			q["with_runtime.gte"] = []string{strconv.FormatInt(int64(params.WithRuntimeGte), 10)}
+		if params.WithRuntimeGte != nil {
+			q["with_runtime.gte"] = []string{strconv.FormatInt(int64(*params.WithRuntimeGte), 10)}
 		}
 
-		if params.WithRuntimeLte != 0 {
-			q["with_runtime.lte"] = []string{strconv.FormatInt(int64(params.WithRuntimeLte), 10)}
+		if params.WithRuntimeLte != nil {
+			q["with_runtime.lte"] = []string{strconv.FormatInt(int64(*params.WithRuntimeLte), 10)}
 		}
 
 		if params.WithWatchMonetizationTypes != "" {
@@ -2261,8 +2261,8 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 			q["without_watch_providers"] = []string{params.WithoutWatchProviders}
 		}
 
-		if params.Year != 0 {
-			q["year"] = []string{strconv.Itoa(params.Year)}
+		if params.Year != nil {
+			q["year"] = []string{strconv.Itoa(*params.Year)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -2324,8 +2324,8 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 			q["air_date.lte"] = []string{params.AirDateLte.String()}
 		}
 
-		if params.FirstAirDateYear != 0 {
-			q["first_air_date_year"] = []string{strconv.FormatInt(int64(params.FirstAirDateYear), 10)}
+		if params.FirstAirDateYear != nil {
+			q["first_air_date_year"] = []string{strconv.FormatInt(int64(*params.FirstAirDateYear), 10)}
 		}
 
 		if params.FirstAirDateGte != (civil.Date{}) {
@@ -2348,12 +2348,12 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
-		if params.ScreenedTheatrically {
-			q["screened_theatrically"] = []string{strconv.FormatBool(params.ScreenedTheatrically)}
+		if params.ScreenedTheatrically != nil {
+			q["screened_theatrically"] = []string{strconv.FormatBool(*params.ScreenedTheatrically)}
 		}
 
 		if params.SortBy != "" {
@@ -2364,20 +2364,20 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 			q["timezone"] = []string{params.Timezone}
 		}
 
-		if params.VoteAverageGte != 0 {
-			q["vote_average.gte"] = []string{strconv.FormatFloat(float64(params.VoteAverageGte), 'f', -1, 32)}
+		if params.VoteAverageGte != nil {
+			q["vote_average.gte"] = []string{strconv.FormatFloat(float64(*params.VoteAverageGte), 'f', -1, 32)}
 		}
 
-		if params.VoteAverageLte != 0 {
-			q["vote_average.lte"] = []string{strconv.FormatFloat(float64(params.VoteAverageLte), 'f', -1, 32)}
+		if params.VoteAverageLte != nil {
+			q["vote_average.lte"] = []string{strconv.FormatFloat(float64(*params.VoteAverageLte), 'f', -1, 32)}
 		}
 
-		if params.VoteCountGte != 0 {
-			q["vote_count.gte"] = []string{strconv.FormatFloat(float64(params.VoteCountGte), 'f', -1, 32)}
+		if params.VoteCountGte != nil {
+			q["vote_count.gte"] = []string{strconv.FormatFloat(float64(*params.VoteCountGte), 'f', -1, 32)}
 		}
 
-		if params.VoteCountLte != 0 {
-			q["vote_count.lte"] = []string{strconv.FormatFloat(float64(params.VoteCountLte), 'f', -1, 32)}
+		if params.VoteCountLte != nil {
+			q["vote_count.lte"] = []string{strconv.FormatFloat(float64(*params.VoteCountLte), 'f', -1, 32)}
 		}
 
 		if params.WatchRegion != "" {
@@ -2396,8 +2396,8 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 			q["with_keywords"] = []string{params.WithKeywords}
 		}
 
-		if params.WithNetworks != 0 {
-			q["with_networks"] = []string{strconv.FormatInt(int64(params.WithNetworks), 10)}
+		if params.WithNetworks != nil {
+			q["with_networks"] = []string{strconv.FormatInt(int64(*params.WithNetworks), 10)}
 		}
 
 		if params.WithOriginCountry != "" {
@@ -2408,12 +2408,12 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 			q["with_original_language"] = []string{params.WithOriginalLanguage}
 		}
 
-		if params.WithRuntimeGte != 0 {
-			q["with_runtime.gte"] = []string{strconv.FormatInt(int64(params.WithRuntimeGte), 10)}
+		if params.WithRuntimeGte != nil {
+			q["with_runtime.gte"] = []string{strconv.FormatInt(int64(*params.WithRuntimeGte), 10)}
 		}
 
-		if params.WithRuntimeLte != 0 {
-			q["with_runtime.lte"] = []string{strconv.FormatInt(int64(params.WithRuntimeLte), 10)}
+		if params.WithRuntimeLte != nil {
+			q["with_runtime.lte"] = []string{strconv.FormatInt(int64(*params.WithRuntimeLte), 10)}
 		}
 
 		if params.WithStatus != "" {
@@ -2669,8 +2669,8 @@ func (c *Client) GuestSessionRatedMovies(ctx context.Context, guestSessionID str
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SortBy != "" {
@@ -2732,8 +2732,8 @@ func (c *Client) GuestSessionRatedTv(ctx context.Context, guestSessionID string,
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SortBy != "" {
@@ -2795,8 +2795,8 @@ func (c *Client) GuestSessionRatedTvEpisodes(ctx context.Context, guestSessionID
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.SortBy != "" {
@@ -2907,8 +2907,8 @@ func (c *Client) KeywordMovies(ctx context.Context, keywordID string, params *Ke
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -3025,8 +3025,8 @@ func (c *Client) ListCheckItemStatus(ctx context.Context, listID int32, params *
 			q["language"] = []string{params.Language}
 		}
 
-		if params.MovieID != 0 {
-			q["movie_id"] = []string{strconv.FormatInt(int64(params.MovieID), 10)}
+		if params.MovieID != nil {
+			q["movie_id"] = []string{strconv.FormatInt(int64(*params.MovieID), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -3197,8 +3197,8 @@ func (c *Client) ListDetails(ctx context.Context, listID int32, params *ListDeta
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -3367,8 +3367,8 @@ func (c *Client) GetNowPlaying(ctx context.Context, params *GetNowPlayingParams)
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Region != "" {
@@ -3430,8 +3430,8 @@ func (c *Client) GetPopular(ctx context.Context, params *GetPopularParams) (*Mov
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Region != "" {
@@ -3493,8 +3493,8 @@ func (c *Client) GetTopRated(ctx context.Context, params *GetTopRatedParams) (*M
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Region != "" {
@@ -3556,8 +3556,8 @@ func (c *Client) GetUpcoming(ctx context.Context, params *GetUpcomingParams) (*M
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Region != "" {
@@ -3799,8 +3799,8 @@ func (c *Client) MovieChanges(ctx context.Context, movieID MovieID, params *Movi
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -4118,8 +4118,8 @@ func (c *Client) MovieLists(ctx context.Context, movieID MovieID, params *MovieL
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -4177,8 +4177,8 @@ func (c *Client) MovieRecommendations(ctx context.Context, movieID MovieID, para
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -4281,8 +4281,8 @@ func (c *Client) MovieReviews(ctx context.Context, movieID MovieID, params *Movi
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -4340,8 +4340,8 @@ func (c *Client) MovieSimilar(ctx context.Context, movieID MovieID, params *Movi
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -4804,8 +4804,8 @@ func (c *Client) PersonPopularList(ctx context.Context, params *PersonPopularLis
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -4936,8 +4936,8 @@ func (c *Client) PersonChanges(ctx context.Context, personID int32, params *Pers
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -5323,8 +5323,8 @@ func (c *Client) PersonTaggedImages(ctx context.Context, personID int32, params 
 	if params != nil {
 		q := make(url.Values, 1)
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -5478,8 +5478,8 @@ func (c *Client) SearchCollection(ctx context.Context, params SearchCollectionPa
 		q["language"] = []string{params.Language}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	if params.Region != "" {
@@ -5538,8 +5538,8 @@ func (c *Client) SearchCompany(ctx context.Context, params SearchCompanyParams) 
 
 	q["query"] = []string{params.Query}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -5594,8 +5594,8 @@ func (c *Client) SearchKeyword(ctx context.Context, params SearchKeywordParams) 
 
 	q["query"] = []string{params.Query}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -5662,16 +5662,16 @@ func (c *Client) SearchMovies(ctx context.Context, params SearchMoviesParams) (*
 		q["primary_release_year"] = []string{params.PrimaryReleaseYear}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	if params.Region != "" {
 		q["region"] = []string{params.Region}
 	}
 
-	if params.Year != 0 {
-		q["year"] = []string{strconv.Itoa(params.Year)}
+	if params.Year != nil {
+		q["year"] = []string{strconv.Itoa(*params.Year)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -5734,8 +5734,8 @@ func (c *Client) SearchMulti(ctx context.Context, params SearchMultiParams) (*Se
 		q["language"] = []string{params.Language}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -5798,8 +5798,8 @@ func (c *Client) SearchPerson(ctx context.Context, params SearchPersonParams) (*
 		q["language"] = []string{params.Language}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -5861,8 +5861,8 @@ func (c *Client) SearchShows(ctx context.Context, params SearchShowsParams) (*Sh
 
 	q["query"] = []string{params.Query}
 
-	if params.FirstAirDateYear != 0 {
-		q["first_air_date_year"] = []string{strconv.FormatInt(int64(params.FirstAirDateYear), 10)}
+	if params.FirstAirDateYear != nil {
+		q["first_air_date_year"] = []string{strconv.FormatInt(int64(*params.FirstAirDateYear), 10)}
 	}
 
 	if params.IncludeAdult {
@@ -5873,12 +5873,12 @@ func (c *Client) SearchShows(ctx context.Context, params SearchShowsParams) (*Sh
 		q["language"] = []string{params.Language}
 	}
 
-	if params.Page != 0 {
-		q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+	if params.Page != nil {
+		q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 	}
 
-	if params.Year != 0 {
-		q["year"] = []string{strconv.Itoa(params.Year)}
+	if params.Year != nil {
+		q["year"] = []string{strconv.Itoa(*params.Year)}
 	}
 
 	u.RawQuery = q.Encode()
@@ -6162,8 +6162,8 @@ func (c *Client) TvSeriesAiringTodayList(ctx context.Context, params *TvSeriesAi
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Timezone != "" {
@@ -6225,8 +6225,8 @@ func (c *Client) TvSeriesOnTheAirList(ctx context.Context, params *TvSeriesOnThe
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.Timezone != "" {
@@ -6288,8 +6288,8 @@ func (c *Client) TvSeriesPopularList(ctx context.Context, params *TvSeriesPopula
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -6347,8 +6347,8 @@ func (c *Client) TvSeriesTopRatedList(ctx context.Context, params *TvSeriesTopRa
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -6638,8 +6638,8 @@ func (c *Client) GetShowChanges(ctx context.Context, seriesID ShowID, params *Ge
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {
@@ -7047,8 +7047,8 @@ func (c *Client) ListsCopy(ctx context.Context, seriesID ShowID, params *ListsCo
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -7106,8 +7106,8 @@ func (c *Client) TvSeriesRecommendations(ctx context.Context, seriesID ShowID, p
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -7165,8 +7165,8 @@ func (c *Client) TvSeriesReviews(ctx context.Context, seriesID ShowID, params *T
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -7269,8 +7269,8 @@ func (c *Client) TvSeriesSimilar(ctx context.Context, seriesID ShowID, params *T
 			q["language"] = []string{params.Language}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		u.RawQuery = q.Encode()
@@ -7804,8 +7804,8 @@ func (c *Client) GetSeasonChanges(ctx context.Context, seasonID SeasonID, params
 			q["end_date"] = []string{params.EndDate.String()}
 		}
 
-		if params.Page != 0 {
-			q["page"] = []string{strconv.FormatInt(int64(params.Page), 10)}
+		if params.Page != nil {
+			q["page"] = []string{strconv.FormatInt(int64(*params.Page), 10)}
 		}
 
 		if params.StartDate != (civil.Date{}) {

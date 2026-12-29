@@ -24533,7 +24533,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountGetFavorites(t.Context(), 0, &AccountGetFavoritesParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24573,7 +24573,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountFavoriteTv(t.Context(), 0, &AccountFavoriteTvParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24612,7 +24612,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.AccountLists(t.Context(), 0, &AccountListsParams{
-			Page:      2,
+			Page:      new(int32(2)),
 			SessionID: "session_id",
 		})
 
@@ -24645,7 +24645,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountRatedMovies(t.Context(), 0, &AccountRatedMoviesParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24685,7 +24685,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountRatedTv(t.Context(), 0, &AccountRatedTvParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24725,7 +24725,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetRatedTvEpisodes(t.Context(), 0, &GetRatedTvEpisodesParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24765,7 +24765,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountWatchlistMovies(t.Context(), 0, &AccountWatchlistMoviesParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24805,7 +24805,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.AccountWatchlistTv(t.Context(), 0, &AccountWatchlistTvParams{
 			Language:  "language",
-			Page:      3,
+			Page:      new(int32(3)),
 			SessionID: "session_id",
 			SortBy:    SortByCreatedAtDesc,
 		})
@@ -24844,7 +24844,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.ChangesMovieList(t.Context(), &ChangesMovieListParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -24872,7 +24872,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.ChangesPeopleList(t.Context(), &ChangesPeopleListParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -24900,7 +24900,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.ChangesTvList(t.Context(), &ChangesTvListParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -25051,14 +25051,14 @@ func TestClient_Params(t *testing.T) {
 			IncludeAdult:               true,
 			IncludeVideo:               true,
 			Language:                   "language",
-			Page:                       9,
-			PrimaryReleaseYear:         10,
+			Page:                       new(int32(9)),
+			PrimaryReleaseYear:         new(int32(10)),
 			Region:                     "region",
 			SortBy:                     SortBy8VoteCountDesc,
-			VoteAverageGte:             13.5,
-			VoteAverageLte:             14.5,
-			VoteCountGte:               15.5,
-			VoteCountLte:               16.5,
+			VoteAverageGte:             new(float32(13.5)),
+			VoteAverageLte:             new(float32(14.5)),
+			VoteCountGte:               new(float32(15.5)),
+			VoteCountLte:               new(float32(16.5)),
 			WatchRegion:                "watch_region",
 			WithCast:                   "with_cast",
 			WithCompanies:              "with_companies",
@@ -25068,16 +25068,16 @@ func TestClient_Params(t *testing.T) {
 			WithOriginCountry:          "with_origin_country",
 			WithOriginalLanguage:       "with_original_language",
 			WithPeople:                 "with_people",
-			WithReleaseType:            26,
-			WithRuntimeGte:             27,
-			WithRuntimeLte:             28,
+			WithReleaseType:            new(int32(26)),
+			WithRuntimeGte:             new(int32(27)),
+			WithRuntimeLte:             new(int32(28)),
 			WithWatchMonetizationTypes: "with_watch_monetization_types",
 			WithWatchProviders:         "with_watch_providers",
 			WithoutCompanies:           "without_companies",
 			WithoutGenres:              "without_genres",
 			WithoutKeywords:            "without_keywords",
 			WithoutWatchProviders:      "without_watch_providers",
-			Year:                       35,
+			Year:                       new(35),
 		})
 
 		if got == nil {
@@ -25204,27 +25204,27 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.DiscoverTv(t.Context(), &DiscoverTvParams{
-			FirstAirDateYear:           2,
+			FirstAirDateYear:           new(int32(2)),
 			IncludeAdult:               true,
 			IncludeNullFirstAirDates:   true,
 			Language:                   "language",
-			Page:                       6,
-			ScreenedTheatrically:       true,
+			Page:                       new(int32(6)),
+			ScreenedTheatrically:       new(true),
 			SortBy:                     SortBy9VoteCountDesc,
 			Timezone:                   "timezone",
-			VoteAverageGte:             10.5,
-			VoteAverageLte:             11.5,
-			VoteCountGte:               12.5,
-			VoteCountLte:               13.5,
+			VoteAverageGte:             new(float32(10.5)),
+			VoteAverageLte:             new(float32(11.5)),
+			VoteCountGte:               new(float32(12.5)),
+			VoteCountLte:               new(float32(13.5)),
 			WatchRegion:                "watch_region",
 			WithCompanies:              "with_companies",
 			WithGenres:                 "with_genres",
 			WithKeywords:               "with_keywords",
-			WithNetworks:               18,
+			WithNetworks:               new(int32(18)),
 			WithOriginCountry:          "with_origin_country",
 			WithOriginalLanguage:       "with_original_language",
-			WithRuntimeGte:             21,
-			WithRuntimeLte:             22,
+			WithRuntimeGte:             new(int32(21)),
+			WithRuntimeLte:             new(int32(22)),
 			WithStatus:                 "with_status",
 			WithWatchMonetizationTypes: "with_watch_monetization_types",
 			WithWatchProviders:         "with_watch_providers",
@@ -25433,7 +25433,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GuestSessionRatedMovies(t.Context(), "", &GuestSessionRatedMoviesParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			SortBy:   SortByCreatedAtDesc,
 		})
 
@@ -25469,7 +25469,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GuestSessionRatedTv(t.Context(), "", &GuestSessionRatedTvParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			SortBy:   SortByCreatedAtDesc,
 		})
 
@@ -25505,7 +25505,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GuestSessionRatedTvEpisodes(t.Context(), "", &GuestSessionRatedTvEpisodesParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			SortBy:   SortByCreatedAtDesc,
 		})
 
@@ -25542,7 +25542,7 @@ func TestClient_Params(t *testing.T) {
 		_, _ = c.KeywordMovies(t.Context(), "", &KeywordMoviesParams{
 			IncludeAdult: true,
 			Language:     "language",
-			Page:         4,
+			Page:         new(int32(4)),
 		})
 
 		if got == nil {
@@ -25605,7 +25605,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.ListCheckItemStatus(t.Context(), 0, &ListCheckItemStatusParams{
 			Language: "language",
-			MovieID:  MovieID(3),
+			MovieID:  new(MovieID(3)),
 		})
 
 		if got == nil {
@@ -25697,7 +25697,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.ListDetails(t.Context(), 0, &ListDetailsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -25785,7 +25785,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetNowPlaying(t.Context(), &GetNowPlayingParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Region:   "region",
 		})
 
@@ -25821,7 +25821,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetPopular(t.Context(), &GetPopularParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Region:   "region",
 		})
 
@@ -25857,7 +25857,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetTopRated(t.Context(), &GetTopRatedParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Region:   "region",
 		})
 
@@ -25893,7 +25893,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetUpcoming(t.Context(), &GetUpcomingParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Region:   "region",
 		})
 
@@ -26020,7 +26020,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.MovieChanges(t.Context(), 0, &MovieChangesParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -26109,7 +26109,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.MovieLists(t.Context(), 0, &MovieListsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -26141,7 +26141,7 @@ func TestClient_Params(t *testing.T) {
 
 		_ = c.MovieRecommendations(t.Context(), 0, &MovieRecommendationsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -26173,7 +26173,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.MovieReviews(t.Context(), 0, &MovieReviewsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -26205,7 +26205,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.MovieSimilar(t.Context(), 0, &MovieSimilarParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -26329,7 +26329,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.PersonPopularList(t.Context(), &PersonPopularListParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -26392,7 +26392,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.PersonChanges(t.Context(), 0, &PersonChangesParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -26504,7 +26504,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.PersonTaggedImages(t.Context(), 0, &PersonTaggedImagesParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -26535,7 +26535,7 @@ func TestClient_Params(t *testing.T) {
 			Query:        "query",
 			IncludeAdult: true,
 			Language:     "language",
-			Page:         5,
+			Page:         new(int32(5)),
 			Region:       "region",
 		})
 
@@ -26577,7 +26577,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.SearchCompany(t.Context(), SearchCompanyParams{
 			Query: "query",
-			Page:  3,
+			Page:  new(int32(3)),
 		})
 
 		if got == nil {
@@ -26609,7 +26609,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.SearchKeyword(t.Context(), SearchKeywordParams{
 			Query: "query",
-			Page:  3,
+			Page:  new(int32(3)),
 		})
 
 		if got == nil {
@@ -26644,9 +26644,9 @@ func TestClient_Params(t *testing.T) {
 			IncludeAdult:       true,
 			Language:           "language",
 			PrimaryReleaseYear: "primary_release_year",
-			Page:               6,
+			Page:               new(int32(6)),
 			Region:             "region",
-			Year:               8,
+			Year:               new(8),
 		})
 
 		if got == nil {
@@ -26695,7 +26695,7 @@ func TestClient_Params(t *testing.T) {
 			Query:        "query",
 			IncludeAdult: true,
 			Language:     "language",
-			Page:         5,
+			Page:         new(int32(5)),
 		})
 
 		if got == nil {
@@ -26735,7 +26735,7 @@ func TestClient_Params(t *testing.T) {
 			Query:        "query",
 			IncludeAdult: true,
 			Language:     "language",
-			Page:         5,
+			Page:         new(int32(5)),
 		})
 
 		if got == nil {
@@ -26773,11 +26773,11 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.SearchShows(t.Context(), SearchShowsParams{
 			Query:            "query",
-			FirstAirDateYear: 3,
+			FirstAirDateYear: new(int32(3)),
 			IncludeAdult:     true,
 			Language:         "language",
-			Page:             6,
-			Year:             7,
+			Page:             new(int32(6)),
+			Year:             new(7),
 		})
 
 		if got == nil {
@@ -26933,7 +26933,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesAiringTodayList(t.Context(), &TvSeriesAiringTodayListParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Timezone: "timezone",
 		})
 
@@ -26969,7 +26969,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesOnTheAirList(t.Context(), &TvSeriesOnTheAirListParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 			Timezone: "timezone",
 		})
 
@@ -27005,7 +27005,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesPopularList(t.Context(), &TvSeriesPopularListParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27037,7 +27037,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesTopRatedList(t.Context(), &TvSeriesTopRatedListParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27160,7 +27160,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetShowChanges(t.Context(), 0, &GetShowChangesParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -27249,7 +27249,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.ListsCopy(t.Context(), 0, &ListsCopyParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27281,7 +27281,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesRecommendations(t.Context(), 0, &TvSeriesRecommendationsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27313,7 +27313,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesReviews(t.Context(), 0, &TvSeriesReviewsParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27345,7 +27345,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.TvSeriesSimilar(t.Context(), 0, &TvSeriesSimilarParams{
 			Language: "language",
-			Page:     3,
+			Page:     new(int32(3)),
 		})
 
 		if got == nil {
@@ -27564,7 +27564,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.GetSeasonChanges(t.Context(), 0, &GetSeasonChangesParams{
-			Page: 2,
+			Page: new(int32(2)),
 		})
 
 		if got == nil {
@@ -28022,7 +28022,7 @@ func TestClient_Interactions(t *testing.T) {
 
 	if out, err := c.SearchMovies(ctx, SearchMoviesParams{
 		Query: "The Return of the King",
-		Year:  2003,
+		Year:  new(2003),
 	}); err != nil {
 		t.Fatalf("SearchMovies: %v", err)
 	} else {

@@ -5808,7 +5808,7 @@ func parseAccountGetFavoritesArgs(req *http.Request) (accountID int32, params Ac
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -5844,7 +5844,7 @@ func parseAccountFavoriteTvArgs(req *http.Request) (accountID int32, params Acco
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -5876,7 +5876,7 @@ func parseAccountListsArgs(req *http.Request) (accountID int32, params AccountLi
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -5908,7 +5908,7 @@ func parseAccountRatedMoviesArgs(req *http.Request) (accountID int32, params Acc
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -5944,7 +5944,7 @@ func parseAccountRatedTvArgs(req *http.Request) (accountID int32, params Account
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -5980,7 +5980,7 @@ func parseGetRatedTvEpisodesArgs(req *http.Request) (accountID int32, params Get
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -6016,7 +6016,7 @@ func parseAccountWatchlistMoviesArgs(req *http.Request) (accountID int32, params
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -6052,7 +6052,7 @@ func parseAccountWatchlistTvArgs(req *http.Request) (accountID int32, params Acc
 			return accountID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("session_id"); s != "" {
@@ -6084,7 +6084,7 @@ func parseChangesMovieListArgs(req *http.Request) (params ChangesMovieListParams
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -6117,7 +6117,7 @@ func parseChangesPeopleListArgs(req *http.Request) (params ChangesPeopleListPara
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -6150,7 +6150,7 @@ func parseChangesTvListArgs(req *http.Request) (params ChangesTvListParams, err 
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -6332,7 +6332,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("primary_release_year"); s != "" {
@@ -6341,7 +6341,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid primary_release_year: %w", err)
 		}
 
-		params.PrimaryReleaseYear = int32(v)
+		params.PrimaryReleaseYear = new(int32(v))
 	}
 
 	if s := query.Get("primary_release_date.gte"); s != "" {
@@ -6394,7 +6394,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid vote_average.gte: %w", err)
 		}
 
-		params.VoteAverageGte = float32(v)
+		params.VoteAverageGte = new(float32(v))
 	}
 
 	if s := query.Get("vote_average.lte"); s != "" {
@@ -6403,7 +6403,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid vote_average.lte: %w", err)
 		}
 
-		params.VoteAverageLte = float32(v)
+		params.VoteAverageLte = new(float32(v))
 	}
 
 	if s := query.Get("vote_count.gte"); s != "" {
@@ -6412,7 +6412,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid vote_count.gte: %w", err)
 		}
 
-		params.VoteCountGte = float32(v)
+		params.VoteCountGte = new(float32(v))
 	}
 
 	if s := query.Get("vote_count.lte"); s != "" {
@@ -6421,7 +6421,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid vote_count.lte: %w", err)
 		}
 
-		params.VoteCountLte = float32(v)
+		params.VoteCountLte = new(float32(v))
 	}
 
 	if s := query.Get("watch_region"); s != "" {
@@ -6466,7 +6466,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid with_release_type: %w", err)
 		}
 
-		params.WithReleaseType = int32(v)
+		params.WithReleaseType = new(int32(v))
 	}
 
 	if s := query.Get("with_runtime.gte"); s != "" {
@@ -6475,7 +6475,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid with_runtime.gte: %w", err)
 		}
 
-		params.WithRuntimeGte = int32(v)
+		params.WithRuntimeGte = new(int32(v))
 	}
 
 	if s := query.Get("with_runtime.lte"); s != "" {
@@ -6484,7 +6484,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid with_runtime.lte: %w", err)
 		}
 
-		params.WithRuntimeLte = int32(v)
+		params.WithRuntimeLte = new(int32(v))
 	}
 
 	if s := query.Get("with_watch_monetization_types"); s != "" {
@@ -6517,7 +6517,7 @@ func parseDiscoverMovieArgs(req *http.Request) (params DiscoverMovieParams, err 
 			return params, fmt.Errorf("invalid year: %w", err)
 		}
 
-		params.Year = v
+		params.Year = new(v)
 	}
 	return params, nil
 }
@@ -6550,7 +6550,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid first_air_date_year: %w", err)
 		}
 
-		params.FirstAirDateYear = int32(v)
+		params.FirstAirDateYear = new(int32(v))
 	}
 
 	if s := query.Get("first_air_date.gte"); s != "" {
@@ -6599,7 +6599,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("screened_theatrically"); s != "" {
@@ -6608,7 +6608,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid screened_theatrically: %w", err)
 		}
 
-		params.ScreenedTheatrically = v
+		params.ScreenedTheatrically = new(v)
 	}
 
 	if s := query.Get("sort_by"); s != "" {
@@ -6625,7 +6625,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid vote_average.gte: %w", err)
 		}
 
-		params.VoteAverageGte = float32(v)
+		params.VoteAverageGte = new(float32(v))
 	}
 
 	if s := query.Get("vote_average.lte"); s != "" {
@@ -6634,7 +6634,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid vote_average.lte: %w", err)
 		}
 
-		params.VoteAverageLte = float32(v)
+		params.VoteAverageLte = new(float32(v))
 	}
 
 	if s := query.Get("vote_count.gte"); s != "" {
@@ -6643,7 +6643,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid vote_count.gte: %w", err)
 		}
 
-		params.VoteCountGte = float32(v)
+		params.VoteCountGte = new(float32(v))
 	}
 
 	if s := query.Get("vote_count.lte"); s != "" {
@@ -6652,7 +6652,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid vote_count.lte: %w", err)
 		}
 
-		params.VoteCountLte = float32(v)
+		params.VoteCountLte = new(float32(v))
 	}
 
 	if s := query.Get("watch_region"); s != "" {
@@ -6677,7 +6677,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid with_networks: %w", err)
 		}
 
-		params.WithNetworks = int32(v)
+		params.WithNetworks = new(int32(v))
 	}
 
 	if s := query.Get("with_origin_country"); s != "" {
@@ -6694,7 +6694,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid with_runtime.gte: %w", err)
 		}
 
-		params.WithRuntimeGte = int32(v)
+		params.WithRuntimeGte = new(int32(v))
 	}
 
 	if s := query.Get("with_runtime.lte"); s != "" {
@@ -6703,7 +6703,7 @@ func parseDiscoverTvArgs(req *http.Request) (params DiscoverTvParams, err error)
 			return params, fmt.Errorf("invalid with_runtime.lte: %w", err)
 		}
 
-		params.WithRuntimeLte = int32(v)
+		params.WithRuntimeLte = new(int32(v))
 	}
 
 	if s := query.Get("with_status"); s != "" {
@@ -6792,7 +6792,7 @@ func parseGuestSessionRatedMoviesArgs(req *http.Request) (guestSessionID string,
 			return guestSessionID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("sort_by"); s != "" {
@@ -6817,7 +6817,7 @@ func parseGuestSessionRatedTvArgs(req *http.Request) (guestSessionID string, par
 			return guestSessionID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("sort_by"); s != "" {
@@ -6842,7 +6842,7 @@ func parseGuestSessionRatedTvEpisodesArgs(req *http.Request) (guestSessionID str
 			return guestSessionID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("sort_by"); s != "" {
@@ -6890,7 +6890,7 @@ func parseKeywordMoviesArgs(req *http.Request) (keywordID string, params Keyword
 			return keywordID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return keywordID, params, nil
 }
@@ -6937,7 +6937,7 @@ func parseListCheckItemStatusArgs(req *http.Request) (listID int32, params ListC
 			return listID, params, fmt.Errorf("invalid movie_id: %w", err)
 		}
 
-		params.MovieID = MovieID(int32(v))
+		params.MovieID = new(MovieID(int32(v)))
 	}
 	return listID, params, nil
 }
@@ -7003,7 +7003,7 @@ func parseListDetailsArgs(req *http.Request) (listID int32, params ListDetailsPa
 			return listID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return listID, params, nil
 }
@@ -7060,7 +7060,7 @@ func parseGetNowPlayingArgs(req *http.Request) (params GetNowPlayingParams, err 
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7083,7 +7083,7 @@ func parseGetPopularArgs(req *http.Request) (params GetPopularParams, err error)
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7106,7 +7106,7 @@ func parseGetTopRatedArgs(req *http.Request) (params GetTopRatedParams, err erro
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7129,7 +7129,7 @@ func parseGetUpcomingArgs(req *http.Request) (params GetUpcomingParams, err erro
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7231,7 +7231,7 @@ func parseMovieChangesArgs(req *http.Request) (movieID MovieID, params MovieChan
 			return movieID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -7338,7 +7338,7 @@ func parseMovieListsArgs(req *http.Request) (movieID MovieID, params MovieListsP
 			return movieID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return movieID, params, nil
 }
@@ -7366,7 +7366,7 @@ func parseMovieRecommendationsArgs(req *http.Request) (movieID MovieID, params M
 			return movieID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return movieID, params, nil
 }
@@ -7408,7 +7408,7 @@ func parseMovieReviewsArgs(req *http.Request) (movieID MovieID, params MovieRevi
 			return movieID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return movieID, params, nil
 }
@@ -7436,7 +7436,7 @@ func parseMovieSimilarArgs(req *http.Request) (movieID MovieID, params MovieSimi
 			return movieID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return movieID, params, nil
 }
@@ -7590,7 +7590,7 @@ func parsePersonPopularListArgs(req *http.Request) (params PersonPopularListPara
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -7646,7 +7646,7 @@ func parsePersonChangesArgs(req *http.Request) (personID int32, params PersonCha
 			return personID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -7757,7 +7757,7 @@ func parsePersonTaggedImagesArgs(req *http.Request) (personID int32, params Pers
 			return personID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return personID, params, nil
 }
@@ -7803,7 +7803,7 @@ func parseSearchCollectionArgs(req *http.Request) (params SearchCollectionParams
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7826,7 +7826,7 @@ func parseSearchCompanyArgs(req *http.Request) (params SearchCompanyParams, err 
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -7845,7 +7845,7 @@ func parseSearchKeywordArgs(req *http.Request) (params SearchKeywordParams, err 
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -7881,7 +7881,7 @@ func parseSearchMoviesArgs(req *http.Request) (params SearchMoviesParams, err er
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("region"); s != "" {
@@ -7894,7 +7894,7 @@ func parseSearchMoviesArgs(req *http.Request) (params SearchMoviesParams, err er
 			return params, fmt.Errorf("invalid year: %w", err)
 		}
 
-		params.Year = v
+		params.Year = new(v)
 	}
 	return params, nil
 }
@@ -7926,7 +7926,7 @@ func parseSearchMultiArgs(req *http.Request) (params SearchMultiParams, err erro
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -7958,7 +7958,7 @@ func parseSearchPersonArgs(req *http.Request) (params SearchPersonParams, err er
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -7977,7 +7977,7 @@ func parseSearchShowsArgs(req *http.Request) (params SearchShowsParams, err erro
 			return params, fmt.Errorf("invalid first_air_date_year: %w", err)
 		}
 
-		params.FirstAirDateYear = int32(v)
+		params.FirstAirDateYear = new(int32(v))
 	}
 
 	if s := query.Get("include_adult"); s != "" {
@@ -7999,7 +7999,7 @@ func parseSearchShowsArgs(req *http.Request) (params SearchShowsParams, err erro
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("year"); s != "" {
@@ -8008,7 +8008,7 @@ func parseSearchShowsArgs(req *http.Request) (params SearchShowsParams, err erro
 			return params, fmt.Errorf("invalid year: %w", err)
 		}
 
-		params.Year = v
+		params.Year = new(v)
 	}
 	return params, nil
 }
@@ -8075,7 +8075,7 @@ func parseTvSeriesAiringTodayListArgs(req *http.Request) (params TvSeriesAiringT
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("timezone"); s != "" {
@@ -8098,7 +8098,7 @@ func parseTvSeriesOnTheAirListArgs(req *http.Request) (params TvSeriesOnTheAirLi
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("timezone"); s != "" {
@@ -8121,7 +8121,7 @@ func parseTvSeriesPopularListArgs(req *http.Request) (params TvSeriesPopularList
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -8140,7 +8140,7 @@ func parseTvSeriesTopRatedListArgs(req *http.Request) (params TvSeriesTopRatedLi
 			return params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return params, nil
 }
@@ -8252,7 +8252,7 @@ func parseGetShowChangesArgs(req *http.Request) (seriesID ShowID, params GetShow
 			return seriesID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
@@ -8387,7 +8387,7 @@ func parseListsCopyArgs(req *http.Request) (seriesID ShowID, params ListsCopyPar
 			return seriesID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return seriesID, params, nil
 }
@@ -8415,7 +8415,7 @@ func parseTvSeriesRecommendationsArgs(req *http.Request) (seriesID ShowID, param
 			return seriesID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return seriesID, params, nil
 }
@@ -8443,7 +8443,7 @@ func parseTvSeriesReviewsArgs(req *http.Request) (seriesID ShowID, params TvSeri
 			return seriesID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return seriesID, params, nil
 }
@@ -8485,7 +8485,7 @@ func parseTvSeriesSimilarArgs(req *http.Request) (seriesID ShowID, params TvSeri
 			return seriesID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 	return seriesID, params, nil
 }
@@ -8707,7 +8707,7 @@ func parseGetSeasonChangesArgs(req *http.Request) (seasonID SeasonID, params Get
 			return seasonID, params, fmt.Errorf("invalid page: %w", err)
 		}
 
-		params.Page = int32(v)
+		params.Page = new(int32(v))
 	}
 
 	if s := query.Get("start_date"); s != "" {
