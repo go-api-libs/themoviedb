@@ -1,7 +1,7 @@
 {
 	"description": "Go library for the API of The Movie Database (TMDB): search films, series and people, read their details, and download posters.",
 	"coverage": 92.9,
-	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
+	"devtoolVersion": "v0.0.0-20261231171411-6e3309401186",
 	"kind": "apilib",
 	"reviewed": "2026-12-30T22:47:47Z",
 	"tools": {
