@@ -46,6 +46,8 @@ type Client struct {
 	record bool
 	// The file debug mode adds the calls it cannot decode to, defaultDebugFile if empty
 	debugFile string
+	// Fail on a member the specification does not know, as the tests do to hold the recordings to it
+	strict bool
 }
 
 // ClientOption configures a [Client].
@@ -125,6 +127,7 @@ func (c *Client) ValidateKey(ctx context.Context) (*ValidKey, error) {
 	u := c.baseURL.JoinPath("authentication")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -148,7 +151,7 @@ func (c *Client) ValidateKey(ctx context.Context) (*ValidKey, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ValidKey
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -163,7 +166,7 @@ func (c *Client) ValidateKey(ctx context.Context) (*ValidKey, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -195,6 +198,7 @@ func (c *Client) AccountDetails(ctx context.Context, accountID int32, params *Ac
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -218,7 +222,7 @@ func (c *Client) AccountDetails(ctx context.Context, accountID int32, params *Ac
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AccountDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -250,6 +254,7 @@ func (c *Client) AccountAddFavorite(ctx context.Context, accountID int32, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -280,7 +285,7 @@ func (c *Client) AccountAddFavorite(ctx context.Context, accountID int32, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -312,6 +317,7 @@ func (c *Client) AccountAddToWatchlist(ctx context.Context, accountID int32, par
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -342,7 +348,7 @@ func (c *Client) AccountAddToWatchlist(ctx context.Context, accountID int32, par
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -386,6 +392,7 @@ func (c *Client) AccountGetFavorites(ctx context.Context, accountID int32, param
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -409,7 +416,7 @@ func (c *Client) AccountGetFavorites(ctx context.Context, accountID int32, param
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -453,6 +460,7 @@ func (c *Client) AccountFavoriteTv(ctx context.Context, accountID int32, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -476,7 +484,7 @@ func (c *Client) AccountFavoriteTv(ctx context.Context, accountID int32, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ShowsResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -512,6 +520,7 @@ func (c *Client) AccountLists(ctx context.Context, accountID int32, params *Acco
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -535,7 +544,7 @@ func (c *Client) AccountLists(ctx context.Context, accountID int32, params *Acco
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AccountListsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -579,6 +588,7 @@ func (c *Client) AccountRatedMovies(ctx context.Context, accountID int32, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -602,7 +612,7 @@ func (c *Client) AccountRatedMovies(ctx context.Context, accountID int32, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AccountRatedMoviesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -646,6 +656,7 @@ func (c *Client) AccountRatedTv(ctx context.Context, accountID int32, params *Ac
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -669,7 +680,7 @@ func (c *Client) AccountRatedTv(ctx context.Context, accountID int32, params *Ac
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AccountRatedTvOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -713,6 +724,7 @@ func (c *Client) GetRatedTvEpisodes(ctx context.Context, accountID int32, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -736,7 +748,7 @@ func (c *Client) GetRatedTvEpisodes(ctx context.Context, accountID int32, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out RatedEpisodesPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -780,6 +792,7 @@ func (c *Client) AccountWatchlistMovies(ctx context.Context, accountID int32, pa
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -803,7 +816,7 @@ func (c *Client) AccountWatchlistMovies(ctx context.Context, accountID int32, pa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -847,6 +860,7 @@ func (c *Client) AccountWatchlistTv(ctx context.Context, accountID int32, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -870,7 +884,7 @@ func (c *Client) AccountWatchlistTv(ctx context.Context, accountID int32, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ShowsResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -892,6 +906,7 @@ func (c *Client) AuthenticationCreateGuestSession(ctx context.Context) (*Authent
 	u := c.baseURL.JoinPath("authentication", "guest_session", "new")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -915,7 +930,7 @@ func (c *Client) AuthenticationCreateGuestSession(ctx context.Context) (*Authent
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationCreateGuestSessionOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -937,6 +952,7 @@ func (c *Client) AuthenticationCreateRequestToken(ctx context.Context) (*Authent
 	u := c.baseURL.JoinPath("authentication", "token", "new")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -960,7 +976,7 @@ func (c *Client) AuthenticationCreateRequestToken(ctx context.Context) (*Authent
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationCreateToken
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -982,6 +998,7 @@ func (c *Client) AuthenticationCreateSession(ctx context.Context, body *ListCrea
 	u := c.baseURL.JoinPath("authentication", "session", "new")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1012,7 +1029,7 @@ func (c *Client) AuthenticationCreateSession(ctx context.Context, body *ListCrea
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationCreateSession
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1034,6 +1051,7 @@ func (c *Client) AuthenticationCreateSessionFromV4Token(ctx context.Context, bod
 	u := c.baseURL.JoinPath("authentication", "session", "convert", "4")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1064,7 +1082,7 @@ func (c *Client) AuthenticationCreateSessionFromV4Token(ctx context.Context, bod
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationCreateSession
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1086,6 +1104,7 @@ func (c *Client) AuthenticationCreateSessionFromLogin(ctx context.Context, body 
 	u := c.baseURL.JoinPath("authentication", "token", "validate_with_login")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1116,7 +1135,7 @@ func (c *Client) AuthenticationCreateSessionFromLogin(ctx context.Context, body 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationCreateToken
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1138,6 +1157,7 @@ func (c *Client) AuthenticationDeleteSession(ctx context.Context, body *ListCrea
 	u := c.baseURL.JoinPath("authentication", "session")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1168,7 +1188,7 @@ func (c *Client) AuthenticationDeleteSession(ctx context.Context, body *ListCrea
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AuthenticationDeleteSessionOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1190,6 +1210,7 @@ func (c *Client) CertificationMovieList(ctx context.Context) (*CertificationMovi
 	u := c.baseURL.JoinPath("certification", "movie", "list")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1213,7 +1234,7 @@ func (c *Client) CertificationMovieList(ctx context.Context) (*CertificationMovi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CertificationMovieListOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1235,6 +1256,7 @@ func (c *Client) CertificationsTvList(ctx context.Context) (*CertificationsByReg
 	u := c.baseURL.JoinPath("certification", "tv", "list")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1258,7 +1280,7 @@ func (c *Client) CertificationsTvList(ctx context.Context) (*CertificationsByReg
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CertificationsByRegionWrapper
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1298,6 +1320,7 @@ func (c *Client) ChangesMovieList(ctx context.Context, params *ChangesMovieListP
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1321,7 +1344,7 @@ func (c *Client) ChangesMovieList(ctx context.Context, params *ChangesMovieListP
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ChangesTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1361,6 +1384,7 @@ func (c *Client) ChangesPeopleList(ctx context.Context, params *ChangesPeopleLis
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1384,7 +1408,7 @@ func (c *Client) ChangesPeopleList(ctx context.Context, params *ChangesPeopleLis
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ChangesTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1424,6 +1448,7 @@ func (c *Client) ChangesTvList(ctx context.Context, params *ChangesTvListParams)
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1447,7 +1472,7 @@ func (c *Client) ChangesTvList(ctx context.Context, params *ChangesTvListParams)
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ChangesTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1479,6 +1504,7 @@ func (c *Client) CollectionDetails(ctx context.Context, collectionID int32, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1502,7 +1528,7 @@ func (c *Client) CollectionDetails(ctx context.Context, collectionID int32, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CollectionDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1538,6 +1564,7 @@ func (c *Client) CollectionImages(ctx context.Context, collectionID int32, param
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1561,7 +1588,7 @@ func (c *Client) CollectionImages(ctx context.Context, collectionID int32, param
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CollectionImagesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1583,6 +1610,7 @@ func (c *Client) CollectionTranslations(ctx context.Context, collectionID int32)
 	u := c.baseURL.JoinPath("collection", strconv.FormatInt(int64(collectionID), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1606,7 +1634,7 @@ func (c *Client) CollectionTranslations(ctx context.Context, collectionID int32)
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CollectionTranslationsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1628,6 +1656,7 @@ func (c *Client) CompanyDetails(ctx context.Context, companyID int32) (*CompanyD
 	u := c.baseURL.JoinPath("company", strconv.FormatInt(int64(companyID), 10))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1651,7 +1680,7 @@ func (c *Client) CompanyDetails(ctx context.Context, companyID int32) (*CompanyD
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CompanyDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1673,6 +1702,7 @@ func (c *Client) CompanyAlternativeNames(ctx context.Context, companyID int32) (
 	u := c.baseURL.JoinPath("company", strconv.FormatInt(int64(companyID), 10), "alternative_names")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1696,7 +1726,7 @@ func (c *Client) CompanyAlternativeNames(ctx context.Context, companyID int32) (
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DetailsCopy
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1718,6 +1748,7 @@ func (c *Client) CompanyImages(ctx context.Context, companyID int32) (*CompanyIm
 	u := c.baseURL.JoinPath("company", strconv.FormatInt(int64(companyID), 10), "images")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1741,7 +1772,7 @@ func (c *Client) CompanyImages(ctx context.Context, companyID int32) (*CompanyIm
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CompanyImages
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1763,6 +1794,7 @@ func (c *Client) ConfigurationDetails(ctx context.Context) (*ConfigurationDetail
 	u := c.baseURL.JoinPath("configuration")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1786,7 +1818,7 @@ func (c *Client) ConfigurationDetails(ctx context.Context) (*ConfigurationDetail
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ConfigurationDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1818,6 +1850,7 @@ func (c *Client) ConfigurationCountries(ctx context.Context, params *Configurati
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1841,7 +1874,7 @@ func (c *Client) ConfigurationCountries(ctx context.Context, params *Configurati
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ConfigurationCountries
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1863,6 +1896,7 @@ func (c *Client) ConfigurationJobs(ctx context.Context) (ConfigurationJobsOk, er
 	u := c.baseURL.JoinPath("configuration", "jobs")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1886,7 +1920,7 @@ func (c *Client) ConfigurationJobs(ctx context.Context) (ConfigurationJobsOk, er
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ConfigurationJobsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1915,6 +1949,7 @@ func (c *Client) ConfigurationLanguages(ctx context.Context) (Languages, error) 
 	u := c.baseURL.JoinPath("configuration", "languages")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1938,7 +1973,7 @@ func (c *Client) ConfigurationLanguages(ctx context.Context) (Languages, error) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Languages
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -1960,6 +1995,7 @@ func (c *Client) ConfigurationPrimaryTranslations(ctx context.Context) ([]string
 	u := c.baseURL.JoinPath("configuration", "primary_translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -1983,7 +2019,7 @@ func (c *Client) ConfigurationPrimaryTranslations(ctx context.Context) ([]string
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out []string
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2005,6 +2041,7 @@ func (c *Client) ConfigurationTimezones(ctx context.Context) (ConfigurationTimez
 	u := c.baseURL.JoinPath("configuration", "timezones")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2028,7 +2065,7 @@ func (c *Client) ConfigurationTimezones(ctx context.Context) (ConfigurationTimez
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ConfigurationTimezonesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2060,6 +2097,7 @@ func (c *Client) CreditDetails(ctx context.Context, creditID string, params *Cre
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2083,7 +2121,7 @@ func (c *Client) CreditDetails(ctx context.Context, creditID string, params *Cre
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CreditDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2270,6 +2308,7 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2293,7 +2332,7 @@ func (c *Client) DiscoverMovie(ctx context.Context, params *DiscoverMovieParams)
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2453,6 +2492,7 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2476,7 +2516,7 @@ func (c *Client) DiscoverTv(ctx context.Context, params *DiscoverTvParams) (*Dis
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DiscoverTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2509,6 +2549,7 @@ func (c *Client) FindByID(ctx context.Context, externalID string, params FindByI
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2532,7 +2573,7 @@ func (c *Client) FindByID(ctx context.Context, externalID string, params FindByI
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out FindByIDOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2564,6 +2605,7 @@ func (c *Client) GenreMovieList(ctx context.Context, params *GenreMovieListParam
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2587,7 +2629,7 @@ func (c *Client) GenreMovieList(ctx context.Context, params *GenreMovieListParam
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out GenreTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2619,6 +2661,7 @@ func (c *Client) GenreTvList(ctx context.Context, params *GenreTvListParams) (*G
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2642,7 +2685,7 @@ func (c *Client) GenreTvList(ctx context.Context, params *GenreTvListParams) (*G
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out GenreTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2682,6 +2725,7 @@ func (c *Client) GuestSessionRatedMovies(ctx context.Context, guestSessionID str
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2705,7 +2749,7 @@ func (c *Client) GuestSessionRatedMovies(ctx context.Context, guestSessionID str
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out GuestSessionRatedMoviesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2745,6 +2789,7 @@ func (c *Client) GuestSessionRatedTv(ctx context.Context, guestSessionID string,
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2768,7 +2813,7 @@ func (c *Client) GuestSessionRatedTv(ctx context.Context, guestSessionID string,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out GuestSessionRatedTvOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2808,6 +2853,7 @@ func (c *Client) GuestSessionRatedTvEpisodes(ctx context.Context, guestSessionID
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2831,7 +2877,7 @@ func (c *Client) GuestSessionRatedTvEpisodes(ctx context.Context, guestSessionID
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out GuestSessionRatedTvEpisodesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2853,6 +2899,7 @@ func (c *Client) KeywordDetails(ctx context.Context, keywordID int32) (*Keyword,
 	u := c.baseURL.JoinPath("keyword", strconv.FormatInt(int64(keywordID), 10))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2876,7 +2923,7 @@ func (c *Client) KeywordDetails(ctx context.Context, keywordID int32) (*Keyword,
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Keyword
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2916,6 +2963,7 @@ func (c *Client) KeywordMovies(ctx context.Context, keywordID string, params *Ke
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2939,7 +2987,7 @@ func (c *Client) KeywordMovies(ctx context.Context, keywordID string, params *Ke
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out KeywordMoviesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -2968,6 +3016,7 @@ func (c *Client) ListAddMovie(ctx context.Context, listID int32, params ListAddM
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -2998,7 +3047,7 @@ func (c *Client) ListAddMovie(ctx context.Context, listID int32, params ListAddM
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3034,6 +3083,7 @@ func (c *Client) ListCheckItemStatus(ctx context.Context, listID int32, params *
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3057,7 +3107,7 @@ func (c *Client) ListCheckItemStatus(ctx context.Context, listID int32, params *
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListCheckItemStatusOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3088,6 +3138,7 @@ func (c *Client) ListClear(ctx context.Context, listID int32, params ListClearPa
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3111,7 +3162,7 @@ func (c *Client) ListClear(ctx context.Context, listID int32, params ListClearPa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3140,6 +3191,7 @@ func (c *Client) ListCreate(ctx context.Context, params ListCreateParams, body *
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3170,7 +3222,7 @@ func (c *Client) ListCreate(ctx context.Context, params ListCreateParams, body *
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListCreateOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3206,6 +3258,7 @@ func (c *Client) ListDetails(ctx context.Context, listID int32, params *ListDeta
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3229,7 +3282,7 @@ func (c *Client) ListDetails(ctx context.Context, listID int32, params *ListDeta
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3258,6 +3311,7 @@ func (c *Client) ListDelete(ctx context.Context, listID int32, params ListDelete
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3281,7 +3335,7 @@ func (c *Client) ListDelete(ctx context.Context, listID int32, params ListDelete
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3310,6 +3364,7 @@ func (c *Client) ListRemoveMovie(ctx context.Context, listID int32, params ListR
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3340,7 +3395,7 @@ func (c *Client) ListRemoveMovie(ctx context.Context, listID int32, params ListR
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3380,6 +3435,7 @@ func (c *Client) GetNowPlaying(ctx context.Context, params *GetNowPlayingParams)
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3403,7 +3459,7 @@ func (c *Client) GetNowPlaying(ctx context.Context, params *GetNowPlayingParams)
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieNowPlayingListOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3443,6 +3499,7 @@ func (c *Client) GetPopular(ctx context.Context, params *GetPopularParams) (*Mov
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3466,7 +3523,7 @@ func (c *Client) GetPopular(ctx context.Context, params *GetPopularParams) (*Mov
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3506,6 +3563,7 @@ func (c *Client) GetTopRated(ctx context.Context, params *GetTopRatedParams) (*M
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3529,7 +3587,7 @@ func (c *Client) GetTopRated(ctx context.Context, params *GetTopRatedParams) (*M
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3569,6 +3627,7 @@ func (c *Client) GetUpcoming(ctx context.Context, params *GetUpcomingParams) (*M
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3592,7 +3651,7 @@ func (c *Client) GetUpcoming(ctx context.Context, params *GetUpcomingParams) (*M
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieUpcomingListOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3628,6 +3687,7 @@ func (c *Client) GetMovie(ctx context.Context, movieID MovieID, params *GetMovie
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3651,7 +3711,7 @@ func (c *Client) GetMovie(ctx context.Context, movieID MovieID, params *GetMovie
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieDetails
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3694,6 +3754,7 @@ func (c *Client) MovieAccountStates(ctx context.Context, movieID MovieID, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3717,7 +3778,7 @@ func (c *Client) MovieAccountStates(ctx context.Context, movieID MovieID, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieAccountStates
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3749,6 +3810,7 @@ func (c *Client) GetAlternativeTitles(ctx context.Context, movieID MovieID, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3772,7 +3834,7 @@ func (c *Client) GetAlternativeTitles(ctx context.Context, movieID MovieID, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AlternativeTitlesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3812,6 +3874,7 @@ func (c *Client) MovieChanges(ctx context.Context, movieID MovieID, params *Movi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3835,7 +3898,7 @@ func (c *Client) MovieChanges(ctx context.Context, movieID MovieID, params *Movi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieChangesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3867,6 +3930,7 @@ func (c *Client) MovieCredits(ctx context.Context, movieID MovieID, params *Movi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3890,7 +3954,7 @@ func (c *Client) MovieCredits(ctx context.Context, movieID MovieID, params *Movi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3919,6 +3983,7 @@ func (c *Client) MovieExternalIDs(ctx context.Context, movieID MovieID) (*MovieE
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -3942,7 +4007,7 @@ func (c *Client) MovieExternalIDs(ctx context.Context, movieID MovieID) (*MovieE
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieExternalIdsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -3978,6 +4043,7 @@ func (c *Client) GetMovieImages(ctx context.Context, movieID MovieID, params *Ge
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4001,7 +4067,7 @@ func (c *Client) GetMovieImages(ctx context.Context, movieID MovieID, params *Ge
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieImages
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4023,6 +4089,7 @@ func (c *Client) MovieKeywords(ctx context.Context, movieID MovieID) (*MovieKeyw
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "keywords")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4046,7 +4113,7 @@ func (c *Client) MovieKeywords(ctx context.Context, movieID MovieID) (*MovieKeyw
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieKeywordsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4068,6 +4135,7 @@ func (c *Client) MovieLatestID(ctx context.Context) (*MovieLatestIDOk, error) {
 	u := c.baseURL.JoinPath("movie", "latest")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4091,7 +4159,7 @@ func (c *Client) MovieLatestID(ctx context.Context) (*MovieLatestIDOk, error) {
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieLatestIDOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4127,6 +4195,7 @@ func (c *Client) MovieLists(ctx context.Context, movieID MovieID, params *MovieL
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4150,7 +4219,7 @@ func (c *Client) MovieLists(ctx context.Context, movieID MovieID, params *MovieL
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieListsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4186,6 +4255,7 @@ func (c *Client) MovieRecommendations(ctx context.Context, movieID MovieID, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4209,7 +4279,7 @@ func (c *Client) MovieRecommendations(ctx context.Context, movieID MovieID, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out struct{}
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return err
 				}
@@ -4231,6 +4301,7 @@ func (c *Client) MovieReleaseDates(ctx context.Context, movieID MovieID) (*Movie
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "release_dates")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4254,7 +4325,7 @@ func (c *Client) MovieReleaseDates(ctx context.Context, movieID MovieID) (*Movie
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieReleaseDatesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4290,6 +4361,7 @@ func (c *Client) MovieReviews(ctx context.Context, movieID MovieID, params *Movi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4313,7 +4385,7 @@ func (c *Client) MovieReviews(ctx context.Context, movieID MovieID, params *Movi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieReviewsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4349,6 +4421,7 @@ func (c *Client) MovieSimilar(ctx context.Context, movieID MovieID, params *Movi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4372,7 +4445,7 @@ func (c *Client) MovieSimilar(ctx context.Context, movieID MovieID, params *Movi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4394,6 +4467,7 @@ func (c *Client) MovieTranslations(ctx context.Context, movieID MovieID) (*Movie
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4417,7 +4491,7 @@ func (c *Client) MovieTranslations(ctx context.Context, movieID MovieID) (*Movie
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieTranslationsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4449,6 +4523,7 @@ func (c *Client) MovieVideos(ctx context.Context, movieID MovieID, params *Movie
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4472,7 +4547,7 @@ func (c *Client) MovieVideos(ctx context.Context, movieID MovieID, params *Movie
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieVideos
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4494,6 +4569,7 @@ func (c *Client) MovieWatchProviders(ctx context.Context, movieID MovieID) (*Mov
 	u := c.baseURL.JoinPath("movie", strconv.FormatInt(int64(movieID), 10), "watch", "providers")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4517,7 +4593,7 @@ func (c *Client) MovieWatchProviders(ctx context.Context, movieID MovieID) (*Mov
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieWatchProvidersOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4553,6 +4629,7 @@ func (c *Client) MovieAddRating(ctx context.Context, movieID MovieID, params *Mo
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4583,7 +4660,7 @@ func (c *Client) MovieAddRating(ctx context.Context, movieID MovieID, params *Mo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4619,6 +4696,7 @@ func (c *Client) MovieDeleteRating(ctx context.Context, movieID MovieID, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4642,7 +4720,7 @@ func (c *Client) MovieDeleteRating(ctx context.Context, movieID MovieID, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4664,6 +4742,7 @@ func (c *Client) NetworkDetails(ctx context.Context, networkID int32) (*NetworkD
 	u := c.baseURL.JoinPath("network", strconv.FormatInt(int64(networkID), 10))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4687,7 +4766,7 @@ func (c *Client) NetworkDetails(ctx context.Context, networkID int32) (*NetworkD
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out NetworkDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4709,6 +4788,7 @@ func (c *Client) DetailsCopy(ctx context.Context, networkID int32) (*DetailsCopy
 	u := c.baseURL.JoinPath("network", strconv.FormatInt(int64(networkID), 10), "alternative_names")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4732,7 +4812,7 @@ func (c *Client) DetailsCopy(ctx context.Context, networkID int32) (*DetailsCopy
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DetailsCopy
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4754,6 +4834,7 @@ func (c *Client) AlternativeNamesCopy(ctx context.Context, networkID int32) (*Co
 	u := c.baseURL.JoinPath("network", strconv.FormatInt(int64(networkID), 10), "images")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4777,7 +4858,7 @@ func (c *Client) AlternativeNamesCopy(ctx context.Context, networkID int32) (*Co
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out CompanyImages
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4813,6 +4894,7 @@ func (c *Client) PersonPopularList(ctx context.Context, params *PersonPopularLis
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4836,7 +4918,7 @@ func (c *Client) PersonPopularList(ctx context.Context, params *PersonPopularLis
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonPopularListOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4879,6 +4961,7 @@ func (c *Client) PersonDetails(ctx context.Context, personID int32, params *Pers
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4902,7 +4985,7 @@ func (c *Client) PersonDetails(ctx context.Context, personID int32, params *Pers
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -4949,6 +5032,7 @@ func (c *Client) PersonChanges(ctx context.Context, personID int32, params *Pers
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -4972,7 +5056,7 @@ func (c *Client) PersonChanges(ctx context.Context, personID int32, params *Pers
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonChangesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5004,6 +5088,7 @@ func (c *Client) PersonCombinedCredits(ctx context.Context, personID string, par
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5027,7 +5112,7 @@ func (c *Client) PersonCombinedCredits(ctx context.Context, personID string, par
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonCombinedCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5056,6 +5141,7 @@ func (c *Client) PersonExternalIDs(ctx context.Context, personID int32) (*Person
 	u := c.baseURL.JoinPath("person", strconv.FormatInt(int64(personID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5079,7 +5165,7 @@ func (c *Client) PersonExternalIDs(ctx context.Context, personID int32) (*Person
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonExternalIdsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5101,6 +5187,7 @@ func (c *Client) PersonImages(ctx context.Context, personID int32) (*PersonImage
 	u := c.baseURL.JoinPath("person", strconv.FormatInt(int64(personID), 10), "images")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5124,7 +5211,7 @@ func (c *Client) PersonImages(ctx context.Context, personID int32) (*PersonImage
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonImagesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5146,6 +5233,7 @@ func (c *Client) PersonLatestID(ctx context.Context) (*PersonLatestIDOk, error) 
 	u := c.baseURL.JoinPath("person", "latest")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5169,7 +5257,7 @@ func (c *Client) PersonLatestID(ctx context.Context) (*PersonLatestIDOk, error) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonLatestIDOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5208,6 +5296,7 @@ func (c *Client) PersonMovieCredits(ctx context.Context, personID int32, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5231,7 +5320,7 @@ func (c *Client) PersonMovieCredits(ctx context.Context, personID int32, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonMovieCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5270,6 +5359,7 @@ func (c *Client) PersonTvCredits(ctx context.Context, personID int32, params *Pe
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5293,7 +5383,7 @@ func (c *Client) PersonTvCredits(ctx context.Context, personID int32, params *Pe
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonTvCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5332,6 +5422,7 @@ func (c *Client) PersonTaggedImages(ctx context.Context, personID int32, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5355,7 +5446,7 @@ func (c *Client) PersonTaggedImages(ctx context.Context, personID int32, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out PersonTaggedImagesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5377,6 +5468,7 @@ func (c *Client) Translations(ctx context.Context, personID int32) (*Translation
 	u := c.baseURL.JoinPath("person", strconv.FormatInt(int64(personID), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5400,7 +5492,7 @@ func (c *Client) Translations(ctx context.Context, personID int32) (*Translation
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TranslationsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5422,6 +5514,7 @@ func (c *Client) ReviewDetails(ctx context.Context, reviewID string) (*ReviewDet
 	u := c.baseURL.JoinPath("review", escapePathSegment(reviewID))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5445,7 +5538,7 @@ func (c *Client) ReviewDetails(ctx context.Context, reviewID string) (*ReviewDet
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ReviewDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5490,6 +5583,7 @@ func (c *Client) SearchCollection(ctx context.Context, params SearchCollectionPa
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5513,7 +5607,7 @@ func (c *Client) SearchCollection(ctx context.Context, params SearchCollectionPa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchCollectionOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5546,6 +5640,7 @@ func (c *Client) SearchCompany(ctx context.Context, params SearchCompanyParams) 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5569,7 +5664,7 @@ func (c *Client) SearchCompany(ctx context.Context, params SearchCompanyParams) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchCompanyOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5602,6 +5697,7 @@ func (c *Client) SearchKeyword(ctx context.Context, params SearchKeywordParams) 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5625,7 +5721,7 @@ func (c *Client) SearchKeyword(ctx context.Context, params SearchKeywordParams) 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchKeywordOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5678,6 +5774,7 @@ func (c *Client) SearchMovies(ctx context.Context, params SearchMoviesParams) (*
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5701,7 +5798,7 @@ func (c *Client) SearchMovies(ctx context.Context, params SearchMoviesParams) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MoviesResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5742,6 +5839,7 @@ func (c *Client) SearchMulti(ctx context.Context, params SearchMultiParams) (*Se
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5765,7 +5863,7 @@ func (c *Client) SearchMulti(ctx context.Context, params SearchMultiParams) (*Se
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchMultiOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5806,6 +5904,7 @@ func (c *Client) SearchPerson(ctx context.Context, params SearchPersonParams) (*
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5829,7 +5928,7 @@ func (c *Client) SearchPerson(ctx context.Context, params SearchPersonParams) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SearchPersonOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5885,6 +5984,7 @@ func (c *Client) SearchShows(ctx context.Context, params SearchShowsParams) (*Sh
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5908,7 +6008,7 @@ func (c *Client) SearchShows(ctx context.Context, params SearchShowsParams) (*Sh
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ShowsResultPage
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5940,6 +6040,7 @@ func (c *Client) TrendingAll(ctx context.Context, timeWindow TimeWindow, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -5963,7 +6064,7 @@ func (c *Client) TrendingAll(ctx context.Context, timeWindow TimeWindow, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TrendingAll
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -5995,6 +6096,7 @@ func (c *Client) TrendingMovies(ctx context.Context, timeWindow TimeWindow, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6018,7 +6120,7 @@ func (c *Client) TrendingMovies(ctx context.Context, timeWindow TimeWindow, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TrendingAll
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6050,6 +6152,7 @@ func (c *Client) TrendingPeople(ctx context.Context, timeWindow TimeWindow, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6073,7 +6176,7 @@ func (c *Client) TrendingPeople(ctx context.Context, timeWindow TimeWindow, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TrendingPeopleOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6112,6 +6215,7 @@ func (c *Client) TrendingTv(ctx context.Context, timeWindow TimeWindow, params *
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6135,7 +6239,7 @@ func (c *Client) TrendingTv(ctx context.Context, timeWindow TimeWindow, params *
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TrendingTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6175,6 +6279,7 @@ func (c *Client) TvSeriesAiringTodayList(ctx context.Context, params *TvSeriesAi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6198,7 +6303,7 @@ func (c *Client) TvSeriesAiringTodayList(ctx context.Context, params *TvSeriesAi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DiscoverTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6238,6 +6343,7 @@ func (c *Client) TvSeriesOnTheAirList(ctx context.Context, params *TvSeriesOnThe
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6261,7 +6367,7 @@ func (c *Client) TvSeriesOnTheAirList(ctx context.Context, params *TvSeriesOnThe
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DiscoverTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6297,6 +6403,7 @@ func (c *Client) TvSeriesPopularList(ctx context.Context, params *TvSeriesPopula
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6320,7 +6427,7 @@ func (c *Client) TvSeriesPopularList(ctx context.Context, params *TvSeriesPopula
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out DiscoverTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6356,6 +6463,7 @@ func (c *Client) TvSeriesTopRatedList(ctx context.Context, params *TvSeriesTopRa
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6379,7 +6487,7 @@ func (c *Client) TvSeriesTopRatedList(ctx context.Context, params *TvSeriesTopRa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesTopRatedListOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6415,6 +6523,7 @@ func (c *Client) GetShow(ctx context.Context, seriesID ShowID, params *GetShowPa
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6438,7 +6547,7 @@ func (c *Client) GetShow(ctx context.Context, seriesID ShowID, params *GetShowPa
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ShowDetails
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6481,6 +6590,7 @@ func (c *Client) TvSeriesAccountStates(ctx context.Context, seriesID ShowID, par
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6504,7 +6614,7 @@ func (c *Client) TvSeriesAccountStates(ctx context.Context, seriesID ShowID, par
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieAccountStates
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6536,6 +6646,7 @@ func (c *Client) TvSeriesAggregateCredits(ctx context.Context, seriesID ShowID, 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6559,7 +6670,7 @@ func (c *Client) TvSeriesAggregateCredits(ctx context.Context, seriesID ShowID, 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesAggregateCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6588,6 +6699,7 @@ func (c *Client) TvSeriesAlternativeTitles(ctx context.Context, seriesID ShowID)
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "alternative_titles")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6611,7 +6723,7 @@ func (c *Client) TvSeriesAlternativeTitles(ctx context.Context, seriesID ShowID)
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out AlternativeTitlesWrapper
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6651,6 +6763,7 @@ func (c *Client) GetShowChanges(ctx context.Context, seriesID ShowID, params *Ge
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6674,7 +6787,7 @@ func (c *Client) GetShowChanges(ctx context.Context, seriesID ShowID, params *Ge
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ShowChangesWrapper
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6696,6 +6809,7 @@ func (c *Client) TvSeriesContentRatings(ctx context.Context, seriesID ShowID) (*
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "content_ratings")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6719,7 +6833,7 @@ func (c *Client) TvSeriesContentRatings(ctx context.Context, seriesID ShowID) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesContentRatingsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6751,6 +6865,7 @@ func (c *Client) TvSeriesCredits(ctx context.Context, seriesID ShowID, params *T
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6774,7 +6889,7 @@ func (c *Client) TvSeriesCredits(ctx context.Context, seriesID ShowID, params *T
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6803,6 +6918,7 @@ func (c *Client) TvSeriesEpisodeGroups(ctx context.Context, seriesID ShowID) (*T
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "episode_groups")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6826,7 +6942,7 @@ func (c *Client) TvSeriesEpisodeGroups(ctx context.Context, seriesID ShowID) (*T
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesEpisodeGroupsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6848,6 +6964,7 @@ func (c *Client) TvSeriesExternalIDs(ctx context.Context, seriesID ShowID) (*TvS
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6871,7 +6988,7 @@ func (c *Client) TvSeriesExternalIDs(ctx context.Context, seriesID ShowID) (*TvS
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesExternalIdsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6907,6 +7024,7 @@ func (c *Client) TvSeriesImages(ctx context.Context, seriesID ShowID, params *Tv
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6930,7 +7048,7 @@ func (c *Client) TvSeriesImages(ctx context.Context, seriesID ShowID, params *Tv
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieImages
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6952,6 +7070,7 @@ func (c *Client) TvSeriesKeywords(ctx context.Context, seriesID ShowID) (*TvSeri
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "keywords")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -6975,7 +7094,7 @@ func (c *Client) TvSeriesKeywords(ctx context.Context, seriesID ShowID) (*TvSeri
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesKeywordsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -6997,6 +7116,7 @@ func (c *Client) TvSeriesLatestID(ctx context.Context) (*TvSeriesLatestIDOk, err
 	u := c.baseURL.JoinPath("tv", "latest")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7020,7 +7140,7 @@ func (c *Client) TvSeriesLatestID(ctx context.Context) (*TvSeriesLatestIDOk, err
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesLatestIDOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7056,6 +7176,7 @@ func (c *Client) ListsCopy(ctx context.Context, seriesID ShowID, params *ListsCo
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7079,7 +7200,7 @@ func (c *Client) ListsCopy(ctx context.Context, seriesID ShowID, params *ListsCo
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListsCopyOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7115,6 +7236,7 @@ func (c *Client) TvSeriesRecommendations(ctx context.Context, seriesID ShowID, p
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7138,7 +7260,7 @@ func (c *Client) TvSeriesRecommendations(ctx context.Context, seriesID ShowID, p
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TrendingTv
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7174,6 +7296,7 @@ func (c *Client) TvSeriesReviews(ctx context.Context, seriesID ShowID, params *T
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7197,7 +7320,7 @@ func (c *Client) TvSeriesReviews(ctx context.Context, seriesID ShowID, params *T
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesReviewsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7219,6 +7342,7 @@ func (c *Client) TvSeriesScreenedTheatrically(ctx context.Context, seriesID Show
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "screened_theatrically")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7242,7 +7366,7 @@ func (c *Client) TvSeriesScreenedTheatrically(ctx context.Context, seriesID Show
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesScreenedTheatricallyOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7278,6 +7402,7 @@ func (c *Client) TvSeriesSimilar(ctx context.Context, seriesID ShowID, params *T
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7301,7 +7426,7 @@ func (c *Client) TvSeriesSimilar(ctx context.Context, seriesID ShowID, params *T
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesSimilarOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7323,6 +7448,7 @@ func (c *Client) TvSeriesTranslations(ctx context.Context, seriesID ShowID) (*Tv
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7346,7 +7472,7 @@ func (c *Client) TvSeriesTranslations(ctx context.Context, seriesID ShowID) (*Tv
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesTranslationsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7382,6 +7508,7 @@ func (c *Client) TvSeriesVideos(ctx context.Context, seriesID ShowID, params *Tv
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7405,7 +7532,7 @@ func (c *Client) TvSeriesVideos(ctx context.Context, seriesID ShowID, params *Tv
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieVideos
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7427,6 +7554,7 @@ func (c *Client) TvSeriesWatchProviders(ctx context.Context, seriesID ShowID) (*
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "watch", "providers")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7450,7 +7578,7 @@ func (c *Client) TvSeriesWatchProviders(ctx context.Context, seriesID ShowID) (*
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeriesWatchProvidersOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7486,6 +7614,7 @@ func (c *Client) TvSeriesAddRating(ctx context.Context, seriesID ShowID, params 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7516,7 +7645,7 @@ func (c *Client) TvSeriesAddRating(ctx context.Context, seriesID ShowID, params 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7552,6 +7681,7 @@ func (c *Client) TvSeriesDeleteRating(ctx context.Context, seriesID ShowID, para
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7575,7 +7705,7 @@ func (c *Client) TvSeriesDeleteRating(ctx context.Context, seriesID ShowID, para
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7611,6 +7741,7 @@ func (c *Client) GetShowSeason(ctx context.Context, seriesID ShowID, seasonNumbe
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7634,7 +7765,7 @@ func (c *Client) GetShowSeason(ctx context.Context, seriesID ShowID, seasonNumbe
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SeasonDetails
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7656,7 +7787,7 @@ func (c *Client) GetShowSeason(ctx context.Context, seriesID ShowID, seasonNumbe
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out Error
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7692,6 +7823,7 @@ func (c *Client) TvSeasonAccountStates(ctx context.Context, seriesID ShowID, sea
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7715,7 +7847,7 @@ func (c *Client) TvSeasonAccountStates(ctx context.Context, seriesID ShowID, sea
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonAccountStatesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7747,6 +7879,7 @@ func (c *Client) TvSeasonAggregateCredits(ctx context.Context, seriesID ShowID, 
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7770,7 +7903,7 @@ func (c *Client) TvSeasonAggregateCredits(ctx context.Context, seriesID ShowID, 
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonAggregateCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7817,6 +7950,7 @@ func (c *Client) GetSeasonChanges(ctx context.Context, seasonID SeasonID, params
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7840,7 +7974,7 @@ func (c *Client) GetSeasonChanges(ctx context.Context, seasonID SeasonID, params
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out SeasonChangesWrapper
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7872,6 +8006,7 @@ func (c *Client) TvSeasonCredits(ctx context.Context, seriesID ShowID, seasonNum
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7895,7 +8030,7 @@ func (c *Client) TvSeasonCredits(ctx context.Context, seriesID ShowID, seasonNum
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7924,6 +8059,7 @@ func (c *Client) TvSeasonExternalIDs(ctx context.Context, seriesID ShowID, seaso
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -7947,7 +8083,7 @@ func (c *Client) TvSeasonExternalIDs(ctx context.Context, seriesID ShowID, seaso
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonExternalIdsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -7983,6 +8119,7 @@ func (c *Client) TvSeasonImages(ctx context.Context, seriesID ShowID, seasonNumb
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8006,7 +8143,7 @@ func (c *Client) TvSeasonImages(ctx context.Context, seriesID ShowID, seasonNumb
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonImagesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8028,6 +8165,7 @@ func (c *Client) TvSeasonTranslations(ctx context.Context, seriesID ShowID, seas
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8051,7 +8189,7 @@ func (c *Client) TvSeasonTranslations(ctx context.Context, seriesID ShowID, seas
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonTranslations
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8087,6 +8225,7 @@ func (c *Client) TvSeasonVideos(ctx context.Context, seriesID ShowID, seasonNumb
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8110,7 +8249,7 @@ func (c *Client) TvSeasonVideos(ctx context.Context, seriesID ShowID, seasonNumb
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieVideos
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8142,6 +8281,7 @@ func (c *Client) TvSeasonWatchProviders(ctx context.Context, seriesID ShowID, se
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8165,7 +8305,7 @@ func (c *Client) TvSeasonWatchProviders(ctx context.Context, seriesID ShowID, se
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonWatchProvidersOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8201,6 +8341,7 @@ func (c *Client) GetEpisodeDetails(ctx context.Context, seriesID ShowID, seasonN
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8224,7 +8365,7 @@ func (c *Client) GetEpisodeDetails(ctx context.Context, seriesID ShowID, seasonN
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out EpisodeDetails
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8267,6 +8408,7 @@ func (c *Client) TvEpisodeAccountStates(ctx context.Context, seriesID ShowID, se
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8290,7 +8432,7 @@ func (c *Client) TvEpisodeAccountStates(ctx context.Context, seriesID ShowID, se
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieAccountStates
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8312,6 +8454,7 @@ func (c *Client) GetEpisodeChanges(ctx context.Context, episodeID EpisodeID) (*E
 	u := c.baseURL.JoinPath("tv", "episode", strconv.FormatInt(int64(episodeID), 10), "changes")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8335,7 +8478,7 @@ func (c *Client) GetEpisodeChanges(ctx context.Context, episodeID EpisodeID) (*E
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out EpisodeChangesWrapper
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8367,6 +8510,7 @@ func (c *Client) TvEpisodeCredits(ctx context.Context, seriesID ShowID, seasonNu
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8390,7 +8534,7 @@ func (c *Client) TvEpisodeCredits(ctx context.Context, seriesID ShowID, seasonNu
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvEpisodeCreditsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8419,6 +8563,7 @@ func (c *Client) TvEpisodeExternalIDs(ctx context.Context, seriesID ShowID, seas
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "episode", escapePathSegment(episodeNumber), "external_ids")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8442,7 +8587,7 @@ func (c *Client) TvEpisodeExternalIDs(ctx context.Context, seriesID ShowID, seas
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvEpisodeExternalIdsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8478,6 +8623,7 @@ func (c *Client) TvEpisodeImages(ctx context.Context, seriesID ShowID, seasonNum
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8501,7 +8647,7 @@ func (c *Client) TvEpisodeImages(ctx context.Context, seriesID ShowID, seasonNum
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvEpisodeImagesOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8523,6 +8669,7 @@ func (c *Client) TvEpisodeTranslations(ctx context.Context, seriesID ShowID, sea
 	u := c.baseURL.JoinPath("tv", strconv.FormatInt(int64(seriesID), 10), "season", strconv.FormatInt(int64(seasonNumber), 10), "episode", strconv.FormatInt(int64(episodeNumber), 10), "translations")
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8546,7 +8693,7 @@ func (c *Client) TvEpisodeTranslations(ctx context.Context, seriesID ShowID, sea
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvSeasonTranslations
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8582,6 +8729,7 @@ func (c *Client) TvEpisodeVideos(ctx context.Context, seriesID ShowID, seasonNum
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8605,7 +8753,7 @@ func (c *Client) TvEpisodeVideos(ctx context.Context, seriesID ShowID, seasonNum
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out MovieVideos
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8641,6 +8789,7 @@ func (c *Client) TvEpisodeAddRating(ctx context.Context, seriesID ShowID, season
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8671,7 +8820,7 @@ func (c *Client) TvEpisodeAddRating(ctx context.Context, seriesID ShowID, season
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8707,6 +8856,7 @@ func (c *Client) TvEpisodeDeleteRating(ctx context.Context, seriesID ShowID, sea
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8730,7 +8880,7 @@ func (c *Client) TvEpisodeDeleteRating(ctx context.Context, seriesID ShowID, sea
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out ListClear
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8752,6 +8902,7 @@ func (c *Client) TvEpisodeGroupDetails(ctx context.Context, tvEpisodeGroupID str
 	u := c.baseURL.JoinPath("tv", "episode_group", escapePathSegment(tvEpisodeGroupID))
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8775,7 +8926,7 @@ func (c *Client) TvEpisodeGroupDetails(ctx context.Context, tvEpisodeGroupID str
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out TvEpisodeGroupDetailsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8807,6 +8958,7 @@ func (c *Client) WatchProvidersAvailableRegions(ctx context.Context, params *Wat
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8830,7 +8982,7 @@ func (c *Client) WatchProvidersAvailableRegions(ctx context.Context, params *Wat
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out WatchProvidersAvailableRegionsOk
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8866,6 +9018,7 @@ func (c *Client) WatchProvidersMovieList(ctx context.Context, params *WatchProvi
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8889,7 +9042,7 @@ func (c *Client) WatchProvidersMovieList(ctx context.Context, params *WatchProvi
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out WatchProviderTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8925,6 +9078,7 @@ func (c *Client) WatchProviderTvList(ctx context.Context, params *WatchProviderT
 
 	req := (&http.Request{
 		Header: http.Header{
+			"Accept":        []string{"application/json"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
@@ -8948,7 +9102,7 @@ func (c *Client) WatchProviderTvList(ctx context.Context, params *WatchProviderT
 		switch mt, _, _ := strings.Cut(rsp.Header.Get("Content-Type"), ";"); mt {
 		case "application/json":
 			var out WatchProviderTvList
-			if err := json.UnmarshalRead(rsp.Body, &out, jsonOpts); err != nil {
+			if err := json.UnmarshalRead(rsp.Body, &out, c.decodeOpts()); err != nil {
 				if err := api.DecodeLenient(rsp, err, ia, cmp.Or(c.debugFile, defaultDebugFile), &out, jsonOpts); err != nil {
 					return nil, err
 				}
@@ -8973,6 +9127,16 @@ func escapePathSegment(s string) string {
 	default:
 		return strings.ReplaceAll(url.QueryEscape(s), "+", "%20")
 	}
+}
+
+// decodeOpts are the options a response is decoded with. In debug mode they are strict, as what the specification does
+// not know is recorded; otherwise a member it does not know is ignored.
+func (c *Client) decodeOpts() json.Options {
+	if c.debug || c.strict {
+		return jsonOpts
+	}
+
+	return jsonOptsLenient
 }
 
 // do sends req and, in debug mode, records the call: to add it to the debug file right away with [WithRecording], or

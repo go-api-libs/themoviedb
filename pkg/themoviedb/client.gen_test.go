@@ -28020,6 +28020,8 @@ func TestClient_Interactions(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	c.strict = true // a recording may hold nothing the specification does not know
+
 	if out, err := c.SearchMovies(ctx, SearchMoviesParams{
 		Query: "The Return of the King",
 		Year:  new(2003),
